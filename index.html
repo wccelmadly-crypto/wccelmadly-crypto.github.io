@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>手寫填空 Prototype v24 (動態格仔)</title>
+  <title>手寫填空 Prototype v25 (動態增長格仔)</title>
   <style>
     body { font-family: -apple-system, sans-serif; padding: 20px; max-width: 600px; margin: auto; background: #1e1e1e; color: white; }
     .question { font-size: 1.5em; margin-bottom: 20px; text-align: center; min-height: 40px;}
@@ -12,7 +12,6 @@
     .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; background: #333; padding: 10px; border-radius: 8px; }
     .simulate-box input { padding: 8px; font-size: 1.2em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 120px; text-align: center; text-transform: lowercase;}
     
-    /* 標籤容器改為動態生成 */
     .zone-labels { display: flex; width: 100%; margin-bottom: 5px; text-align: center; font-size: 1.2em; color: #666; font-weight: bold; }
     .zone-labels div { flex: 1; }
     
@@ -46,10 +45,9 @@
   
   <div class="simulate-box">
     <span>輸入答案生成模板：</span>
-    <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off">
+    <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off" maxlength="6">
   </div>
 
-  <!-- 數字標籤會由 JS 動態生成 -->
   <div class="zone-labels" id="zoneLabels"></div>
 
   <canvas id="pad"></canvas>
@@ -94,8 +92,11 @@
     const zoneLabels = document.getElementById('zoneLabels');
     
     let currentQuestionIndex = 0; 
-    let currentWordLength = 4; // 紀錄當前題目的字母長度
     
+    // 🌟 新概念：畫布永遠預留 6 格空間，但只會亮起用戶輸入的格數
+    const MAX_COLUMNS = 6; 
+    let activeColumns = 0; // 目前亮起的格數（等於輸入的字數）
+
     let drawing = false;
     let lastX = 0, lastY = 0;
     let points = []; 
@@ -104,49 +105,66 @@
       const q = questionBank[currentQuestionIndex];
       document.getElementById('questionText').innerHTML = q.question;
       
-      currentWordLength = q.answer.length; // 根據答案長度動態設定格子數
-      
-      // 1. 動態生成上方的數字標籤 (1, 2, 3...)
-      zoneLabels.innerHTML = '';
-      for (let i = 1; i <= currentWordLength; i++) {
-        const div = document.createElement('div');
-        div.textContent = i;
-        zoneLabels.appendChild(div);
-      }
-
-      // 2. 重置介面與輸入框
+      // 載入新題目時，清空輸入框
       aiInput.value = '';
-      aiInput.maxLength = currentWordLength; 
+      activeColumns = 0; // 一開始 0 格
+      
       document.getElementById('feedback').textContent = '';
       document.getElementById('explanation').style.display = 'none';
       nextBtn.style.display = 'none';
       points = [];
+      
+      updateLabels();
       drawBackground();
     }
 
-    // 繪製背景（根據長度動態畫格仔和模板）
+    // 更新上方的 1, 2, 3 標籤
+    function updateLabels() {
+      zoneLabels.innerHTML = '';
+      for (let i = 1; i <= activeColumns; i++) {
+        const div = document.createElement('div');
+        div.textContent = i;
+        zoneLabels.appendChild(div);
+      }
+      // 補齊空格，讓排版不會跑掉
+      for (let i = activeColumns; i < MAX_COLUMNS; i++) {
+        const div = document.createElement('div');
+        div.textContent = '';
+        zoneLabels.appendChild(div);
+      }
+    }
+
+    // 繪製背景
     function drawBackground() {
       const rect = canvas.getBoundingClientRect();
-      const w = rect.width / currentWordLength; // 每個格子的寬度
+      // 固定分成 6 格，確保每個字的大小不會因為字數改變而忽大忽小
+      const w = rect.width / MAX_COLUMNS; 
       const h = rect.height;
 
       ctx.clearRect(0, 0, rect.width, rect.height);
 
-      // 1. 畫格仔虛線
+      // 1. 畫格仔虛線（只畫亮起的部分）
       ctx.strokeStyle = '#eee'; 
       ctx.setLineDash([8, 8]);
       ctx.lineWidth = 2;
-      for (let i = 1; i < currentWordLength; i++) {
+      
+      // 畫出目前 activeColumns 範圍內的線
+      for (let i = 1; i <= activeColumns; i++) {
         ctx.beginPath();
         ctx.moveTo(w * i, 0);
         ctx.lineTo(w * i, h);
         ctx.stroke();
       }
+      
+      // 如果還沒滿，把右邊的空白區稍微遮蓋，讓視覺聚焦（可選）
+      if (activeColumns > 0) {
+        ctx.fillStyle = 'rgba(200, 200, 200, 0.1)';
+        ctx.fillRect(w * activeColumns, 0, rect.width - w * activeColumns, h);
+      }
 
       // 2. 畫描紅模板
       const templateText = aiInput.value.trim().toLowerCase();
       if (templateText.length > 0) {
-        // 動態調整字體大小：格子越窄，字體越小，避免重疊
         const fontSize = Math.min(80, w * 0.7); 
         ctx.font = `bold ${fontSize}px Arial`;
         ctx.textAlign = 'center';
@@ -156,10 +174,7 @@
         ctx.setLineDash([6, 6]);
 
         for (let i = 0; i < templateText.length; i++) {
-          // 如果用戶輸入的長度超過格子數，就不畫
-          if (i < currentWordLength) {
-            ctx.strokeText(templateText[i], (i + 0.5) * w, h * 0.5);
-          }
+          ctx.strokeText(templateText[i], (i + 0.5) * w, h * 0.5);
         }
       }
       ctx.setLineDash([]); 
@@ -176,7 +191,10 @@
     }
     window.addEventListener('resize', resizeCanvas);
 
+    // 監聽輸入：每打一個字，格仔就增加
     aiInput.addEventListener('input', () => {
+      activeColumns = aiInput.value.length;
+      updateLabels();
       drawBackground();
     });
 
@@ -186,6 +204,7 @@
     }
 
     canvas.addEventListener('pointerdown', (e) => {
+      if (activeColumns === 0) return; // 如果沒有格仔，不給畫
       drawing = true;
       const pos = getPos(e);
       lastX = pos.x; lastY = pos.y;
@@ -231,8 +250,8 @@
       const fb = document.getElementById('feedback');
       const explanation = document.getElementById('explanation');
 
-      if (userAnswer === '') {
-        fb.textContent = '⚠️ 請先在上方輸入答案生成模板！';
+      if (activeColumns === 0) {
+        fb.textContent = '⚠️ 請先在上方輸入答案生成格仔！';
         fb.className = 'warning-text';
         return;
       }
@@ -243,21 +262,20 @@
         return; 
       }
 
-      // 動態檢查每個格仔是否都有筆跡
+      // 檢查每個亮起的格仔是否都有筆跡
       const rect = canvas.getBoundingClientRect();
-      const zoneWidth = rect.width / currentWordLength;
-      
-      // 動態建立 zones 陣列
-      let zones = Array.from({length: currentWordLength}, () => ({ points: [] }));
+      const zoneWidth = rect.width / MAX_COLUMNS;
+      let zones = Array.from({length: activeColumns}, () => ({ points: [] }));
 
       points.forEach(p => {
         let zoneIndex = Math.floor(p.x / zoneWidth);
-        if (zoneIndex < 0) zoneIndex = 0;
-        if (zoneIndex >= currentWordLength) zoneIndex = currentWordLength - 1; // 防止越界
-        zones[zoneIndex].points.push(p);
+        // 只記錄在亮起範圍內的筆跡
+        if (zoneIndex >= 0 && zoneIndex < activeColumns) {
+          zones[zoneIndex].points.push(p);
+        }
       });
 
-      for (let i = 0; i < currentWordLength; i++) {
+      for (let i = 0; i < activeColumns; i++) {
         if (zones[i].points.length < 5) {
           fb.textContent = `⚠️ 請喺第 ${i+1} 格入面寫字！`;
           fb.className = 'warning-text';
