@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>手寫填空 Prototype v19 (描紅模板)</title>
+  <title>手寫填空 Prototype v22 (隱藏提示與語法解析)</title>
   <style>
     body { font-family: -apple-system, sans-serif; padding: 20px; max-width: 600px; margin: auto; background: #1e1e1e; color: white; }
     .question { font-size: 1.5em; margin-bottom: 20px; text-align: center; }
     .blank { color: #4CAF50; font-weight: bold; }
     
+    /* 加回輸入框，但移除劇透 */
     .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; background: #333; padding: 10px; border-radius: 8px; }
     .simulate-box input { padding: 8px; font-size: 1.2em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 120px; text-align: center; text-transform: lowercase;}
     
@@ -21,19 +22,32 @@
     button:active { transform: scale(0.95); }
     #submitBtn { background: #4CAF50; color: white; }
     #clearBtn { background: #555; color: white; }
-    #feedback { margin-top: 20px; font-size: 1.1em; font-weight: bold; text-align: center; min-height: 40px; line-height: 1.4;}
+    
+    #feedback { margin-top: 20px; font-size: 1.2em; font-weight: bold; text-align: center; min-height: 30px; line-height: 1.4; }
     .correct-text { color: #4CAF50; }
     .wrong-text { color: #f44336; }
     .warning-text { color: #FFC107; }
+    
+    /* 語法解析卡片樣式 */
+    #explanation { 
+      display: none; margin-top: 15px; padding: 20px; background: #2a2a2a; 
+      border-radius: 12px; border-left: 6px solid #4CAF50; text-align: left;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    #explanation h3 { margin-top: 0; color: #4CAF50; font-size: 1.2em; }
+    #explanation p { line-height: 1.6; color: #ccc; margin-bottom: 10px; font-size: 1em;}
+    #explanation strong { color: #fff; }
+    .highlight { color: #FFC107; font-weight: bold; }
   </style>
 </head>
 <body>
 
   <div class="question">She <span class="blank">___</span> (go) to school every day.</div>
   
+  <!-- 輸入框回歸，提示文字改為「請輸入」 -->
   <div class="simulate-box">
     <span>輸入答案生成模板：</span>
-    <input type="text" id="aiInput" placeholder="例如：goes" autocomplete="off" maxlength="4">
+    <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off" maxlength="4">
   </div>
 
   <div class="zone-labels">
@@ -46,27 +60,39 @@
     <button id="clearBtn">清除重寫</button>
     <button id="submitBtn">提交答案</button>
   </div>
+  
   <div id="feedback"></div>
+
+  <!-- 語法解析卡片 -->
+  <div id="explanation">
+    <h3>💡 語法解析</h3>
+    <p><strong>正確答案：</strong> <span class="highlight">goes</span></p>
+    <p><strong>為什麼？</strong><br>
+    1. 主語係 <strong>She</strong>（第三人稱單數）。<br>
+    2. 時間詞 <strong>every day</strong> 表示呢個係一般現在時（Simple Present Tense），而且係習慣。<br>
+    3. 喺一般現在時，當主語係第三人稱單數（He / She / It），動詞必須加 <strong>-s</strong> 或 <strong>-es</strong>。<br>
+    4. 因為 <strong>go</strong> 結尾係字母 'o'，所以我們要加 <strong>-es</strong>，變成 <span class="highlight">goes</span>。</p>
+  </div>
 
   <script>
     const canvas = document.getElementById('pad');
     const ctx = canvas.getContext('2d');
     const aiInput = document.getElementById('aiInput');
+    
     let drawing = false;
     let lastX = 0, lastY = 0;
     let points = []; 
 
-    // 核心：繪製背景與動態模板
+    // 繪製背景（格仔 + 根據輸入生成的描紅模板）
     function drawBackground() {
       const rect = canvas.getBoundingClientRect();
       const w = rect.width / 4;
       const h = rect.height;
 
-      // 清除畫布
       ctx.clearRect(0, 0, rect.width, rect.height);
 
-      // 1. 畫分隔虛線
-      ctx.strokeStyle = '#eee';
+      // 1. 畫格仔虛線
+      ctx.strokeStyle = '#eee'; 
       ctx.setLineDash([8, 8]);
       ctx.lineWidth = 2;
       for (let i = 1; i < 4; i++) {
@@ -76,26 +102,24 @@
         ctx.stroke();
       }
 
-      // 2. 畫描紅模板 (基於輸入框的值)
+      // 2. 畫描紅模板（根據輸入框的內容動態生成）
       const templateText = aiInput.value.trim().toLowerCase();
       if (templateText.length > 0 && templateText.length <= 4) {
-        ctx.font = 'bold 80px Arial'; // 模板字體大小 (可自行調整)
+        ctx.font = 'bold 80px Arial';
         ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle'; // 垂直居中
-        ctx.strokeStyle = '#e0e0e0'; // 淺灰色模板
+        ctx.textBaseline = 'middle';
+        ctx.strokeStyle = '#e0e0e0'; // 淺灰色
         ctx.lineWidth = 2;
         ctx.setLineDash([6, 6]); // 虛線外框
 
         for (let i = 0; i < 4; i++) {
-          const char = templateText[i] || ' '; // 如果不足4個字，用空格填補
+          const char = templateText[i] || ' ';
           if (char !== ' ') {
-            // 將字母繪製在每個格子的正中央
-            // y = h * 0.5 稍微調整高度讓字體居中
             ctx.strokeText(char, (i + 0.5) * w, h * 0.5);
           }
         }
       }
-      ctx.setLineDash([]); // 恢復實線
+      ctx.setLineDash([]); 
     }
 
     function resizeCanvas() {
@@ -126,7 +150,7 @@
       lastX = pos.x; lastY = pos.y;
       points.push({x: pos.x, y: pos.y});
       
-      ctx.strokeStyle = '#222'; // 用戶筆跡顏色 (深色)
+      ctx.strokeStyle = '#222';
       ctx.fillStyle = '#222';
       ctx.beginPath();
       ctx.arc(lastX, lastY, 2, 0, Math.PI * 2);
@@ -156,8 +180,9 @@
     canvas.addEventListener('pointerleave', () => { drawing = false; });
 
     document.getElementById('clearBtn').addEventListener('click', () => {
-      drawBackground(); // 重繪背景（會清空用戶筆跡並保留模板）
+      drawBackground(); // 保留模板，清除筆跡
       document.getElementById('feedback').textContent = '';
+      document.getElementById('explanation').style.display = 'none'; // 隱藏解析
       points = [];
     });
 
@@ -165,11 +190,12 @@
       const userAnswer = aiInput.value.trim().toLowerCase();
       const correctAnswer = 'goes';
       const fb = document.getElementById('feedback');
+      const explanation = document.getElementById('explanation');
 
-      // 檢查 1：輸入的答案是否正確
-      if (userAnswer !== correctAnswer) {
-        fb.textContent = `❌ 拼寫錯誤！正確答案是 goes。`;
-        fb.className = 'wrong-text';
+      // 檢查 1：有沒有輸入答案
+      if (userAnswer === '') {
+        fb.textContent = '⚠️ 請先在上方輸入答案生成模板！';
+        fb.className = 'warning-text';
         return;
       }
 
@@ -200,18 +226,21 @@
         }
       }
 
-      // --- 全部通過 ---
-      fb.textContent = '✅ 正確！She goes to school.';
-      fb.className = 'correct-text';
-      
-      // 2秒後自動清空進入下一題
-      setTimeout(() => {
-        aiInput.value = ''; // 清空輸入框
-        drawBackground();   // 清空畫布
-        fb.textContent = '';
-        points = [];
-      }, 2000);
+      // --- 判斷對錯 ---
+      if (userAnswer === correctAnswer) {
+        fb.textContent = '✅ 完全正確！';
+        fb.className = 'correct-text';
+      } else {
+        fb.textContent = '❌ 拼寫有誤，請看下方解析。';
+        fb.className = 'wrong-text';
+      }
+
+      // 無論對錯，都顯示語法解析
+      explanation.style.display = 'block';
     });
+  </script>
+</body>
+</html>
   </script>
 </body>
 </html>
