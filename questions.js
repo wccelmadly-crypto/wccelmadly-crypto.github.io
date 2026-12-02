@@ -2,72 +2,74 @@
 // 🌟 題庫與學習資訊設定檔 (questions.js)
 // ==========================================
 
-// 1. 這裡設定這整個章節的學習目標與語法規則
-// 為了方便測試，你可以隨時把 title 和 content 改成任何你想教的主題
 const grammarTopic = {
-  title: "📖 語法小知識：掌握常見動詞 (is / am / are / can / has / have)",
+  title: "📖 語法邏輯：看詞性，填動詞！",
   content: `
-    <p><strong>1. Be 動詞 (is / am / are)：</strong> 表示「是」或「狀態」。</p>
-    <p>• <strong>I</strong> 配 <span class="highlight-rule">am</span>；<strong>He / She / It</strong> 配 <span class="highlight-rule">is</span>；<strong>You / We / They</strong> 配 <span class="highlight-rule">are</span>。</p>
+    <p>英文句子的填空，不是靠死記，而是看<strong>「詞性（Part of Speech）」</strong>！</p>
     <br>
-    <p><strong>2. 助動詞 (can)：</strong> 表示「能力」或「可以」。</p>
-    <p>• 後面必須接 <strong>動詞原形</strong>（例如：I <span class="highlight-rule">can</span> <u>swim</u>）。</p>
+    <p><strong>1. 遇到「動詞 (Verb)」：</strong></p>
+    <p>如果句子裡已經有一個動作（例如 <u>help</u>, <u>play</u>, <u>go</u>），前面通常需要一個<strong>助動詞 (can)</strong> 來幫助它。</p>
+    <p style="color:#FFC107;">👉 公式：主語 + <span class="highlight-rule">can</span> + <u>動詞原形</u></p>
     <br>
-    <p><strong>3. 擁有動詞 (has / have)：</strong> 表示「有」。</p>
-    <p>• <strong>He / She / It</strong>（單數）配 <span class="highlight-rule">has</span>；<strong>I / You / We / They</strong> 配 <span class="highlight-rule">have</span>。</p>
+    <p><strong>2. 遇到「名詞 (Noun)」或「形容詞 (Adjective)」：</strong></p>
+    <p>如果句子沒有動作，而是描述「是什麼」或「狀態」，就需要用 <strong>Be 動詞 (is / am / are)</strong>。</p>
+    <p style="color:#FFC107;">👉 公式：主語 + <span class="highlight-rule">is/am/are</span> + <u>名詞/形容詞</u></p>
+    <br>
+    <p><strong>3. 遇到「擁有物 (Possession)」：</strong></p>
+    <p>如果後面跟著一個名詞，表示「有」這個東西，就要用 <strong>have / has</strong>。</p>
+    <p style="color:#FFC107;">👉 公式：主語 + <span class="highlight-rule">have/has</span> + <u>名詞</u></p>
   `
 };
 
-// 2. 這裡是你的題庫，包含不同情境來測試同一個語法點
 const questionBank = [
-  // --- 測試群組 1：Be 動詞 (is/am/are) ---
+  // --- 測試群組 1：動詞 (Verb) 前面用 can ---
   {
-    question: 'I <span class="blank">___</span> very hungry.',
+    question: 'I <span class="blank">___</span> <u>help</u> you with this.',
+    answer: 'can',
+    reason: '你看到 <u>help</u> 是一個 <strong>動詞 (Verb)</strong>。表示能力或允許，動詞前面需要加助動詞 <strong>can</strong>。'
+  },
+  {
+    question: 'She <span class="blank">___</span> <u>speak</u> English well.',
+    answer: 'can',
+    reason: '<u>speak</u> 是 <strong>動詞 (Verb)</strong>（說）。主語 She 有能力做這個動作，所以前面填 <strong>can</strong>，後面的動詞保持原形。'
+  },
+  {
+    question: 'They <span class="blank">___</span> <u>play</u> the piano.',
+    answer: 'can',
+    reason: '<u>play</u> 是 <strong>動詞 (Verb)</strong>（彈奏）。他們有能力做，所以填 <strong>can</strong>。'
+  },
+
+  // --- 測試群組 2：名詞 / 形容詞 前面用 Be 動詞 (is/am/are) ---
+  {
+    question: 'I <span class="blank">___</span> a <u>student</u>.',
     answer: 'am',
-    reason: '主語係 <strong>I</strong>，所以 Be 動詞要用 <strong>am</strong>。'
+    reason: '<u>student</u> 是 <strong>名詞 (Noun)</strong>，句子沒有動作。主語是 I，所以 Be 動詞填 <strong>am</strong>。'
   },
   {
-    question: 'They <span class="blank">___</span> playing basketball.',
-    answer: 'are',
-    reason: '主語係 <strong>They</strong>（複數），所以 Be 動詞要用 <strong>are</strong>。'
-  },
-  {
-    question: 'It <span class="blank">___</span> a sunny day.',
+    question: 'She <span class="blank">___</span> very <u>happy</u>.',
     answer: 'is',
-    reason: '主語係 <strong>It</strong>（單數），所以 Be 動詞要用 <strong>is</strong>。'
+    reason: '<u>happy</u> 是 <strong>形容詞 (Adjective)</strong>（開心的）。主語是 She（單數），所以填 <strong>is</strong>。'
+  },
+  {
+    question: 'The apples <span class="blank">___</span> <u>red</u>.',
+    answer: 'are',
+    reason: '主語 The apples 是複數，<u>red</u> 是<strong>形容詞 (Adjective)</strong>，所以 Be 動詞填 <strong>are</strong>。'
   },
 
-  // --- 測試群組 2：助動詞 (can) ---
+  // --- 測試群組 3：表示擁有，後面接名詞 (has/have) ---
   {
-    question: 'I <span class="blank">___</span> help you with your homework.',
-    answer: 'can',
-    reason: '句子中有動詞 <strong>help</strong>，表示「能力/可以」，所以要用助動詞 <strong>can</strong>。'
-  },
-  {
-    question: 'She <span class="blank">___</span> speak three languages.',
-    answer: 'can',
-    reason: '句子中有動詞 <strong>speak</strong>，而且主語是 She，表示能力，用 <strong>can</strong>（後面動詞保持原形）。'
-  },
-  {
-    question: 'We <span class="blank">___</span> go to the park tomorrow.',
-    answer: 'can',
-    reason: '句子中有動詞 <strong>go</strong>，表示「可以」，用 <strong>can</strong>。'
-  },
-
-  // --- 測試群組 3：擁有動詞 (has/have) ---
-  {
-    question: 'She <span class="blank">___</span> a beautiful cat.',
+    question: 'She <span class="blank">___</span> a <u>cat</u>.',
     answer: 'has',
-    reason: '主語係 <strong>She</strong>（第三人稱單數），表示「擁有」，動詞要用 <strong>has</strong>。'
+    reason: '表示「擁有」一隻 <u>cat</u>（<strong>名詞 Noun</strong>）。主語 She 是第三人稱單數，所以用 <strong>has</strong>。'
   },
   {
-    question: 'I <span class="blank">___</span> two brothers.',
+    question: 'I <span class="blank">___</span> two <u>brothers</u>.',
     answer: 'have',
-    reason: '主語係 <strong>I</strong>，表示「擁有」，動詞要用 <strong>have</strong>。'
+    reason: '表示「擁有」<u>brothers</u>（<strong>名詞 Noun</strong>）。主語是 I，所以用 <strong>have</strong>。'
   },
   {
-    question: 'They <span class="blank">___</span> a big house.',
+    question: 'We <span class="blank">___</span> a <u>big house</u>.',
     answer: 'have',
-    reason: '主語係 <strong>They</strong>（複數），表示「擁有」，動詞要用 <strong>have</strong>。'
+    reason: '<u>house</u> 是 <strong>名詞 (Noun)</strong>，表示擁有。主語 We 是複數，所以用 <strong>have</strong>。'
   }
 ];
