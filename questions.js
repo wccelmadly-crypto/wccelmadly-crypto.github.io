@@ -3,26 +3,34 @@
 // ==========================================
 
 const grammarTopic = {
-  title: "📖 語法邏輯：Be 動詞的變化與原形 (be)",
-  content: `
-    <p>你知道嗎？<strong>Be 動詞</strong>其實會「變身」！</p>
-    <p>它的原形是 <strong>be</strong>，但根據主語和時態，它會變成 <strong>am / is / are / was / were</strong>。</p>
+  title: "📖 語法邏輯總整理",
+  tab1: `
+    <h4 style="color:#3498db; margin-top:0;">1. Be 動詞的變化 (am / is / are)</h4>
+    <p style="color:#aaa; font-size:0.9em;">
+      • 描述<strong>身份</strong> (I am a student)<br>
+      • 描述<strong>狀態</strong> (He is happy)<br>
+      • 描述<strong>位置</strong> (They are at home)
+    </p>
+    <p style="color:#FFC107;">👉 配對：I 配 am；He/She/It 配 is；You/We/They 配 are。</p>
     <br>
-
-    <p><strong>1. 什麼時候用 am / is / are？</strong></p>
-    <p style="color:#aaa; font-size:0.9em;">當它是句子的<strong>主要動詞</strong>時（描述身份、狀態、位置）。<br>💡 例子：I <strong>am</strong> a student. (我是學生)</p>
+    <h4 style="color:#3498db;">2. Be 動詞的原形 (be)</h4>
+    <p style="color:#aaa; font-size:0.9em;">
+      • 跟在 <strong>to</strong> 後面：I want to <strong>be</strong> a doctor.<br>
+      • 跟在助動詞 (will/can) 後面：He will <strong>be</strong> happy.<br>
+      • 命令句開頭：Please <strong>be</strong> quiet.
+    </p>
+  `,
+  tab2: `
+    <h4 style="color:#3498db; margin-top:0;">3. 助動詞 (can)</h4>
+    <p style="color:#aaa; font-size:0.9em;">表示能力或允許。看到<strong>動作動詞</strong> (help, play)，前面就放 can。</p>
+    <p style="color:#FFC107;">👉 公式：主語 + can + 動詞原形</p>
     <br>
-
-    <p><strong>2. 什麼時候用原形 be？</strong></p>
-    <p style="color:#FFC107;">👉 時機 A：跟在「助動詞」或「不定詞 to」後面時，必須用原形 be。</p>
-    <p style="color:#aaa; font-size:0.9em;">💡 例子：I want to <strong>be</strong> a doctor. (我想<strong>成為</strong>醫生 - to 後面用 be)<br>💡 例子：He <strong>will be</strong> happy. (他將會開心 - will 後面用 be)<br>💡 例子：You <strong>can be</strong> anything. (你可以成為任何事物)</p>
+    <h4 style="color:#3498db;">4. 擁有動詞 (have / has)</h4>
+    <p style="color:#aaa; font-size:0.9em;">表示「有」某樣實質東西（後面接名詞）。</p>
+    <p style="color:#FFC107;">👉 配對：I/You/We/They 配 have；He/She/It 配 has。</p>
     <br>
-    <p style="color:#FFC107;">👉 時機 B：命令句（祈使句）的開頭。</p>
-    <p style="color:#aaa; font-size:0.9em;">💡 例子：Please <strong>be</strong> quiet. (請安靜 - 命令語氣用 be)</p>
-
-    <br><hr style="border-color:#444;"><br>
-    <p style="color:#4CAF50; font-size:1.1em; font-weight:bold;">💡 小提示：</p>
-    <p>你可以直接點擊題目中的 <strong>英文單字</strong>（有藍色虛線的），系統會顯示它的中文意思幫助你理解！</p>
+    <p style="color:#4CAF50; font-size:1em; font-weight:bold;">💡 小提示：</p>
+    <p>你可以直接點擊題目中的 <strong>英文單字</strong>，系統會顯示中文意思！</p>
   `
 };
 
@@ -33,7 +41,7 @@ const questionBank = [
   {
     question: 'I want to <span class="blank">___</span> a <span class="word" data-cn="醫生">doctor</span>.',
     answer: 'be',
-    reason: '看到 <strong>to</strong> 後面，動詞必須用原形 <strong>be</strong>。這裡的 be 意思是「成為」。'
+    reason: '看到 <strong>to</strong> 後面，動詞必須用原形 <strong>be</strong>。'
   },
   {
     question: 'Please <span class="blank">___</span> <span class="word" data-cn="安靜的">quiet</span>.',
