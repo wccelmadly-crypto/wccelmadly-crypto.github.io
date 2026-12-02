@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>手寫填空 Prototype v19 (描紅模板)</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; padding: 20px; max-width: 600px; margin: auto; background: #1e1e1e; color: white; }
+    .question { font-size: 1.5em; margin-bottom: 20px; text-align: center; }
+    .blank { color: #4CAF50; font-weight: bold; }
+    
+    .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; background: #333; padding: 10px; border-radius: 8px; }
+    .simulate-box input { padding: 8px; font-size: 1.2em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 120px; text-align: center; text-transform: lowercase;}
+    
+    .zone-labels { display: flex; width: 100%; margin-bottom: 5px; text-align: center; font-size: 1.2em; color: #666; font-weight: bold; }
+    .zone-labels div { flex: 1; }
+    
+    canvas { border: 2px dashed #666; border-radius: 12px; touch-action: none; width: 100%; height: 200px; background: #fff; cursor: crosshair; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .buttons { margin-top: 15px; display: flex; gap: 10px; justify-content: center; }
+    button { padding: 12px 24px; font-size: 1.1em; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.2s;}
+    button:active { transform: scale(0.95); }
+    #submitBtn { background: #4CAF50; color: white; }
+    #clearBtn { background: #555; color: white; }
+    #feedback { margin-top: 20px; font-size: 1.1em; font-weight: bold; text-align: center; min-height: 40px; line-height: 1.4;}
+    .correct-text { color: #4CAF50; }
+    .wrong-text { color: #f44336; }
+    .warning-text { color: #FFC107; }
+  </style>
+</head>
+<body>
+
+  <div class="question">She <span class="blank">___</span> (go) to school every day.</div>
+  
+  <div class="simulate-box">
+    <span>輸入答案生成模板：</span>
+    <input type="text" id="aiInput" placeholder="例如：goes" autocomplete="off" maxlength="4">
+  </div>
+
+  <div class="zone-labels">
+    <div>1</div><div>2</div><div>3</div><div>4</div>
+  </div>
+
+  <canvas id="pad"></canvas>
+
+  <div class="buttons">
+    <button id="clearBtn">清除重寫</button>
+    <button id="submitBtn">提交答案</button>
+  </div>
+  <div id="feedback"></div>
+
+  <script>
+    const canvas = document.getElementById('pad');
+    const ctx = canvas.getContext('2d');
+    const aiInput = document.getElementById('aiInput');
+    let drawing = false;
+    let lastX = 0, lastY = 0;
+    let points = []; 
+
+    // 核心：繪製背景與動態模板
+    function drawBackground() {
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width / 4;
+      const h = rect.height;
+
+      // 清除畫布
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      // 1. 畫分隔虛線
+      ctx.strokeStyle = '#eee';
+      ctx.setLineDash([8, 8]);
+      ctx.lineWidth = 2;
+      for (let i = 1; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(w * i, 0);
+        ctx.lineTo(w * i, h);
+        ctx.stroke();
+      }
+
+      // 2. 畫描紅模板 (基於輸入框的值)
+      const templateText = aiInput.value.trim().toLowerCase();
+      if (templateText.length > 0 && templateText.length <= 4) {
+        ctx.font = 'bold 80px Arial'; // 模板字體大小 (可自行調整)
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle'; // 垂直居中
+        ctx.strokeStyle = '#e0e0e0'; // 淺灰色模板
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]); // 虛線外框
+
+        for (let i = 0; i < 4; i++) {
+          const char = templateText[i] || ' '; // 如果不足4個字，用空格填補
+          if (char !== ' ') {
+            // 將字母繪製在每個格子的正中央
+            // y = h * 0.5 稍微調整高度讓字體居中
+            ctx.strokeText(char, (i + 0.5) * w, h * 0.5);
+          }
+        }
+      }
+      ctx.setLineDash([]); // 恢復實線
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+      drawBackground(); 
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // 監聽輸入框：每次打字就重新繪製模板
+    aiInput.addEventListener('input', () => {
+      drawBackground();
+    });
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      drawing = true;
+      const pos = getPos(e);
+      lastX = pos.x; lastY = pos.y;
+      points.push({x: pos.x, y: pos.y});
+      
+      ctx.strokeStyle = '#222'; // 用戶筆跡顏色 (深色)
+      ctx.fillStyle = '#222';
+      ctx.beginPath();
+      ctx.arc(lastX, lastY, 2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      points.push({x: pos.x, y: pos.y});
+      
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      const midX = (lastX + pos.x) / 2;
+      const midY = (lastY + pos.y) / 2;
+      ctx.quadraticCurveTo(lastX, lastY, midX, midY);
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      
+      lastX = pos.x; lastY = pos.y;
+    });
+
+    canvas.addEventListener('pointerup', () => { drawing = false; });
+    canvas.addEventListener('pointerleave', () => { drawing = false; });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      drawBackground(); // 重繪背景（會清空用戶筆跡並保留模板）
+      document.getElementById('feedback').textContent = '';
+      points = [];
+    });
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const userAnswer = aiInput.value.trim().toLowerCase();
+      const correctAnswer = 'goes';
+      const fb = document.getElementById('feedback');
+
+      // 檢查 1：輸入的答案是否正確
+      if (userAnswer !== correctAnswer) {
+        fb.textContent = `❌ 拼寫錯誤！正確答案是 goes。`;
+        fb.className = 'wrong-text';
+        return;
+      }
+
+      // 檢查 2：有沒有寫字
+      if (points.length < 10) {
+        fb.textContent = '⚠️ 請先沿著模板寫字！';
+        fb.className = 'warning-text';
+        return; 
+      }
+
+      // 檢查 3：每個格仔都要有筆跡
+      const rect = canvas.getBoundingClientRect();
+      const zoneWidth = rect.width / 4;
+      let zones = [{ points: [] }, { points: [] }, { points: [] }, { points: [] }];
+
+      points.forEach(p => {
+        let zoneIndex = Math.floor(p.x / zoneWidth);
+        if (zoneIndex < 0) zoneIndex = 0;
+        if (zoneIndex > 3) zoneIndex = 3;
+        zones[zoneIndex].points.push(p);
+      });
+
+      for (let i = 0; i < 4; i++) {
+        if (zones[i].points.length < 5) {
+          fb.textContent = `⚠️ 請喺第 ${i+1} 格入面寫字！`;
+          fb.className = 'warning-text';
+          return;
+        }
+      }
+
+      // --- 全部通過 ---
+      fb.textContent = '✅ 正確！She goes to school.';
+      fb.className = 'correct-text';
+      
+      // 2秒後自動清空進入下一題
+      setTimeout(() => {
+        aiInput.value = ''; // 清空輸入框
+        drawBackground();   // 清空畫布
+        fb.textContent = '';
+        points = [];
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
