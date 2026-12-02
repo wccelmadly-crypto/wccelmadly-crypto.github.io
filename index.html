@@ -3,10 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>手寫填空 Prototype v25 (動態增長格仔)</title>
+  <title>手寫填空 v27 (可跳過教學)</title>
   <style>
     body { font-family: -apple-system, sans-serif; padding: 20px; max-width: 600px; margin: auto; background: #1e1e1e; color: white; }
-    .question { font-size: 1.5em; margin-bottom: 20px; text-align: center; min-height: 40px;}
+    
+    /* 學習資訊卡片 */
+    #studySection { display: block; margin-bottom: 20px; }
+    .study-info { background: #2c3e50; padding: 15px; border-radius: 10px; border-left: 5px solid #3498db; }
+    .study-info h3 { margin: 0 0 10px 0; color: #3498db; font-size: 1.1em; }
+    .study-info p { margin: 5px 0; font-size: 0.95em; line-height: 1.5; color: #ecf0f1; }
+    .highlight-rule { color: #FFC107; font-weight: bold; }
+    
+    /* 跳過按鈕 */
+    #skipBtn { width: 100%; background: #3498db; color: white; padding: 12px; font-size: 1.1em; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 15px; transition: 0.2s;}
+    #skipBtn:active { transform: scale(0.98); }
+    
+    /* 複習按鈕 */
+    #showInfoBtn { display: none; width: 100%; background: #555; color: white; padding: 10px; font-size: 1em; border: none; border-radius: 8px; cursor: pointer; margin-bottom: 15px; }
+
+    /* 題目與畫板區塊 */
+    #testSection { display: none; } /* 預設隱藏，等用戶按跳過或準備好才顯示 */
+    
+    .question { font-size: 1.5em; margin-bottom: 20px; text-align: center; min-height: 40px; }
     .blank { color: #4CAF50; font-weight: bold; }
     
     .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; background: #333; padding: 10px; border-radius: 8px; }
@@ -17,8 +35,8 @@
     
     canvas { border: 2px dashed #666; border-radius: 12px; touch-action: none; width: 100%; height: 200px; background: #fff; cursor: crosshair; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
     .buttons { margin-top: 15px; display: flex; gap: 10px; justify-content: center; }
-    button { padding: 12px 24px; font-size: 1.1em; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.2s;}
-    button:active { transform: scale(0.95); }
+    button.action-btn { padding: 12px 24px; font-size: 1.1em; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.2s;}
+    button.action-btn:active { transform: scale(0.95); }
     #submitBtn { background: #4CAF50; color: white; }
     #clearBtn { background: #555; color: white; }
     #nextBtn { background: #2196F3; color: white; display: none; } 
@@ -41,47 +59,64 @@
 </head>
 <body>
 
-  <div class="question" id="questionText"></div>
-  
-  <div class="simulate-box">
-    <span>輸入答案生成模板：</span>
-    <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off" maxlength="6">
+  <!-- 學習資訊區塊 -->
+  <div id="studySection">
+    <div class="study-info">
+      <h3>📖 語法小知識：Be 動詞 (is / am / are)</h3>
+      <p>Be 動詞會根據主語改變：</p>
+      <p>• <strong>I</strong> 配搭 <span class="highlight-rule">am</span></p>
+      <p>• <strong>He / She / It</strong> (單數) 配搭 <span class="highlight-rule">is</span></p>
+      <p>• <strong>You / We / They</strong> (複數) 配搭 <span class="highlight-rule">are</span></p>
+    </div>
+    <button id="skipBtn">我懂了，直接做題 ➔</button>
   </div>
 
-  <div class="zone-labels" id="zoneLabels"></div>
+  <!-- 做題區塊 -->
+  <div id="testSection">
+    <button id="showInfoBtn">💡 查看語法提示</button>
+    
+    <div class="question" id="questionText"></div>
+    
+    <div class="simulate-box">
+      <span>輸入答案生成模板：</span>
+      <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off" maxlength="6">
+    </div>
 
-  <canvas id="pad"></canvas>
+    <div class="zone-labels" id="zoneLabels"></div>
 
-  <div class="buttons">
-    <button id="clearBtn">清除重寫</button>
-    <button id="submitBtn">提交答案</button>
-    <button id="nextBtn">下一題 ➔</button>
-  </div>
-  
-  <div id="feedback"></div>
+    <canvas id="pad"></canvas>
 
-  <div id="explanation">
-    <h3>💡 語法解析</h3>
-    <p><strong>正確答案：</strong> <span class="highlight" id="expAnswer"></span></p>
-    <p><strong>為什麼？</strong><br><span id="expReason"></span></p>
+    <div class="buttons">
+      <button class="action-btn" id="clearBtn">清除重寫</button>
+      <button class="action-btn" id="submitBtn">提交答案</button>
+      <button class="action-btn" id="nextBtn">下一題 ➔</button>
+    </div>
+    
+    <div id="feedback"></div>
+
+    <div id="explanation">
+      <h3>💡 語法解析</h3>
+      <p><strong>正確答案：</strong> <span class="highlight" id="expAnswer"></span></p>
+      <p><strong>為什麼？</strong><br><span id="expReason"></span></p>
+    </div>
   </div>
 
   <script>
     const questionBank = [
       {
-        question: 'She <span class="blank">___</span> (go) to school every day.',
-        answer: 'goes',
-        reason: '1. 主語係 She（第三人稱單數）。<br>2. every day 表示一般現在時。<br>3. 第三人稱單數動詞加 -s 或 -es。<br>4. go 結尾係 o，所以加 -es 變成 goes。'
-      },
-      {
-        question: 'They <span class="blank">___</span> (play) football yesterday.',
-        answer: 'played',
-        reason: '1. 主語係 They（複數）。<br>2. yesterday 表示過去式（Past Tense）。<br>3. 規則動詞過去式直接加 -ed，變成 played。'
-      },
-      {
-        question: 'I <span class="blank">___</span> (be) a student.',
+        question: 'I <span class="blank">___</span> a student.',
         answer: 'am',
-        reason: '1. 主語係 I（第一人稱單數）。<br>2. 現在式 be 動詞中，I 必須配搭 am。'
+        reason: '主語係 <strong>I</strong>（第一人稱單數），所以 Be 動詞要用 am。'
+      },
+      {
+        question: 'She <span class="blank">___</span> very happy.',
+        answer: 'is',
+        reason: '主語係 <strong>She</strong>（第三人稱單數），所以 Be 動詞要用 is。'
+      },
+      {
+        question: 'They <span class="blank">___</span> playing football.',
+        answer: 'are',
+        reason: '主語係 <strong>They</strong>（複數），所以 Be 動詞要用 are。'
       }
     ];
 
@@ -91,23 +126,40 @@
     const nextBtn = document.getElementById('nextBtn');
     const zoneLabels = document.getElementById('zoneLabels');
     
-    let currentQuestionIndex = 0; 
+    const studySection = document.getElementById('studySection');
+    const testSection = document.getElementById('testSection');
+    const skipBtn = document.getElementById('skipBtn');
+    const showInfoBtn = document.getElementById('showInfoBtn');
     
-    // 🌟 新概念：畫布永遠預留 6 格空間，但只會亮起用戶輸入的格數
-    const MAX_COLUMNS = 6; 
-    let activeColumns = 0; // 目前亮起的格數（等於輸入的字數）
+    let currentQuestionIndex = 0; 
+    const MAX_COLUMNS = 5; 
+    let activeColumns = 0; 
 
     let drawing = false;
     let lastX = 0, lastY = 0;
     let points = []; 
 
+    // 點擊跳過：隱藏資訊，顯示題目
+    skipBtn.addEventListener('click', () => {
+      studySection.style.display = 'none';
+      testSection.style.display = 'block';
+      showInfoBtn.style.display = 'block'; // 顯示複習按鈕
+      resizeCanvas(); // 因為畫布從隱藏變顯示，需要重新計算大小
+      loadQuestion();
+    });
+
+    // 點擊複習：彈出 Alert 或者顯示卡片（這裡用簡單的切換）
+    showInfoBtn.addEventListener('click', () => {
+      // 簡單做法：彈出 alert 顯示規則，或者切換回上方區塊
+      alert("📖 語法提示：\nI 配搭 am\nHe / She / It 配搭 is\nYou / We / They 配搭 are");
+    });
+
     function loadQuestion() {
       const q = questionBank[currentQuestionIndex];
       document.getElementById('questionText').innerHTML = q.question;
       
-      // 載入新題目時，清空輸入框
       aiInput.value = '';
-      activeColumns = 0; // 一開始 0 格
+      activeColumns = 0; 
       
       document.getElementById('feedback').textContent = '';
       document.getElementById('explanation').style.display = 'none';
@@ -118,7 +170,6 @@
       drawBackground();
     }
 
-    // 更新上方的 1, 2, 3 標籤
     function updateLabels() {
       zoneLabels.innerHTML = '';
       for (let i = 1; i <= activeColumns; i++) {
@@ -126,7 +177,6 @@
         div.textContent = i;
         zoneLabels.appendChild(div);
       }
-      // 補齊空格，讓排版不會跑掉
       for (let i = activeColumns; i < MAX_COLUMNS; i++) {
         const div = document.createElement('div');
         div.textContent = '';
@@ -134,21 +184,17 @@
       }
     }
 
-    // 繪製背景
     function drawBackground() {
       const rect = canvas.getBoundingClientRect();
-      // 固定分成 6 格，確保每個字的大小不會因為字數改變而忽大忽小
       const w = rect.width / MAX_COLUMNS; 
       const h = rect.height;
 
       ctx.clearRect(0, 0, rect.width, rect.height);
 
-      // 1. 畫格仔虛線（只畫亮起的部分）
       ctx.strokeStyle = '#eee'; 
       ctx.setLineDash([8, 8]);
       ctx.lineWidth = 2;
       
-      // 畫出目前 activeColumns 範圍內的線
       for (let i = 1; i <= activeColumns; i++) {
         ctx.beginPath();
         ctx.moveTo(w * i, 0);
@@ -156,13 +202,11 @@
         ctx.stroke();
       }
       
-      // 如果還沒滿，把右邊的空白區稍微遮蓋，讓視覺聚焦（可選）
       if (activeColumns > 0) {
         ctx.fillStyle = 'rgba(200, 200, 200, 0.1)';
         ctx.fillRect(w * activeColumns, 0, rect.width - w * activeColumns, h);
       }
 
-      // 2. 畫描紅模板
       const templateText = aiInput.value.trim().toLowerCase();
       if (templateText.length > 0) {
         const fontSize = Math.min(80, w * 0.7); 
@@ -191,7 +235,6 @@
     }
     window.addEventListener('resize', resizeCanvas);
 
-    // 監聽輸入：每打一個字，格仔就增加
     aiInput.addEventListener('input', () => {
       activeColumns = aiInput.value.length;
       updateLabels();
@@ -204,7 +247,7 @@
     }
 
     canvas.addEventListener('pointerdown', (e) => {
-      if (activeColumns === 0) return; // 如果沒有格仔，不給畫
+      if (activeColumns === 0) return; 
       drawing = true;
       const pos = getPos(e);
       lastX = pos.x; lastY = pos.y;
@@ -262,27 +305,6 @@
         return; 
       }
 
-      // 檢查每個亮起的格仔是否都有筆跡
-      const rect = canvas.getBoundingClientRect();
-      const zoneWidth = rect.width / MAX_COLUMNS;
-      let zones = Array.from({length: activeColumns}, () => ({ points: [] }));
-
-      points.forEach(p => {
-        let zoneIndex = Math.floor(p.x / zoneWidth);
-        // 只記錄在亮起範圍內的筆跡
-        if (zoneIndex >= 0 && zoneIndex < activeColumns) {
-          zones[zoneIndex].points.push(p);
-        }
-      });
-
-      for (let i = 0; i < activeColumns; i++) {
-        if (zones[i].points.length < 5) {
-          fb.textContent = `⚠️ 請喺第 ${i+1} 格入面寫字！`;
-          fb.className = 'warning-text';
-          return;
-        }
-      }
-
       if (userAnswer === currentQ.answer) {
         fb.textContent = '✅ 完全正確！';
         fb.className = 'correct-text';
@@ -308,8 +330,9 @@
       }
     });
 
-    resizeCanvas();
-    loadQuestion();
+    // 預設先顯示學習資訊，把測試區隱藏
+    studySection.style.display = 'block';
+    testSection.style.display = 'none';
   </script>
 </body>
 </html>
