@@ -3,20 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>手寫填空 (系統引擎)</title>
+  <title>手寫填空 (分頁字典版)</title>
   <style>
     body { font-family: -apple-system, sans-serif; padding: 20px; max-width: 600px; margin: auto; background: #1e1e1e; color: white; }
     #studySection { display: block; margin-bottom: 20px; }
     .study-info { background: #2c3e50; padding: 15px; border-radius: 10px; border-left: 5px solid #3498db; }
     .study-info h3 { margin: 0 0 10px 0; color: #3498db; font-size: 1.1em; }
+    
+    /* 分頁按鈕樣式 */
+    .tabs { display: flex; border-bottom: 1px solid #444; margin-bottom: 15px; }
+    .tab-btn { flex: 1; padding: 10px; background: transparent; color: #aaa; border: none; font-size: 1em; font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s; }
+    .tab-btn:hover { color: white; }
+    .tab-btn.active { color: #3498db; border-bottom-color: #3498db; }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
     .study-info p { margin: 5px 0; font-size: 0.95em; line-height: 1.5; color: #ecf0f1; }
-    .highlight-rule { color: #FFC107; font-weight: bold; }
+    
     #skipBtn { width: 100%; background: #3498db; color: white; padding: 12px; font-size: 1.1em; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 15px; transition: 0.2s;}
     #skipBtn:active { transform: scale(0.98); }
     #showInfoBtn { display: none; width: 100%; background: #555; color: white; padding: 10px; font-size: 1em; border: none; border-radius: 8px; cursor: pointer; margin-bottom: 15px; }
+    
     #testSection { display: none; }
-    .question { font-size: 1.5em; margin-bottom: 20px; text-align: center; min-height: 40px; }
+    .question { font-size: 1.5em; margin-bottom: 20px; text-align: center; min-height: 40px; line-height: 1.6; }
     .blank { color: #4CAF50; font-weight: bold; }
+    .word { color: #64B5F6; border-bottom: 2px dashed #64B5F6; cursor: pointer; transition: 0.2s; padding: 0 2px; }
+    .word:hover { background: rgba(100, 181, 246, 0.2); }
+    .word:active { transform: scale(0.95); }
+    #dictTooltip { display: none; text-align: center; font-size: 1em; color: #FFC107; background: #333; padding: 8px; border-radius: 6px; margin-top: -15px; margin-bottom: 15px; }
+
     .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; background: #333; padding: 10px; border-radius: 8px; }
     .simulate-box input { padding: 8px; font-size: 1.2em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 120px; text-align: center; text-transform: lowercase;}
     .zone-labels { display: flex; width: 100%; margin-bottom: 5px; text-align: center; font-size: 1.2em; color: #666; font-weight: bold; }
@@ -44,7 +60,17 @@
   <div id="studySection">
     <div class="study-info">
       <h3 id="studyTitle">📖 語法小知識</h3>
-      <div id="studyContent"></div>
+      
+      <!-- 分頁按鈕 -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(1)">Be 動詞</button>
+        <button class="tab-btn" onclick="switchTab(2)">其他動詞</button>
+      </div>
+      
+      <!-- 分頁內容 -->
+      <div id="tabContent1" class="tab-content active"></div>
+      <div id="tabContent2" class="tab-content"></div>
+
     </div>
     <button id="skipBtn">我懂了，直接做題 ➔</button>
   </div>
@@ -52,6 +78,8 @@
   <div id="testSection">
     <button id="showInfoBtn">💡 查看語法提示</button>
     <div class="question" id="questionText"></div>
+    <div id="dictTooltip"></div>
+
     <div class="simulate-box">
       <span>輸入答案生成模板：</span>
       <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off" maxlength="6">
@@ -79,6 +107,8 @@
     const aiInput = document.getElementById('aiInput');
     const nextBtn = document.getElementById('nextBtn');
     const zoneLabels = document.getElementById('zoneLabels');
+    const dictTooltip = document.getElementById('dictTooltip');
+    const questionText = document.getElementById('questionText');
     
     const studySection = document.getElementById('studySection');
     const testSection = document.getElementById('testSection');
@@ -92,9 +122,21 @@
     let lastX = 0, lastY = 0;
     let points = []; 
 
+    // 分頁切換邏輯
+    function switchTab(tabIndex) {
+      document.getElementById('tabContent1').classList.remove('active');
+      document.getElementById('tabContent2').classList.remove('active');
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById('tabContent' + tabIndex).classList.add('active');
+      document.querySelectorAll('.tab-btn')[tabIndex - 1].classList.add('active');
+    }
+
     function initApp() {
       document.getElementById('studyTitle').innerHTML = grammarTopic.title;
-      document.getElementById('studyContent').innerHTML = grammarTopic.content;
+      // 載入分頁內容
+      document.getElementById('tabContent1').innerHTML = grammarTopic.tab1;
+      document.getElementById('tabContent2').innerHTML = grammarTopic.tab2;
 
       skipBtn.addEventListener('click', () => {
         studySection.style.display = 'none';
@@ -105,13 +147,26 @@
       });
 
       showInfoBtn.addEventListener('click', () => {
-        alert(grammarTopic.content.replace(/<br>/g, '\n').replace(/<[^>]+>/g, ''));
+        // 提示框顯示兩個分頁的文字內容
+        let textContent = "【Be 動詞】\n" + grammarTopic.tab1.replace(/<[^>]+>/g, '') + "\n\n【其他動詞】\n" + grammarTopic.tab2.replace(/<[^>]+>/g, '');
+        alert(textContent);
       });
     }
 
+    questionText.addEventListener('click', (e) => {
+      if (e.target.classList.contains('word')) {
+        const cnMeaning = e.target.getAttribute('data-cn');
+        const englishWord = e.target.textContent;
+        dictTooltip.textContent = `📖 ${englishWord} 的中文是：${cnMeaning}`;
+        dictTooltip.style.display = 'block';
+        setTimeout(() => { dictTooltip.style.display = 'none'; }, 3000);
+      }
+    });
+
     function loadQuestion() {
       const q = questionBank[currentQuestionIndex];
-      document.getElementById('questionText').innerHTML = q.question;
+      questionText.innerHTML = q.question;
+      dictTooltip.style.display = 'none'; 
       aiInput.value = '';
       activeColumns = 0; 
       document.getElementById('feedback').textContent = '';
@@ -276,6 +331,9 @@
     });
 
     initApp();
+  </script>
+</body>
+</html>
   </script>
 </body>
 </html>
