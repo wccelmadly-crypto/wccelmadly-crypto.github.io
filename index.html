@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>手寫填空 Prototype v22 (隱藏提示與語法解析)</title>
+  <title>手寫填空 Prototype v23 (題庫系統)</title>
   <style>
     body { font-family: -apple-system, sans-serif; padding: 20px; max-width: 600px; margin: auto; background: #1e1e1e; color: white; }
-    .question { font-size: 1.5em; margin-bottom: 20px; text-align: center; }
+    .question { font-size: 1.5em; margin-bottom: 20px; text-align: center; min-height: 40px;}
     .blank { color: #4CAF50; font-weight: bold; }
     
-    /* 加回輸入框，但移除劇透 */
     .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; background: #333; padding: 10px; border-radius: 8px; }
     .simulate-box input { padding: 8px; font-size: 1.2em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 120px; text-align: center; text-transform: lowercase;}
     
@@ -22,13 +21,13 @@
     button:active { transform: scale(0.95); }
     #submitBtn { background: #4CAF50; color: white; }
     #clearBtn { background: #555; color: white; }
+    #nextBtn { background: #2196F3; color: white; display: none; } /* 下一題按鈕 */
     
     #feedback { margin-top: 20px; font-size: 1.2em; font-weight: bold; text-align: center; min-height: 30px; line-height: 1.4; }
     .correct-text { color: #4CAF50; }
     .wrong-text { color: #f44336; }
     .warning-text { color: #FFC107; }
     
-    /* 語法解析卡片樣式 */
     #explanation { 
       display: none; margin-top: 15px; padding: 20px; background: #2a2a2a; 
       border-radius: 12px; border-left: 6px solid #4CAF50; text-align: left;
@@ -42,9 +41,8 @@
 </head>
 <body>
 
-  <div class="question">She <span class="blank">___</span> (go) to school every day.</div>
+  <div class="question" id="questionText"></div>
   
-  <!-- 輸入框回歸，提示文字改為「請輸入」 -->
   <div class="simulate-box">
     <span>輸入答案生成模板：</span>
     <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off" maxlength="4">
@@ -59,31 +57,62 @@
   <div class="buttons">
     <button id="clearBtn">清除重寫</button>
     <button id="submitBtn">提交答案</button>
+    <button id="nextBtn">下一題 ➔</button>
   </div>
   
   <div id="feedback"></div>
 
-  <!-- 語法解析卡片 -->
   <div id="explanation">
     <h3>💡 語法解析</h3>
-    <p><strong>正確答案：</strong> <span class="highlight">goes</span></p>
-    <p><strong>為什麼？</strong><br>
-    1. 主語係 <strong>She</strong>（第三人稱單數）。<br>
-    2. 時間詞 <strong>every day</strong> 表示呢個係一般現在時（Simple Present Tense），而且係習慣。<br>
-    3. 喺一般現在時，當主語係第三人稱單數（He / She / It），動詞必須加 <strong>-s</strong> 或 <strong>-es</strong>。<br>
-    4. 因為 <strong>go</strong> 結尾係字母 'o'，所以我們要加 <strong>-es</strong>，變成 <span class="highlight">goes</span>。</p>
+    <p><strong>正確答案：</strong> <span class="highlight" id="expAnswer"></span></p>
+    <p><strong>為什麼？</strong><br><span id="expReason"></span></p>
   </div>
 
   <script>
+    // 🌟 這就是你的「題庫」！以後加題目，只需在這裡加 {} 就可以了
+    const questionBank = [
+      {
+        question: 'She <span class="blank">___</span> (go) to school every day.',
+        answer: 'goes',
+        reason: '1. 主語係 She（第三人稱單數）。<br>2. every day 表示一般現在時。<br>3. 第三人稱單數動詞加 -s 或 -es。<br>4. go 結尾係 o，所以加 -es 變成 goes。'
+      },
+      {
+        question: 'They <span class="blank">___</span> (play) football yesterday.',
+        answer: 'played',
+        reason: '1. 主語係 They（複數）。<br>2. yesterday 表示過去式（Past Tense）。<br>3. 規則動詞過去式直接加 -ed，變成 played。'
+      },
+      {
+        question: 'I <span class="blank">___</span> (be) a student.',
+        answer: 'am',
+        reason: '1. 主語係 I（第一人稱單數）。<br>2. 現在式 be 動詞中，I 必須配搭 am。'
+      }
+    ];
+
     const canvas = document.getElementById('pad');
     const ctx = canvas.getContext('2d');
     const aiInput = document.getElementById('aiInput');
+    const nextBtn = document.getElementById('nextBtn');
     
+    let currentQuestionIndex = 0; // 目前在第幾題
     let drawing = false;
     let lastX = 0, lastY = 0;
     let points = []; 
 
-    // 繪製背景（格仔 + 根據輸入生成的描紅模板）
+    // 載入題目
+    function loadQuestion() {
+      const q = questionBank[currentQuestionIndex];
+      document.getElementById('questionText').innerHTML = q.question;
+      
+      // 重置介面
+      aiInput.value = '';
+      aiInput.maxLength = q.answer.length; // 根據答案長度限制輸入字數
+      document.getElementById('feedback').textContent = '';
+      document.getElementById('explanation').style.display = 'none';
+      nextBtn.style.display = 'none';
+      points = [];
+      drawBackground();
+    }
+
     function drawBackground() {
       const rect = canvas.getBoundingClientRect();
       const w = rect.width / 4;
@@ -91,7 +120,6 @@
 
       ctx.clearRect(0, 0, rect.width, rect.height);
 
-      // 1. 畫格仔虛線
       ctx.strokeStyle = '#eee'; 
       ctx.setLineDash([8, 8]);
       ctx.lineWidth = 2;
@@ -102,15 +130,14 @@
         ctx.stroke();
       }
 
-      // 2. 畫描紅模板（根據輸入框的內容動態生成）
       const templateText = aiInput.value.trim().toLowerCase();
       if (templateText.length > 0 && templateText.length <= 4) {
         ctx.font = 'bold 80px Arial';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.strokeStyle = '#e0e0e0'; // 淺灰色
+        ctx.strokeStyle = '#e0e0e0';
         ctx.lineWidth = 2;
-        ctx.setLineDash([6, 6]); // 虛線外框
+        ctx.setLineDash([6, 6]);
 
         for (let i = 0; i < 4; i++) {
           const char = templateText[i] || ' ';
@@ -132,9 +159,7 @@
       drawBackground(); 
     }
     window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
 
-    // 監聽輸入框：每次打字就重新繪製模板
     aiInput.addEventListener('input', () => {
       drawBackground();
     });
@@ -149,7 +174,6 @@
       const pos = getPos(e);
       lastX = pos.x; lastY = pos.y;
       points.push({x: pos.x, y: pos.y});
-      
       ctx.strokeStyle = '#222';
       ctx.fillStyle = '#222';
       ctx.beginPath();
@@ -172,7 +196,6 @@
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.stroke();
-      
       lastX = pos.x; lastY = pos.y;
     });
 
@@ -180,33 +203,30 @@
     canvas.addEventListener('pointerleave', () => { drawing = false; });
 
     document.getElementById('clearBtn').addEventListener('click', () => {
-      drawBackground(); // 保留模板，清除筆跡
+      drawBackground();
       document.getElementById('feedback').textContent = '';
-      document.getElementById('explanation').style.display = 'none'; // 隱藏解析
+      document.getElementById('explanation').style.display = 'none';
       points = [];
     });
 
     document.getElementById('submitBtn').addEventListener('click', () => {
       const userAnswer = aiInput.value.trim().toLowerCase();
-      const correctAnswer = 'goes';
+      const currentQ = questionBank[currentQuestionIndex];
       const fb = document.getElementById('feedback');
       const explanation = document.getElementById('explanation');
 
-      // 檢查 1：有沒有輸入答案
       if (userAnswer === '') {
         fb.textContent = '⚠️ 請先在上方輸入答案生成模板！';
         fb.className = 'warning-text';
         return;
       }
 
-      // 檢查 2：有沒有寫字
       if (points.length < 10) {
         fb.textContent = '⚠️ 請先沿著模板寫字！';
         fb.className = 'warning-text';
         return; 
       }
 
-      // 檢查 3：每個格仔都要有筆跡
       const rect = canvas.getBoundingClientRect();
       const zoneWidth = rect.width / 4;
       let zones = [{ points: [] }, { points: [] }, { points: [] }, { points: [] }];
@@ -226,8 +246,7 @@
         }
       }
 
-      // --- 判斷對錯 ---
-      if (userAnswer === correctAnswer) {
+      if (userAnswer === currentQ.answer) {
         fb.textContent = '✅ 完全正確！';
         fb.className = 'correct-text';
       } else {
@@ -235,12 +254,30 @@
         fb.className = 'wrong-text';
       }
 
-      // 無論對錯，都顯示語法解析
+      // 填充解析內容並顯示
+      document.getElementById('expAnswer').textContent = currentQ.answer;
+      document.getElementById('expReason').innerHTML = currentQ.reason;
       explanation.style.display = 'block';
+
+      // 顯示「下一題」按鈕
+      nextBtn.style.display = 'block';
     });
-  </script>
-</body>
-</html>
+
+    // 下一題邏輯
+    nextBtn.addEventListener('click', () => {
+      if (currentQuestionIndex < questionBank.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion();
+      } else {
+        document.getElementById('feedback').textContent = '🎉 恭喜你完成所有關卡！';
+        document.getElementById('feedback').className = 'correct-text';
+        nextBtn.style.display = 'none';
+      }
+    });
+
+    // 網頁載入時先執行一次
+    resizeCanvas();
+    loadQuestion();
   </script>
 </body>
 </html>
