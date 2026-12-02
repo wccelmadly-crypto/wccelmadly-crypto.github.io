@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>手寫填空 (系統引擎)</title>
   <style>
-    /* 樣式保持不變 */
     body { font-family: -apple-system, sans-serif; padding: 20px; max-width: 600px; margin: auto; background: #1e1e1e; color: white; }
     #studySection { display: block; margin-bottom: 20px; }
     .study-info { background: #2c3e50; padding: 15px; border-radius: 10px; border-left: 5px solid #3498db; }
@@ -42,7 +41,6 @@
 </head>
 <body>
 
-  <!-- 學習資訊區塊 -->
   <div id="studySection">
     <div class="study-info">
       <h3 id="studyTitle">📖 語法小知識</h3>
@@ -51,7 +49,6 @@
     <button id="skipBtn">我懂了，直接做題 ➔</button>
   </div>
 
-  <!-- 做題區塊 -->
   <div id="testSection">
     <button id="showInfoBtn">💡 查看語法提示</button>
     <div class="question" id="questionText"></div>
@@ -74,10 +71,8 @@
     </div>
   </div>
 
-  <!-- 🌟 引入題庫文件 -->
   <script src="questions.js"></script>
 
-  <!-- 🌟 系統邏輯 -->
   <script>
     const canvas = document.getElementById('pad');
     const ctx = canvas.getContext('2d');
@@ -97,9 +92,7 @@
     let lastX = 0, lastY = 0;
     let points = []; 
 
-    // 初始化系統（載入題庫與資訊）
     function initApp() {
-      // 載入頂部學習資訊
       document.getElementById('studyTitle').innerHTML = grammarTopic.title;
       document.getElementById('studyContent').innerHTML = grammarTopic.content;
 
@@ -112,7 +105,6 @@
       });
 
       showInfoBtn.addEventListener('click', () => {
-        // 這裡可以改成顯示一個漂亮的彈窗，現在先用 alert
         alert(grammarTopic.content.replace(/<br>/g, '\n').replace(/<[^>]+>/g, ''));
       });
     }
@@ -283,11 +275,7 @@
       }
     });
 
-    // 啟動程式
     initApp();
-  </script>
-</body>
-</html>
   </script>
 </body>
 </html>
