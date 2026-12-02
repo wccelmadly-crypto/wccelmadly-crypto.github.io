@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>手寫填空 Prototype v23 (題庫系統)</title>
+  <title>手寫填空 Prototype v24 (動態格仔)</title>
   <style>
     body { font-family: -apple-system, sans-serif; padding: 20px; max-width: 600px; margin: auto; background: #1e1e1e; color: white; }
     .question { font-size: 1.5em; margin-bottom: 20px; text-align: center; min-height: 40px;}
@@ -12,6 +12,7 @@
     .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; background: #333; padding: 10px; border-radius: 8px; }
     .simulate-box input { padding: 8px; font-size: 1.2em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 120px; text-align: center; text-transform: lowercase;}
     
+    /* 標籤容器改為動態生成 */
     .zone-labels { display: flex; width: 100%; margin-bottom: 5px; text-align: center; font-size: 1.2em; color: #666; font-weight: bold; }
     .zone-labels div { flex: 1; }
     
@@ -21,7 +22,7 @@
     button:active { transform: scale(0.95); }
     #submitBtn { background: #4CAF50; color: white; }
     #clearBtn { background: #555; color: white; }
-    #nextBtn { background: #2196F3; color: white; display: none; } /* 下一題按鈕 */
+    #nextBtn { background: #2196F3; color: white; display: none; } 
     
     #feedback { margin-top: 20px; font-size: 1.2em; font-weight: bold; text-align: center; min-height: 30px; line-height: 1.4; }
     .correct-text { color: #4CAF50; }
@@ -45,12 +46,11 @@
   
   <div class="simulate-box">
     <span>輸入答案生成模板：</span>
-    <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off" maxlength="4">
+    <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off">
   </div>
 
-  <div class="zone-labels">
-    <div>1</div><div>2</div><div>3</div><div>4</div>
-  </div>
+  <!-- 數字標籤會由 JS 動態生成 -->
+  <div class="zone-labels" id="zoneLabels"></div>
 
   <canvas id="pad"></canvas>
 
@@ -69,7 +69,6 @@
   </div>
 
   <script>
-    // 🌟 這就是你的「題庫」！以後加題目，只需在這裡加 {} 就可以了
     const questionBank = [
       {
         question: 'She <span class="blank">___</span> (go) to school every day.',
@@ -92,20 +91,32 @@
     const ctx = canvas.getContext('2d');
     const aiInput = document.getElementById('aiInput');
     const nextBtn = document.getElementById('nextBtn');
+    const zoneLabels = document.getElementById('zoneLabels');
     
-    let currentQuestionIndex = 0; // 目前在第幾題
+    let currentQuestionIndex = 0; 
+    let currentWordLength = 4; // 紀錄當前題目的字母長度
+    
     let drawing = false;
     let lastX = 0, lastY = 0;
     let points = []; 
 
-    // 載入題目
     function loadQuestion() {
       const q = questionBank[currentQuestionIndex];
       document.getElementById('questionText').innerHTML = q.question;
       
-      // 重置介面
+      currentWordLength = q.answer.length; // 根據答案長度動態設定格子數
+      
+      // 1. 動態生成上方的數字標籤 (1, 2, 3...)
+      zoneLabels.innerHTML = '';
+      for (let i = 1; i <= currentWordLength; i++) {
+        const div = document.createElement('div');
+        div.textContent = i;
+        zoneLabels.appendChild(div);
+      }
+
+      // 2. 重置介面與輸入框
       aiInput.value = '';
-      aiInput.maxLength = q.answer.length; // 根據答案長度限制輸入字數
+      aiInput.maxLength = currentWordLength; 
       document.getElementById('feedback').textContent = '';
       document.getElementById('explanation').style.display = 'none';
       nextBtn.style.display = 'none';
@@ -113,36 +124,41 @@
       drawBackground();
     }
 
+    // 繪製背景（根據長度動態畫格仔和模板）
     function drawBackground() {
       const rect = canvas.getBoundingClientRect();
-      const w = rect.width / 4;
+      const w = rect.width / currentWordLength; // 每個格子的寬度
       const h = rect.height;
 
       ctx.clearRect(0, 0, rect.width, rect.height);
 
+      // 1. 畫格仔虛線
       ctx.strokeStyle = '#eee'; 
       ctx.setLineDash([8, 8]);
       ctx.lineWidth = 2;
-      for (let i = 1; i < 4; i++) {
+      for (let i = 1; i < currentWordLength; i++) {
         ctx.beginPath();
         ctx.moveTo(w * i, 0);
         ctx.lineTo(w * i, h);
         ctx.stroke();
       }
 
+      // 2. 畫描紅模板
       const templateText = aiInput.value.trim().toLowerCase();
-      if (templateText.length > 0 && templateText.length <= 4) {
-        ctx.font = 'bold 80px Arial';
+      if (templateText.length > 0) {
+        // 動態調整字體大小：格子越窄，字體越小，避免重疊
+        const fontSize = Math.min(80, w * 0.7); 
+        ctx.font = `bold ${fontSize}px Arial`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.strokeStyle = '#e0e0e0';
         ctx.lineWidth = 2;
         ctx.setLineDash([6, 6]);
 
-        for (let i = 0; i < 4; i++) {
-          const char = templateText[i] || ' ';
-          if (char !== ' ') {
-            ctx.strokeText(char, (i + 0.5) * w, h * 0.5);
+        for (let i = 0; i < templateText.length; i++) {
+          // 如果用戶輸入的長度超過格子數，就不畫
+          if (i < currentWordLength) {
+            ctx.strokeText(templateText[i], (i + 0.5) * w, h * 0.5);
           }
         }
       }
@@ -227,18 +243,21 @@
         return; 
       }
 
+      // 動態檢查每個格仔是否都有筆跡
       const rect = canvas.getBoundingClientRect();
-      const zoneWidth = rect.width / 4;
-      let zones = [{ points: [] }, { points: [] }, { points: [] }, { points: [] }];
+      const zoneWidth = rect.width / currentWordLength;
+      
+      // 動態建立 zones 陣列
+      let zones = Array.from({length: currentWordLength}, () => ({ points: [] }));
 
       points.forEach(p => {
         let zoneIndex = Math.floor(p.x / zoneWidth);
         if (zoneIndex < 0) zoneIndex = 0;
-        if (zoneIndex > 3) zoneIndex = 3;
+        if (zoneIndex >= currentWordLength) zoneIndex = currentWordLength - 1; // 防止越界
         zones[zoneIndex].points.push(p);
       });
 
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < currentWordLength; i++) {
         if (zones[i].points.length < 5) {
           fb.textContent = `⚠️ 請喺第 ${i+1} 格入面寫字！`;
           fb.className = 'warning-text';
@@ -254,16 +273,12 @@
         fb.className = 'wrong-text';
       }
 
-      // 填充解析內容並顯示
       document.getElementById('expAnswer').textContent = currentQ.answer;
       document.getElementById('expReason').innerHTML = currentQ.reason;
       explanation.style.display = 'block';
-
-      // 顯示「下一題」按鈕
       nextBtn.style.display = 'block';
     });
 
-    // 下一題邏輯
     nextBtn.addEventListener('click', () => {
       if (currentQuestionIndex < questionBank.length - 1) {
         currentQuestionIndex++;
@@ -275,7 +290,6 @@
       }
     });
 
-    // 網頁載入時先執行一次
     resizeCanvas();
     loadQuestion();
   </script>
