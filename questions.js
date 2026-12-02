@@ -108,6 +108,3 @@ const questionBank = [
     reason: '表示「擁有」。主語 It 是單數，所以用 <strong>has</strong>。'
   }
 ];
-    reason: '<u>house</u> 是 <strong>名詞 (Noun)</strong>，表示擁有。主語 We 是複數，所以用 <strong>have</strong>。'
-  }
-];
