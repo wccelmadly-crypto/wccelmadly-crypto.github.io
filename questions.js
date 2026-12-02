@@ -22,7 +22,7 @@ const grammarTopic = {
 
     <br><hr style="border-color:#444;"><br>
     <p style="color:#4CAF50; font-size:1.1em; font-weight:bold;">💡 小提示：</p>
-    <p>你可以直接點擊題目中的 <strong>英文單字</strong>，系統會顯示它的中文意思幫助你理解！</p>
+    <p>你可以直接點擊題目中的 <strong>英文單字</strong>（有藍色虛線的），系統會顯示它的中文意思幫助你理解！</p>
   `
 };
 
@@ -31,7 +31,6 @@ const questionBank = [
   // 模組 A：Be 動詞原形 (be)
   // ==========================================
   {
-    // 使用 span 包裝單字，並加上 data-cn 屬性儲存中文
     question: 'I want to <span class="blank">___</span> a <span class="word" data-cn="醫生">doctor</span>.',
     answer: 'be',
     reason: '看到 <strong>to</strong> 後面，動詞必須用原形 <strong>be</strong>。這裡的 be 意思是「成為」。'
@@ -56,6 +55,11 @@ const questionBank = [
     reason: '描述身份。主語是 I，Be 動詞用 <strong>am</strong>。'
   },
   {
+    question: 'He <span class="blank">___</span> very <span class="word" data-cn="疲倦的">tired</span>.',
+    answer: 'is',
+    reason: '描述狀態。主語 He 是單數，Be 動詞用 <strong>is</strong>。'
+  },
+  {
     question: 'The <span class="word" data-cn="書">books</span> <span class="blank">___</span> on the <span class="word" data-cn="書桌">desk</span>.',
     answer: 'are',
     reason: '描述位置。主語 books 是複數，Be 動詞用 <strong>are</strong>。'
@@ -69,6 +73,11 @@ const questionBank = [
     answer: 'can',
     reason: 'help 是動詞。表示能力，動詞前用助動詞 <strong>can</strong>。'
   },
+  {
+    question: 'She <span class="blank">___</span> <span class="word" data-cn="說">speak</span> English.',
+    answer: 'can',
+    reason: 'speak 是動詞。主語 She 有能力做，前面填 <strong>can</strong>。'
+  },
 
   // ==========================================
   // 模組 D：擁有動詞 (have / has)
@@ -76,6 +85,16 @@ const questionBank = [
   {
     question: 'She <span class="blank">___</span> a <span class="word" data-cn="貓">cat</span>.',
     answer: 'has',
-    reason: '表示擁有。主語 She 是單數，用 <strong>has</strong>。'
+    reason: '表示擁有。主語 She 是單數，所以用 <strong>has</strong>。'
+  },
+  {
+    question: 'I <span class="blank">___</span> two <span class="word" data-cn="兄弟">brothers</span>.',
+    answer: 'have',
+    reason: '表示擁有。主語是 I，所以用 <strong>have</strong>。'
+  },
+  {
+    question: 'They <span class="blank">___</span> a big <span class="word" data-cn="房子">house</span>.',
+    answer: 'have',
+    reason: '表示擁有。主語 They 是複數，所以用 <strong>have</strong>。'
   }
 ];
