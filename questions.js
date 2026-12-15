@@ -50,4 +50,13 @@ const knowledgePoints = [
           { word: "nice", pos: "adj." },
           { word: "girl", pos: "n." }
         ],
-        reason: "形容詞 nice 放喺名詞
+        reason: "形容詞 nice 放喺名詞 girl 前面，be 動詞 is 放主詞 She 後面：She is a nice girl。"
+      }
+    ]
+  },
+  {
+    title: "三、句型分類：基礎模板 A/B/C",
+    content: `
+      <p><strong>模板 A：pron./n. + v.</strong>（誰＋做什麼）</p>
+      <p class="example">He walks.（他走路。）</p>
+      <p><strong>模板 B：pron./n. + v
