@@ -17,20 +17,75 @@ const knowledgePoints = [
     practices: []
   },
   {
-    title: "二、句型模板 A/B/C + 詞性用法",
+    title: "二、模板 A：pron./n. + v.（誰＋做什麼）",
     content: `
-      <h3>模板 A：pron./n. + v.（誰＋做什麼）</h3>
       <p class="example">He walks.（他走路。）</p>
       <p>• <strong>名詞 (Noun)／代名詞 (Pronoun)</strong>：放句首當「主詞」（誰），或放動詞後當「受詞」（對象）。</p>
       <p>• <strong>動詞 (Verb)</strong>：放在主詞後面，表示動作或狀態。</p>
-
-      <h3>模板 B：pron./n. + v. + n.（誰＋做什麼＋什麼對象）</h3>
+    `,
+    practices: [
+      {
+        type: "fill",
+        question: `He <span class="blank">___</span> every day. (walk)`,
+        answer: "walks",
+        words: [
+          { word: "He", pos: "pron." },
+          { word: "___", pos: "v." },
+          { word: "every", pos: "adj." },
+          { word: "day", pos: "n." }
+        ],
+        reason: "主詞 He 係第三人稱單數，動詞 walk 要加 s 變成 walks。"
+      },
+      {
+        type: "correction",
+        question: `改錯：<span class="wrong-sentence">Tom live here</span> → 輸入正確句子`,
+        answer: "Tom lives here",
+        words: [
+          { word: "Tom", pos: "n." },
+          { word: "___", pos: "v." },
+          { word: "here", pos: "adv." }
+        ],
+        reason: "主詞 Tom 係第三人稱單數，動詞 live 要加 s 變成 lives：Tom lives here。"
+      }
+    ]
+  },
+  {
+    title: "三、模板 B：pron./n. + v. + n.（誰＋做什麼＋什麼對象）",
+    content: `
       <p class="example">I drink water.（我喝水。）</p>
       <p>• <strong>名詞 (Noun)／代名詞 (Pronoun)</strong>：放句首當「主詞」。</p>
       <p>• <strong>動詞 (Verb)</strong>：放在主詞後面。</p>
       <p>• <strong>名詞 (Noun)</strong>：放動詞後面當「受詞」（對象）。</p>
-
-      <h3>模板 C：pron./n. + v. + adj.（誰＋是／看起來＋怎麼樣）</h3>
+    `,
+    practices: [
+      {
+        type: "fill",
+        question: `I <span class="blank">___</span> water. (drink / drinks)`,
+        answer: "drink",
+        words: [
+          { word: "I", pos: "pron." },
+          { word: "___", pos: "v." },
+          { word: "water", pos: "n." }
+        ],
+        reason: "主詞 I 係第一人稱，動詞用原形 drink，唔加 s。"
+      },
+      {
+        type: "correction",
+        question: `改錯：<span class="wrong-sentence">She reads book</span> → 輸入正確句子`,
+        answer: "She reads a book",
+        words: [
+          { word: "She", pos: "pron." },
+          { word: "reads", pos: "v." },
+          { word: "___", pos: "art." },
+          { word: "book", pos: "n." }
+        ],
+        reason: "book 係單數可數名詞，前面要加冠詞 a：She reads a book。"
+      }
+    ]
+  },
+  {
+    title: "四、模板 C：pron./n. + v. + adj.（誰＋是／看起來＋怎麼樣）",
+    content: `
       <p class="example">Cats are cute.（貓很可愛。）</p>
       <p>• <strong>名詞 (Noun)／代名詞 (Pronoun)</strong>：放句首當「主詞」。</p>
       <p>• <strong>動詞 (Verb)</strong>：放在主詞後面（be 動詞 is / am / are）。</p>
@@ -64,7 +119,7 @@ const knowledgePoints = [
     ]
   },
   {
-    title: "三、演變模板（加入 adj/adv/art/prep/conj）",
+    title: "五、演變模板（加入 adj/adv/art/prep/conj）",
     content: `
       <p><strong>從模板 A 演變：</strong></p>
       <p>1. pron. + v. + adv.：<span class="example">He walks slowly.</span></p>
@@ -104,7 +159,7 @@ const knowledgePoints = [
     ]
   },
   {
-    title: "四、代名詞詳解 (Pronouns)",
+    title: "六、代名詞詳解 (Pronouns)",
     content: `
       <p>只要在指「我、你」，或是前面已經提過同一個人／物品，第二次起就會用代名詞代替，避免重複講一樣的名詞。</p>
       <table>
@@ -147,7 +202,7 @@ const knowledgePoints = [
     ]
   },
   {
-    title: "五、所有格形容詞詳解 (Possessive Adjectives)",
+    title: "七、所有格形容詞詳解 (Possessive Adjectives)",
     content: `
       <p>放在<strong>名詞前面</strong>（所有格形容詞 + 名詞），用來表示「誰的」東西。後面一定要接名詞，而且不需要再加 a / an / the。</p>
       <table>
