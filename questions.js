@@ -17,15 +17,24 @@ const knowledgePoints = [
     practices: []
   },
   {
-    title: "二、怎麼用詞性放進句子裡 (How to Use Them)",
+    title: "二、句型模板 A/B/C + 詞性用法",
     content: `
+      <h3>模板 A：pron./n. + v.（誰＋做什麼）</h3>
+      <p class="example">He walks.（他走路。）</p>
       <p>• <strong>名詞 (Noun)／代名詞 (Pronoun)</strong>：放句首當「主詞」（誰），或放動詞後當「受詞」（對象）。</p>
       <p>• <strong>動詞 (Verb)</strong>：放在主詞後面，表示動作或狀態。</p>
-      <p>• <strong>形容詞 (Adjective)</strong>：放在「名詞前面」，或 <span class="highlight">is / am / are</span> 後面。</p>
-      <p>• <strong>副詞 (Adverb)</strong>：放在「動詞後面」或「形容詞前面」。</p>
-      <p>• <strong>冠詞 (Article)</strong>：放在「單數名詞前面」。</p>
-      <p>• <strong>介詞 (Preposition)</strong>：放在「時間或地點名詞前面」。</p>
-      <p>• <strong>連接詞 (Conjunction)</strong>：放在兩個詞或兩個句子中間。</p>
+
+      <h3>模板 B：pron./n. + v. + n.（誰＋做什麼＋什麼對象）</h3>
+      <p class="example">I drink water.（我喝水。）</p>
+      <p>• <strong>名詞 (Noun)／代名詞 (Pronoun)</strong>：放句首當「主詞」。</p>
+      <p>• <strong>動詞 (Verb)</strong>：放在主詞後面。</p>
+      <p>• <strong>名詞 (Noun)</strong>：放動詞後面當「受詞」（對象）。</p>
+
+      <h3>模板 C：pron./n. + v. + adj.（誰＋是／看起來＋怎麼樣）</h3>
+      <p class="example">Cats are cute.（貓很可愛。）</p>
+      <p>• <strong>名詞 (Noun)／代名詞 (Pronoun)</strong>：放句首當「主詞」。</p>
+      <p>• <strong>動詞 (Verb)</strong>：放在主詞後面（be 動詞 is / am / are）。</p>
+      <p>• <strong>形容詞 (Adjective)</strong>：放在「名詞前面」，或 is / am / are 後面。</p>
     `,
     practices: [
       {
@@ -34,7 +43,7 @@ const knowledgePoints = [
         answer: "are",
         words: [
           { word: "Cats", pos: "n." },
-          { word: "are", pos: "v." },
+          { word: "___", pos: "v." },
           { word: "cute", pos: "adj." }
         ],
         reason: "Cats 係複數主詞，be 動詞用 are。"
@@ -45,7 +54,7 @@ const knowledgePoints = [
         answer: "She is a nice girl",
         words: [
           { word: "She", pos: "pron." },
-          { word: "is", pos: "v." },
+          { word: "___", pos: "v." },
           { word: "a", pos: "art." },
           { word: "nice", pos: "adj." },
           { word: "girl", pos: "n." }
@@ -55,42 +64,7 @@ const knowledgePoints = [
     ]
   },
   {
-    title: "三、句型分類：基礎模板 A/B/C",
-    content: `
-      <p><strong>模板 A：pron./n. + v.</strong>（誰＋做什麼）</p>
-      <p class="example">He walks.（他走路。）</p>
-      <p><strong>模板 B：pron./n. + v. + n.</strong>（誰＋做什麼＋什麼對象）</p>
-      <p class="example">I drink water.（我喝水。）</p>
-      <p><strong>模板 C：pron./n. + v. + adj.</strong>（誰＋是／看起來＋怎麼樣）</p>
-      <p class="example">Cats are cute.（貓很可愛。）</p>
-    `,
-    practices: [
-      {
-        type: "fill",
-        question: `I <span class="blank">___</span> water. (drink / drinks)`,
-        answer: "drink",
-        words: [
-          { word: "I", pos: "pron." },
-          { word: "drink", pos: "v." },
-          { word: "water", pos: "n." }
-        ],
-        reason: "主詞 I 係第一人稱，動詞用原形 drink，唔加 s。"
-      },
-      {
-        type: "correction",
-        question: `改錯：<span class="wrong-sentence">Cats cute are</span> → 輸入正確句子`,
-        answer: "Cats are cute",
-        words: [
-          { word: "Cats", pos: "n." },
-          { word: "are", pos: "v." },
-          { word: "cute", pos: "adj." }
-        ],
-        reason: "模板 C 係 pron./n. + v. + adj.，be 動詞 are 放主詞 Cats 後面，形容詞 cute 放最後。"
-      }
-    ]
-  },
-  {
-    title: "四、演變模板（加入 adj/adv/art/prep/conj）",
+    title: "三、演變模板（加入 adj/adv/art/prep/conj）",
     content: `
       <p><strong>從模板 A 演變：</strong></p>
       <p>1. pron. + v. + adv.：<span class="example">He walks slowly.</span></p>
@@ -110,7 +84,7 @@ const knowledgePoints = [
         words: [
           { word: "She", pos: "pron." },
           { word: "reads", pos: "v." },
-          { word: "a", pos: "art." },
+          { word: "___", pos: "art." },
           { word: "book", pos: "n." }
         ],
         reason: "book 係單數名詞，冠詞用 a（唔係 an，因為 book 開頭係輔音）。"
@@ -122,7 +96,7 @@ const knowledgePoints = [
         words: [
           { word: "You", pos: "pron." },
           { word: "look", pos: "v." },
-          { word: "very", pos: "adv." },
+          { word: "___", pos: "adv." },
           { word: "happy", pos: "adj." }
         ],
         reason: "副詞 very 修飾形容詞 happy，應該放喺形容詞前面：You look very happy。"
@@ -130,7 +104,7 @@ const knowledgePoints = [
     ]
   },
   {
-    title: "五、代名詞詳解 (Pronouns)",
+    title: "四、代名詞詳解 (Pronouns)",
     content: `
       <p>只要在指「我、你」，或是前面已經提過同一個人／物品，第二次起就會用代名詞代替，避免重複講一樣的名詞。</p>
       <table>
@@ -153,7 +127,7 @@ const knowledgePoints = [
           { word: "Tom", pos: "n." },
           { word: "is", pos: "v." },
           { word: "here", pos: "adv." },
-          { word: "he", pos: "pron." },
+          { word: "___", pos: "pron." },
           { word: "is", pos: "v." },
           { word: "happy", pos: "adj." }
         ],
@@ -166,14 +140,14 @@ const knowledgePoints = [
         words: [
           { word: "I", pos: "pron." },
           { word: "see", pos: "v." },
-          { word: "him", pos: "pron." }
+          { word: "___", pos: "pron." }
         ],
         reason: "he 放動詞 see 後面當受詞，要用受詞格 him：I see him。"
       }
     ]
   },
   {
-    title: "六、所有格形容詞詳解 (Possessive Adjectives)",
+    title: "五、所有格形容詞詳解 (Possessive Adjectives)",
     content: `
       <p>放在<strong>名詞前面</strong>（所有格形容詞 + 名詞），用來表示「誰的」東西。後面一定要接名詞，而且不需要再加 a / an / the。</p>
       <table>
@@ -195,7 +169,7 @@ const knowledgePoints = [
         words: [
           { word: "This", pos: "pron." },
           { word: "is", pos: "v." },
-          { word: "my", pos: "adj." },
+          { word: "___", pos: "adj." },
           { word: "book", pos: "n." }
         ],
         reason: "I 嘅所有格形容詞係 my，放喺名詞 book 前面。"
@@ -208,7 +182,7 @@ const knowledgePoints = [
           { word: "The", pos: "art." },
           { word: "dog", pos: "n." },
           { word: "eats", pos: "v." },
-          { word: "its", pos: "adj." },
+          { word: "___", pos: "adj." },
           { word: "food", pos: "n." }
         ],
         reason: "it 嘅所有格形容詞係 its（唔係 it），放喺名詞 food 前面：The dog eats its food。"
