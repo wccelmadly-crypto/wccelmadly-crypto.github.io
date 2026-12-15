@@ -30,15 +30,21 @@
 
     #practiceSection { display: none; }
     .practice-header { text-align: center; color: #FFC107; font-weight: bold; margin-bottom: 15px; }
-    .question { font-size: 1.4em; margin-bottom: 20px; text-align: center; min-height: 40px; line-height: 1.6; }
+    .question { font-size: 1.4em; margin-bottom: 15px; text-align: center; min-height: 40px; line-height: 1.6; }
     .question .wrong-sentence { color: #f44336; text-decoration: line-through; }
     .blank { color: #4CAF50; font-weight: bold; }
     .word { color: #64B5F6; border-bottom: 2px dashed #64B5F6; cursor: pointer; transition: 0.2s; padding: 0 2px; }
     .word:hover { background: rgba(100, 181, 246, 0.2); }
-    #dictTooltip { display: none; text-align: center; font-size: 1em; color: #FFC107; background: #333; padding: 8px; border-radius: 6px; margin-top: -15px; margin-bottom: 15px; }
+    #dictTooltip { display: none; text-align: center; font-size: 1em; color: #FFC107; background: #333; padding: 8px; border-radius: 6px; margin-top: -10px; margin-bottom: 15px; }
 
-    .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; background: #333; padding: 10px; border-radius: 8px; flex-wrap: wrap; }
+    /* 詞性標示 */
+    .pos-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 15px; }
+    .pos-tag { background: #34495e; color: #ecf0f1; padding: 4px 8px; border-radius: 6px; font-size: 0.85em; }
+    .pos-tag .pos-abbr { color: #3498db; font-weight: bold; margin-left: 4px; }
+
+    .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; background: #333; padding: 10px; border-radius: 8px; flex-wrap: wrap; }
     .simulate-box input { padding: 8px; font-size: 1.1em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 100%; max-width: 300px; text-align: center; text-transform: lowercase;}
+    #inputPosHint { display: none; text-align: center; font-size: 1em; color: #FFC107; margin-bottom: 10px; }
     .zone-labels { display: flex; width: 100%; margin-bottom: 5px; text-align: center; font-size: 1.1em; color: #666; font-weight: bold; overflow: hidden; }
     .zone-labels div { flex: 1; }
     canvas { border: 2px dashed #666; border-radius: 12px; touch-action: none; width: 100%; height: 200px; background: #fff; cursor: crosshair; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
@@ -58,6 +64,9 @@
     #explanation strong { color: #fff; }
     .highlight { color: #FFC107; font-weight: bold; }
 
+    /* 文法提示按鈕 */
+    #showInfoBtn { display: none; width: 100%; background: #555; color: white; padding: 10px; font-size: 1em; border: none; border-radius: 8px; cursor: pointer; margin-bottom: 15px; }
+
     #finishSection { display: none; text-align: center; padding: 40px 20px; }
     #finishSection h2 { color: #4CAF50; font-size: 1.8em; margin-bottom: 15px; }
     #finishSection p { color: #ccc; line-height: 1.6; margin-bottom: 30px; }
@@ -76,7 +85,7 @@
     <div class="intro">
       <p>📚 先學語法，再寫答案</p>
       <p>✍️ 用筆手寫填空，加深記憶</p>
-      <p>🔧 改錯題：寫返完整正確句子</p>
+      <p>🔧 改錯題：直接輸入正確答案</p>
       <p>🏆 完成每一關，解鎖 20 題挑戰</p>
     </div>
     <button id="startBtn">開始訓練 ➔</button>
@@ -92,14 +101,17 @@
   </div>
 
   <div id="practiceSection">
+    <button id="showInfoBtn">💡 查看文法提示</button>
     <div class="practice-header" id="practiceHeader"></div>
     <div class="question" id="questionText"></div>
     <div id="dictTooltip"></div>
+    <div class="pos-tags" id="posTags"></div>
 
     <div class="simulate-box">
       <span>輸入答案生成模板：</span>
       <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off">
     </div>
+    <div id="inputPosHint"></div>
     <div class="zone-labels" id="zoneLabels"></div>
     <canvas id="pad"></canvas>
     <div class="buttons">
@@ -134,6 +146,9 @@
     const zoneLabels = document.getElementById('zoneLabels');
     const dictTooltip = document.getElementById('dictTooltip');
     const questionText = document.getElementById('questionText');
+    const posTags = document.getElementById('posTags');
+    const inputPosHint = document.getElementById('inputPosHint');
+    const showInfoBtn = document.getElementById('showInfoBtn');
 
     const coverSection = document.getElementById('coverSection');
     const learnSection = document.getElementById('learnSection');
@@ -158,6 +173,31 @@
     let drawing = false;
     let lastX = 0, lastY = 0;
     let points = [];
+
+    // 詞性字典
+    const posDictionary = {
+      "i": "pron. 代名詞", "you": "pron. 代名詞", "he": "pron. 代名詞", "she": "pron. 代名詞",
+      "it": "pron. 代名詞", "we": "pron. 代名詞", "they": "pron. 代名詞",
+      "me": "pron. 代名詞", "him": "pron. 代名詞", "her": "pron. 代名詞", "us": "pron. 代名詞", "them": "pron. 代名詞",
+      "my": "adj. 所有格形容詞", "your": "adj. 所有格形容詞", "his": "adj. 所有格形容詞", "its": "adj. 所有格形容詞",
+      "our": "adj. 所有格形容詞", "their": "adj. 所有格形容詞",
+      "am": "v. 動詞", "is": "v. 動詞", "are": "v. 動詞", "was": "v. 動詞", "were": "v. 動詞",
+      "drink": "v. 動詞", "drinks": "v. 動詞", "walk": "v. 動詞", "walks": "v. 動詞",
+      "read": "v. 動詞", "reads": "v. 動詞", "like": "v. 動詞", "likes": "v. 動詞",
+      "live": "v. 動詞", "lives": "v. 動詞", "play": "v. 動詞", "plays": "v. 動詞",
+      "look": "v. 動詞", "looks": "v. 動詞", "see": "v. 動詞", "sees": "v. 動詞",
+      "eat": "v. 動詞", "eats": "v. 動詞", "run": "v. 動詞", "runs": "v. 動詞",
+      "cat": "n. 名詞", "cats": "n. 名詞", "dog": "n. 名詞", "dogs": "n. 名詞",
+      "book": "n. 名詞", "books": "n. 名詞", "water": "n. 名詞", "tea": "n. 名詞",
+      "girl": "n. 名詞", "boy": "n. 名詞", "school": "n. 名詞", "food": "n. 名詞",
+      "car": "n. 名詞", "bag": "n. 名詞", "room": "n. 名詞", "apple": "n. 名詞",
+      "tom": "n. 名詞", "amy": "n. 名詞", "john": "n. 名詞", "hong": "n. 名詞", "kong": "n. 名詞",
+      "cute": "adj. 形容詞", "nice": "adj. 形容詞", "happy": "adj. 形容詞", "hot": "adj. 形容詞",
+      "slowly": "adv. 副詞", "quickly": "adv. 副詞", "very": "adv. 副詞",
+      "a": "art. 冠詞", "an": "art. 冠詞", "the": "art. 冠詞",
+      "in": "prep. 介詞", "on": "prep. 介詞", "at": "prep. 介詞", "to": "prep. 介詞",
+      "and": "conj. 連接詞", "but": "conj. 連接詞", "or": "conj. 連接詞"
+    };
 
     startBtn.addEventListener('click', () => {
       coverSection.style.display = 'none';
@@ -221,6 +261,7 @@
       isChallengeMode = false;
       learnSection.style.display = 'none';
       practiceSection.style.display = 'block';
+      showInfoBtn.style.display = 'block';
       resizeCanvas();
       loadPractice();
     });
@@ -239,14 +280,44 @@
 
       questionText.innerHTML = q.question;
       dictTooltip.style.display = 'none';
+      inputPosHint.style.display = 'none';
       aiInput.value = '';
       activeColumns = 0;
       document.getElementById('feedback').textContent = '';
       document.getElementById('explanation').style.display = 'none';
       nextBtn.style.display = 'none';
       points = [];
+
+      // 顯示題目句子每個單字嘅詞性
+      renderPosTags(q);
+
+      // 改錯題：隱藏手寫板，只保留輸入
+      if (q.type === 'correction') {
+        canvas.style.display = 'none';
+        document.getElementById('clearBtn').style.display = 'none';
+        document.getElementById('submitBtn').textContent = '提交答案';
+        zoneLabels.style.display = 'none';
+      } else {
+        canvas.style.display = 'block';
+        document.getElementById('clearBtn').style.display = 'inline-block';
+        document.getElementById('submitBtn').textContent = '提交答案';
+        zoneLabels.style.display = 'flex';
+      }
+
       updateLabels();
       drawBackground();
+    }
+
+    // 顯示句子單字詞性
+    function renderPosTags(q) {
+      posTags.innerHTML = '';
+      if (!q.words || q.words.length === 0) return;
+      q.words.forEach(w => {
+        const tag = document.createElement('span');
+        tag.className = 'pos-tag';
+        tag.innerHTML = `${w.word}<span class="pos-abbr">${w.pos}</span>`;
+        posTags.appendChild(tag);
+      });
     }
 
     function updateLabels() {
@@ -309,10 +380,25 @@
     }
     window.addEventListener('resize', resizeCanvas);
 
+    // 輸入答案時顯示詞性
     aiInput.addEventListener('input', () => {
-      activeColumns = Math.min(aiInput.value.trim().length, MAX_COLUMNS);
+      const val = aiInput.value.trim().toLowerCase();
+      activeColumns = Math.min(val.length, MAX_COLUMNS);
       updateLabels();
       drawBackground();
+
+      if (val.length > 0) {
+        const pos = posDictionary[val];
+        if (pos) {
+          inputPosHint.textContent = `🔤 ${val} 的詞性：${pos}`;
+          inputPosHint.style.display = 'block';
+        } else {
+          inputPosHint.textContent = `🔤 ${val}（詞性未知，請對照題目詞性標示）`;
+          inputPosHint.style.display = 'block';
+        }
+      } else {
+        inputPosHint.style.display = 'none';
+      }
     });
 
     function getPos(e) {
@@ -360,6 +446,15 @@
       points = [];
     });
 
+    // 文法提示
+    showInfoBtn.addEventListener('click', () => {
+      const k = knowledgePoints[currentKnowledgeIndex];
+      const text = (k.title + "\n\n" + k.content + (k.contentPage2 ? "\n\n" + k.contentPage2 : ""))
+        .replace(/<[^>]+>/g, '')
+        .replace(/\n{3,}/g, '\n\n');
+      alert(text);
+    });
+
     document.getElementById('submitBtn').addEventListener('click', () => {
       const userAnswer = aiInput.value.trim().toLowerCase();
       let q;
@@ -372,11 +467,13 @@
       const explanation = document.getElementById('explanation');
 
       if (aiInput.value.trim().length === 0) {
-        fb.textContent = '⚠️ 請先在上方輸入答案生成格仔！';
+        fb.textContent = '⚠️ 請先在上方輸入答案！';
         fb.className = 'warning-text';
         return;
       }
-      if (points.length < 10) {
+
+      // 填空題要求手寫；改錯題唔要求
+      if (q.type !== 'correction' && points.length < 10) {
         fb.textContent = '⚠️ 請先沿著模板寫字！';
         fb.className = 'warning-text';
         return;
@@ -445,6 +542,7 @@
       isChallengeMode = true;
       finishSection.style.display = 'none';
       practiceSection.style.display = 'block';
+      showInfoBtn.style.display = 'block';
       resizeCanvas();
       loadPractice();
     });
