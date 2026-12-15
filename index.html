@@ -25,7 +25,6 @@
     .knowledge-card th, .knowledge-card td { border: 1px solid #555; padding: 6px 8px; text-align: left; color: #ecf0f1; }
     .knowledge-card th { background: #34495e; color: #3498db; }
     .knowledge-card .example { color: #FFC107; font-weight: bold; }
-    .knowledge-card .note { color: #aaa; font-size: 0.9em; }
     .page-nav { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
 
     #practiceSection { display: none; }
@@ -121,7 +120,7 @@
     <div id="feedback"></div>
     <div id="explanation">
       <h3>💡 語法解析</h3>
-      <p><strong>正確答案：</strong> <span class="highlight" id="expAnswer"></span></p>
+      <p><strong>正確答案：</strong> <span class="highlight" id="expAnswer"></span> <span id="expAnswerCn" style="color:#aaa; font-size:0.9em;"></span></p>
       <p><strong>為什麼？</strong><br><span id="expReason"></span></p>
     </div>
   </div>
@@ -194,7 +193,8 @@
       "slowly": "adv. 副詞", "quickly": "adv. 副詞", "very": "adv. 副詞",
       "a": "art. 冠詞", "an": "art. 冠詞", "the": "art. 冠詞",
       "in": "prep. 介詞", "on": "prep. 介詞", "at": "prep. 介詞", "to": "prep. 介詞",
-      "and": "conj. 連接詞", "but": "conj. 連接詞", "or": "conj. 連接詞"
+      "and": "conj. 連接詞", "but": "conj. 連接詞", "or": "conj. 連接詞",
+      "here": "adv. 副詞", "every": "adj. 形容詞", "day": "n. 名詞"
     };
 
     const cnDictionary = {
@@ -309,7 +309,7 @@
       nextBtn.style.display = 'none';
       points = [];
 
-      // 顯示題目句子每個單字嘅詞性同中文（空格位只顯示詞性，唔泄露答案）
+      // 顯示題目句子每個單字嘅詞性同中文，但空格位唔顯示詞性
       renderPosTags(q);
 
       if (q.type === 'correction') {
@@ -332,8 +332,13 @@
       q.words.forEach(w => {
         const tag = document.createElement('span');
         tag.className = 'pos-tag';
-        const cn = w.cn ? `（${w.cn}）` : '';
-        tag.innerHTML = `${w.word}<span class="pos-abbr">${w.pos}</span><span class="cn-mean">${cn}</span>`;
+        if (w.word === '___') {
+          // 空格位只顯示 ___
+          tag.innerHTML = `___`;
+        } else {
+          const cn = w.cn ? `（${w.cn}）` : '';
+          tag.innerHTML = `${w.word}<span class="pos-abbr">${w.pos}</span><span class="cn-mean">${cn}</span>`;
+        }
         posTags.appendChild(tag);
       });
     }
@@ -503,6 +508,8 @@
       }
 
       document.getElementById('expAnswer').textContent = q.answer;
+      const cn = cnDictionary[q.answer.toLowerCase()] || '';
+      document.getElementById('expAnswerCn').textContent = cn ? `（${cn}）` : '';
       document.getElementById('expReason').innerHTML = q.reason;
       explanation.style.display = 'block';
       nextBtn.style.display = 'block';
