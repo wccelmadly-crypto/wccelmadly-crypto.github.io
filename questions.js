@@ -1,46 +1,171 @@
 const knowledgePoints = [
   {
-    title: "📖 Be 動詞：am / is / are",
+    title: "一、基礎詞性介紹 (Parts of Speech)",
     content: `
-      <p><strong>Be 動詞</strong> 用嚟表示「係」或者「狀態」。</p>
-      <p>• I <span class="highlight">am</span> a student.</p>
-      <p>• She <span class="highlight">is</span> happy.</p>
-      <p>• They <span class="highlight">are</span> friends.</p>
-      <p>記法：I 用 am，he/she/it 用 is，you/we/they 用 are。</p>
+      <table>
+        <tr><th>詞性</th><th>英文名稱 (縮寫)</th><th>簡單說明</th></tr>
+        <tr><td><strong>名詞</strong></td><td>Noun (n.)</td><td>人、事、物、地點的名稱</td></tr>
+        <tr><td><strong>代名詞</strong></td><td>Pronoun (pron.)</td><td>用來代替名詞</td></tr>
+        <tr><td><strong>動詞</strong></td><td>Verb (v.)</td><td>表示動作或狀態</td></tr>
+        <tr><td><strong>形容詞</strong></td><td>Adjective (adj.)</td><td>形容名詞的樣子或特徵</td></tr>
+        <tr><td><strong>副詞</strong></td><td>Adverb (adv.)</td><td>修飾動詞或形容詞的方式、程度</td></tr>
+        <tr><td><strong>介詞</strong></td><td>Preposition (prep.)</td><td>表示地點、時間或位置</td></tr>
+        <tr><td><strong>冠詞</strong></td><td>Article (art.)</td><td>放在單數名詞前，表示「一個」或「這個」</td></tr>
+        <tr><td><strong>連接詞</strong></td><td>Conjunction (conj.)</td><td>用來連接字詞或句子</td></tr>
+      </table>
     `,
     practices: [
       {
-        question: `She <span class="blank">___</span> a teacher.`,
-        answer: "is",
-        reason: "主語 She 係第三人稱單數，Be 動詞用 is。"
+        type: "fill",
+        question: `In "She reads a book", what part of speech is <span class="blank">book</span>?`,
+        answer: "noun",
+        reason: "book 係人、事、物、地點嘅名稱，所以係名詞 (noun)。"
       },
       {
-        question: `They <span class="blank">___</span> my classmates.`,
-        answer: "are",
-        reason: "主語 They 係複數，Be 動詞用 are。"
+        type: "correction",
+        question: `改錯：<span class="wrong-sentence">She quickly runs</span> → 寫返正確句子（提示：副詞位置）`,
+        answer: "She runs quickly",
+        reason: "副詞 quickly 修飾動詞 runs，一般放喺動詞後面：She runs quickly。"
       }
     ]
   },
   {
-    title: "📖 一般現在式：第三人稱單數 +s",
+    title: "二、怎麼用詞性放進句子裡 (How to Use Them)",
     content: `
-      <p>當主語係 <strong>he / she / it</strong>，動詞要加 <span class="highlight">s</span> 或 <span class="highlight">es</span>。</p>
-      <p>• He <span class="highlight">goes</span> to school every day.</p>
-      <p>• She <span class="highlight">likes</span> apples.</p>
-      <p>• It <span class="highlight">rains</span> a lot here.</p>
+      <p>• <strong>名詞 (Noun)／代名詞 (Pronoun)</strong>：放句首當「主詞」（誰），或放動詞後當「受詞」（對象）。</p>
+      <p>• <strong>動詞 (Verb)</strong>：放在主詞後面，表示動作或狀態。</p>
+      <p>• <strong>形容詞 (Adjective)</strong>：放在「名詞前面」，或 <span class="highlight">is / am / are</span> 後面。</p>
+      <p>• <strong>副詞 (Adverb)</strong>：放在「動詞後面」或「形容詞前面」。</p>
+      <p>• <strong>冠詞 (Article)</strong>：放在「單數名詞前面」。</p>
+      <p>• <strong>介詞 (Preposition)</strong>：放在「時間或地點名詞前面」。</p>
+      <p>• <strong>連接詞 (Conjunction)</strong>：放在兩個詞或兩個句子中間。</p>
     `,
     practices: [
       {
-        question: `She <span class="blank">___</span> (go) to school every day.`,
-        answer: "goes",
-        reason: "主語 She 係第三人稱單數，go 要加 es 變成 goes。"
+        type: "fill",
+        question: `Cats <span class="blank">___</span> cute. (be 動詞)`,
+        answer: "are",
+        reason: "Cats 係複數主詞，be 動詞用 are。"
       },
       {
-        question: `He <span class="blank">___</span> (like) English.`,
-        answer: "likes",
-        reason: "主語 He 係第三人稱單數，like 要加 s 變成 likes。"
+        type: "correction",
+        question: `改錯：<span class="wrong-sentence">She a nice girl is</span> → 寫返正確句子`,
+        answer: "She is a nice girl",
+        reason: "形容詞 nice 放喺名詞 girl 前面，be 動詞 is 放主詞 She 後面：She is a nice girl。"
+      }
+    ]
+  },
+  {
+    title: "三、句型分類：基礎模板 A/B/C",
+    content: `
+      <p><strong>模板 A：pron./n. + v.</strong>（誰＋做什麼）</p>
+      <p class="example">He walks.（他走路。）</p>
+      <p><strong>模板 B：pron./n. + v. + n.</strong>（誰＋做什麼＋什麼對象）</p>
+      <p class="example">I drink water.（我喝水。）</p>
+      <p><strong>模板 C：pron./n. + v. + adj.</strong>（誰＋是／看起來＋怎麼樣）</p>
+      <p class="example">Cats are cute.（貓很可愛。）</p>
+    `,
+    practices: [
+      {
+        type: "fill",
+        question: `I <span class="blank">___</span> water. (drink / drinks)`,
+        answer: "drink",
+        reason: "主詞 I 係第一人稱，動詞用原形 drink，唔加 s。"
+      },
+      {
+        type: "correction",
+        question: `改錯：<span class="wrong-sentence">Cats cute are</span> → 寫返正確句子`,
+        answer: "Cats are cute",
+        reason: "模板 C 係 pron./n. + v. + adj.，be 動詞 are 放主詞 Cats 後面，形容詞 cute 放最後。"
+      }
+    ]
+  },
+  {
+    title: "四、演變模板（加入 adj/adv/art/prep/conj）",
+    content: `
+      <p><strong>從模板 A 演變：</strong></p>
+      <p>1. pron. + v. + adv.：<span class="example">He walks slowly.</span></p>
+      <p>2. n. + v. + prep. + n.：<span class="example">Tom lives in Hong Kong.</span></p>
+      <p><strong>從模板 B 演變：</strong></p>
+      <p>3. pron. + v. + art. + n.：<span class="example">She reads a book.</span></p>
+      <p>4. pron. + v. + adj. + n.：<span class="example">We like hot tea.</span></p>
+      <p>5. n. + conj. + n. + v. + n.：<span class="example">John and Amy play games.</span></p>
+      <p><strong>從模板 C 演變：</strong></p>
+      <p>6. pron. + v. + adv. + adj.：<span class="example">You look very happy.</span></p>
+    `,
+    practices: [
+      {
+        type: "fill",
+        question: `She reads <span class="blank">___</span> book. (a / an)`,
+        answer: "a",
+        reason: "book 係單數名詞，冠詞用 a（唔係 an，因為 book 開頭係輔音）。"
+      },
+      {
+        type: "correction",
+        question: `改錯：<span class="wrong-sentence">You look happy very</span> → 寫返正確句子`,
+        answer: "You look very happy",
+        reason: "副詞 very 修飾形容詞 happy，應該放喺形容詞前面：You look very happy。"
+      }
+    ]
+  },
+  {
+    title: "五、代名詞詳解 (Pronouns)",
+    content: `
+      <p>只要在指「我、你」，或是前面已經提過同一個人／物品，第二次起就會用代名詞代替，避免重複講一樣的名詞。</p>
+      <table>
+        <tr><th>名詞類型</th><th>對應代名詞（主詞 ／ 受詞）</th></tr>
+        <tr><td>自己（說話的人）</td><td>I ／ me</td></tr>
+        <tr><td>對方（聽話的人）</td><td>you ／ you</td></tr>
+        <tr><td>單數男性</td><td>he ／ him</td></tr>
+        <tr><td>單數女性</td><td>she ／ her</td></tr>
+        <tr><td>單數物品、動物、地點</td><td>it ／ it</td></tr>
+        <tr><td>我＋其他人（我們）</td><td>we ／ us</td></tr>
+        <tr><td>複數人、物品、動物</td><td>they ／ them</td></tr>
+      </table>
+    `,
+    practices: [
+      {
+        type: "fill",
+        question: `Tom is here. <span class="blank">___</span> is happy. (he / him)`,
+        answer: "he",
+        reason: "Tom 係單數男性，放句首當主詞用 he。"
+      },
+      {
+        type: "correction",
+        question: `改錯：<span class="wrong-sentence">I see he</span> → 寫返正確句子`,
+        answer: "I see him",
+        reason: "he 放動詞 see 後面當受詞，要用受詞格 him：I see him。"
+      }
+    ]
+  },
+  {
+    title: "六、所有格形容詞詳解 (Possessive Adjectives)",
+    content: `
+      <p>放在<strong>名詞前面</strong>（所有格形容詞 + 名詞），用來表示「誰的」東西。後面一定要接名詞，而且不需要再加 a / an / the。</p>
+      <table>
+        <tr><th>對應對象</th><th>所有格形容詞</th><th>中文意思</th></tr>
+        <tr><td>I（我）</td><td>my</td><td>我的</td></tr>
+        <tr><td>you（你／你們）</td><td>your</td><td>你的／你們的</td></tr>
+        <tr><td>he（他）</td><td>his</td><td>他的</td></tr>
+        <tr><td>she（她）</td><td>her</td><td>她的</td></tr>
+        <tr><td>it（它／牠）</td><td>its</td><td>它的／牠的</td></tr>
+        <tr><td>we（我們）</td><td>our</td><td>我們的</td></tr>
+        <tr><td>they（他們／牠們／它們）</td><td>their</td><td>他們的／牠們的／它們的</td></tr>
+      </table>
+    `,
+    practices: [
+      {
+        type: "fill",
+        question: `This is <span class="blank">___</span> book. (I 的所有格)`,
+        answer: "my",
+        reason: "I 嘅所有格形容詞係 my，放喺名詞 book 前面。"
+      },
+      {
+        type: "correction",
+        question: `改錯：<span class="wrong-sentence">The dog eats it food</span> → 寫返正確句子`,
+        answer: "The dog eats its food",
+        reason: "it 嘅所有格形容詞係 its（唔係 it），放喺名詞 food 前面：The dog eats its food。"
       }
     ]
   }
-  // ... 你可以繼續加更多知識點，每個知識點跟兩條 practices
 ];
