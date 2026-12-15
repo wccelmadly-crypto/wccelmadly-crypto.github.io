@@ -37,10 +37,7 @@
     .word:hover { background: rgba(100, 181, 246, 0.2); }
     #dictTooltip { display: none; text-align: center; font-size: 1em; color: #FFC107; background: #333; padding: 8px; border-radius: 6px; margin-top: -10px; margin-bottom: 15px; }
 
-    /* 詞性標示 */
-    .pos-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 15px; }
-    .pos-tag { background: #34495e; color: #ecf0f1; padding: 4px 8px; border-radius: 6px; font-size: 0.85em; }
-    .pos-tag .pos-abbr { color: #3498db; font-weight: bold; margin-left: 4px; }
+    .pos-tags { display: none; }
 
     .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; background: #333; padding: 10px; border-radius: 8px; flex-wrap: wrap; }
     .simulate-box input { padding: 8px; font-size: 1.1em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 100%; max-width: 300px; text-align: center; text-transform: lowercase;}
@@ -64,7 +61,6 @@
     #explanation strong { color: #fff; }
     .highlight { color: #FFC107; font-weight: bold; }
 
-    /* 文法提示按鈕 */
     #showInfoBtn { display: none; width: 100%; background: #555; color: white; padding: 10px; font-size: 1em; border: none; border-radius: 8px; cursor: pointer; margin-bottom: 15px; }
 
     #finishSection { display: none; text-align: center; padding: 40px 20px; }
@@ -174,7 +170,6 @@
     let lastX = 0, lastY = 0;
     let points = [];
 
-    // 詞性字典
     const posDictionary = {
       "i": "pron. 代名詞", "you": "pron. 代名詞", "he": "pron. 代名詞", "she": "pron. 代名詞",
       "it": "pron. 代名詞", "we": "pron. 代名詞", "they": "pron. 代名詞",
@@ -288,36 +283,21 @@
       nextBtn.style.display = 'none';
       points = [];
 
-      // 顯示題目句子每個單字嘅詞性
-      renderPosTags(q);
+      // 唔再顯示題目詞性
+      posTags.innerHTML = '';
 
-      // 改錯題：隱藏手寫板，只保留輸入
       if (q.type === 'correction') {
         canvas.style.display = 'none';
         document.getElementById('clearBtn').style.display = 'none';
-        document.getElementById('submitBtn').textContent = '提交答案';
         zoneLabels.style.display = 'none';
       } else {
         canvas.style.display = 'block';
         document.getElementById('clearBtn').style.display = 'inline-block';
-        document.getElementById('submitBtn').textContent = '提交答案';
         zoneLabels.style.display = 'flex';
       }
 
       updateLabels();
       drawBackground();
-    }
-
-    // 顯示句子單字詞性
-    function renderPosTags(q) {
-      posTags.innerHTML = '';
-      if (!q.words || q.words.length === 0) return;
-      q.words.forEach(w => {
-        const tag = document.createElement('span');
-        tag.className = 'pos-tag';
-        tag.innerHTML = `${w.word}<span class="pos-abbr">${w.pos}</span>`;
-        posTags.appendChild(tag);
-      });
     }
 
     function updateLabels() {
@@ -380,7 +360,6 @@
     }
     window.addEventListener('resize', resizeCanvas);
 
-    // 輸入答案時顯示詞性
     aiInput.addEventListener('input', () => {
       const val = aiInput.value.trim().toLowerCase();
       activeColumns = Math.min(val.length, MAX_COLUMNS);
@@ -393,7 +372,7 @@
           inputPosHint.textContent = `🔤 ${val} 的詞性：${pos}`;
           inputPosHint.style.display = 'block';
         } else {
-          inputPosHint.textContent = `🔤 ${val}（詞性未知，請對照題目詞性標示）`;
+          inputPosHint.textContent = `🔤 ${val}（詞性未知）`;
           inputPosHint.style.display = 'block';
         }
       } else {
@@ -446,7 +425,6 @@
       points = [];
     });
 
-    // 文法提示
     showInfoBtn.addEventListener('click', () => {
       const k = knowledgePoints[currentKnowledgeIndex];
       const text = (k.title + "\n\n" + k.content + (k.contentPage2 ? "\n\n" + k.contentPage2 : ""))
@@ -472,7 +450,6 @@
         return;
       }
 
-      // 填空題要求手寫；改錯題唔要求
       if (q.type !== 'correction' && points.length < 10) {
         fb.textContent = '⚠️ 請先沿著模板寫字！';
         fb.className = 'warning-text';
