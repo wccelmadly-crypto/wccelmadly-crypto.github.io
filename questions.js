@@ -14,20 +14,7 @@ const knowledgePoints = [
         <tr><td><strong>連接詞</strong></td><td>Conjunction (conj.)</td><td>用來連接字詞或句子</td></tr>
       </table>
     `,
-    practices: [
-      {
-        type: "fill",
-        question: `In "She reads a book", what part of speech is <span class="blank">book</span>?`,
-        answer: "noun",
-        reason: "book 係人、事、物、地點嘅名稱，所以係名詞 (noun)。"
-      },
-      {
-        type: "correction",
-        question: `改錯：<span class="wrong-sentence">She quickly runs</span> → 寫返正確句子（提示：副詞位置）`,
-        answer: "She runs quickly",
-        reason: "副詞 quickly 修飾動詞 runs，一般放喺動詞後面：She runs quickly。"
-      }
-    ]
+    practices: []
   },
   {
     title: "二、怎麼用詞性放進句子裡 (How to Use Them)",
