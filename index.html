@@ -206,6 +206,16 @@
 
     goPracticeBtn.addEventListener('click', () => {
       const k = knowledgePoints[currentKnowledgeIndex];
+      if (k.practices.length === 0) {
+        if (currentKnowledgeIndex < knowledgePoints.length - 1) {
+          currentKnowledgeIndex++;
+          loadKnowledge();
+        } else {
+          learnSection.style.display = 'none';
+          finishSection.style.display = 'block';
+        }
+        return;
+      }
       currentPracticeList = k.practices;
       currentPracticeIndex = 0;
       isChallengeMode = false;
@@ -416,13 +426,21 @@
     });
 
     challengeBtnFinal.addEventListener('click', () => {
-      challengeList = [];
+      let pool = [];
       knowledgePoints.forEach(k => {
-        k.practices.forEach(p => challengeList.push(p));
+        k.practices.forEach(p => pool.push(p));
       });
-      if (challengeList.length > 20) {
-        challengeList = challengeList.sort(() => Math.random() - 0.5).slice(0, 20);
+
+      challengeList = [];
+      if (pool.length >= 20) {
+        challengeList = pool.sort(() => Math.random() - 0.5).slice(0, 20);
+      } else {
+        while (challengeList.length < 20) {
+          if (pool.length === 0) break;
+          challengeList.push(pool[Math.floor(Math.random() * pool.length)]);
+        }
       }
+
       challengeIndex = 0;
       isChallengeMode = true;
       finishSection.style.display = 'none';
