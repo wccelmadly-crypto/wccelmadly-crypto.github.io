@@ -7,7 +7,6 @@
   <style>
     body { font-family: -apple-system, sans-serif; padding: 20px; max-width: 600px; margin: auto; background: #1e1e1e; color: white; }
 
-    /* 封面 */
     #coverSection { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh; text-align: center; }
     #coverSection h1 { font-size: 2em; color: #4CAF50; margin-bottom: 10px; }
     #coverSection .subtitle { font-size: 1.1em; color: #aaa; margin-bottom: 30px; }
@@ -16,25 +15,31 @@
     #startBtn { width: 100%; padding: 16px; font-size: 1.3em; font-weight: bold; background: #4CAF50; color: white; border: none; border-radius: 10px; cursor: pointer; transition: 0.2s; }
     #startBtn:active { transform: scale(0.97); }
 
-    /* 學習區 */
     #learnSection { display: none; }
-    .knowledge-card { background: #2c3e50; padding: 20px; border-radius: 12px; border-left: 5px solid #3498db; margin-bottom: 20px; }
-    .knowledge-card h2 { margin: 0 0 10px 0; color: #3498db; font-size: 1.3em; }
-    .knowledge-card p { line-height: 1.6; color: #ecf0f1; margin: 8px 0; }
     .progress-text { text-align: center; color: #aaa; margin-bottom: 15px; font-size: 0.95em; }
+    .knowledge-card { background: #2c3e50; padding: 20px; border-radius: 12px; border-left: 5px solid #3498db; margin-bottom: 20px; max-height: 60vh; overflow-y: auto; }
+    .knowledge-card h2 { margin: 0 0 10px 0; color: #3498db; font-size: 1.3em; }
+    .knowledge-card h3 { color: #64B5F6; font-size: 1.1em; margin: 15px 0 8px 0; }
+    .knowledge-card p { line-height: 1.7; color: #ecf0f1; margin: 8px 0; }
+    .knowledge-card table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9em; }
+    .knowledge-card th, .knowledge-card td { border: 1px solid #555; padding: 6px 8px; text-align: left; color: #ecf0f1; }
+    .knowledge-card th { background: #34495e; color: #3498db; }
+    .knowledge-card .example { color: #FFC107; font-weight: bold; }
+    .knowledge-card .note { color: #aaa; font-size: 0.9em; }
+    .page-nav { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
 
-    /* 練習題 */
     #practiceSection { display: none; }
     .practice-header { text-align: center; color: #FFC107; font-weight: bold; margin-bottom: 15px; }
-    .question { font-size: 1.5em; margin-bottom: 20px; text-align: center; min-height: 40px; line-height: 1.6; }
+    .question { font-size: 1.4em; margin-bottom: 20px; text-align: center; min-height: 40px; line-height: 1.6; }
+    .question .wrong-sentence { color: #f44336; text-decoration: line-through; }
     .blank { color: #4CAF50; font-weight: bold; }
     .word { color: #64B5F6; border-bottom: 2px dashed #64B5F6; cursor: pointer; transition: 0.2s; padding: 0 2px; }
     .word:hover { background: rgba(100, 181, 246, 0.2); }
     #dictTooltip { display: none; text-align: center; font-size: 1em; color: #FFC107; background: #333; padding: 8px; border-radius: 6px; margin-top: -15px; margin-bottom: 15px; }
 
-    .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; background: #333; padding: 10px; border-radius: 8px; }
-    .simulate-box input { padding: 8px; font-size: 1.2em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 120px; text-align: center; text-transform: lowercase;}
-    .zone-labels { display: flex; width: 100%; margin-bottom: 5px; text-align: center; font-size: 1.2em; color: #666; font-weight: bold; }
+    .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px; background: #333; padding: 10px; border-radius: 8px; flex-wrap: wrap; }
+    .simulate-box input { padding: 8px; font-size: 1.1em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 100%; max-width: 300px; text-align: center; text-transform: lowercase;}
+    .zone-labels { display: flex; width: 100%; margin-bottom: 5px; text-align: center; font-size: 1.1em; color: #666; font-weight: bold; overflow: hidden; }
     .zone-labels div { flex: 1; }
     canvas { border: 2px dashed #666; border-radius: 12px; touch-action: none; width: 100%; height: 200px; background: #fff; cursor: crosshair; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
     .buttons { margin-top: 15px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
@@ -43,8 +48,6 @@
     #submitBtn { background: #4CAF50; color: white; }
     #clearBtn { background: #555; color: white; }
     #nextBtn { background: #2196F3; color: white; display: none; }
-    #backBtn { background: #FF9800; color: white; display: none; }
-    #challengeBtn { background: #e91e63; color: white; display: none; }
     #feedback { margin-top: 20px; font-size: 1.2em; font-weight: bold; text-align: center; min-height: 30px; line-height: 1.4; }
     .correct-text { color: #4CAF50; }
     .wrong-text { color: #f44336; }
@@ -55,7 +58,6 @@
     #explanation strong { color: #fff; }
     .highlight { color: #FFC107; font-weight: bold; }
 
-    /* 完成頁 */
     #finishSection { display: none; text-align: center; padding: 40px 20px; }
     #finishSection h2 { color: #4CAF50; font-size: 1.8em; margin-bottom: 15px; }
     #finishSection p { color: #ccc; line-height: 1.6; margin-bottom: 30px; }
@@ -68,29 +70,27 @@
 </head>
 <body>
 
-  <!-- 封面 -->
   <div id="coverSection">
     <h1>🏫 新手村訓練營</h1>
-    <div class="subtitle">英文語法闖關 · 手寫填空</div>
+    <div class="subtitle">英文語法闖關 · 手寫填空 + 改錯</div>
     <div class="intro">
       <p>📚 先學語法，再寫答案</p>
       <p>✍️ 用筆手寫填空，加深記憶</p>
-      <p>🎯 由小學到 DSE 都啱用</p>
-      <p>🏆 完成每一關，解鎖新挑戰</p>
+      <p>🔧 改錯題：寫返完整正確句子</p>
+      <p>🏆 完成每一關，解鎖 20 題挑戰</p>
     </div>
     <button id="startBtn">開始訓練 ➔</button>
   </div>
 
-  <!-- 學習區（語法邏輯，唔刪） -->
   <div id="learnSection">
     <div class="progress-text" id="learnProgress"></div>
     <div class="knowledge-card" id="knowledgeCard"></div>
+    <div class="page-nav" id="pageNav"></div>
     <div class="buttons">
       <button class="action-btn" id="goPracticeBtn" style="background:#3498db; color:white;">做練習 ➔</button>
     </div>
   </div>
 
-  <!-- 練習題區 -->
   <div id="practiceSection">
     <div class="practice-header" id="practiceHeader"></div>
     <div class="question" id="questionText"></div>
@@ -98,7 +98,7 @@
 
     <div class="simulate-box">
       <span>輸入答案生成模板：</span>
-      <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off" maxlength="6">
+      <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off">
     </div>
     <div class="zone-labels" id="zoneLabels"></div>
     <canvas id="pad"></canvas>
@@ -115,12 +115,11 @@
     </div>
   </div>
 
-  <!-- 完成頁（練完所有知識點後） -->
   <div id="finishSection">
     <h2>🎉 恭喜你完成所有練習！</h2>
-    <p>你已經學完所有知識點同練習題。<br>而家可以挑戰 15 題綜合挑戰，或者返去重練。</p>
+    <p>你已經學完所有知識點同練習題。<br>而家可以挑戰 20 題綜合挑戰，或者返去重練。</p>
     <div class="finish-buttons">
-      <button id="challengeBtnFinal">🔥 挑戰 15 題</button>
+      <button id="challengeBtnFinal">🔥 挑戰 20 題</button>
       <button id="retryBtn">🔁 回去重練</button>
     </div>
   </div>
@@ -148,10 +147,11 @@
 
     let currentKnowledgeIndex = 0;
     let currentPracticeIndex = 0;
-    let currentPracticeList = []; // 當前知識點嘅兩條問題
+    let currentPracticeList = [];
     let isChallengeMode = false;
     let challengeList = [];
     let challengeIndex = 0;
+    let currentPage = 1;
 
     const MAX_COLUMNS = 6;
     let activeColumns = 0;
@@ -159,7 +159,6 @@
     let lastX = 0, lastY = 0;
     let points = [];
 
-    // ===== 封面 -> 學習區 =====
     startBtn.addEventListener('click', () => {
       coverSection.style.display = 'none';
       learnSection.style.display = 'block';
@@ -167,19 +166,47 @@
       loadKnowledge();
     });
 
-    // ===== 學習區：載入知識點 =====
     function loadKnowledge() {
-      const k = knowledgePoints[currentKnowledgeIndex];
       document.getElementById('learnProgress').textContent =
         `知識點 ${currentKnowledgeIndex + 1} / ${knowledgePoints.length}`;
-      document.getElementById('knowledgeCard').innerHTML =
-        `<h2>${k.title}</h2>${k.content}`;
+      currentPage = 1;
+      renderKnowledgePage();
     }
 
-    // ===== 學習區 -> 練習題 =====
+    function renderKnowledgePage() {
+      const k = knowledgePoints[currentKnowledgeIndex];
+      const card = document.getElementById('knowledgeCard');
+      const nav = document.getElementById('pageNav');
+
+      if (currentPage === 1) {
+        card.innerHTML = `<h2>${k.title}</h2>${k.content}`;
+      } else {
+        card.innerHTML = `<h2>${k.title}（續）</h2>${k.contentPage2}`;
+      }
+
+      nav.innerHTML = '';
+      if (k.contentPage2) {
+        if (currentPage === 1) {
+          const btn = document.createElement('button');
+          btn.textContent = '下一頁 ➔';
+          btn.className = 'action-btn';
+          btn.style.background = '#9b59b6';
+          btn.onclick = () => { currentPage = 2; renderKnowledgePage(); };
+          nav.appendChild(btn);
+        } else {
+          const btn = document.createElement('button');
+          btn.textContent = '⬅ 上一頁';
+          btn.className = 'action-btn';
+          btn.style.background = '#555';
+          btn.onclick = () => { currentPage = 1; renderKnowledgePage(); };
+          nav.appendChild(btn);
+        }
+      }
+    }
+
     goPracticeBtn.addEventListener('click', () => {
       const k = knowledgePoints[currentKnowledgeIndex];
-      currentPracticeList = k.practices; // 該知識點嘅兩條問題
+      currentPracticeList = k.practices;
       currentPracticeIndex = 0;
       isChallengeMode = false;
       learnSection.style.display = 'none';
@@ -188,7 +215,6 @@
       loadPractice();
     });
 
-    // ===== 載入練習題 =====
     function loadPractice() {
       let q;
       if (isChallengeMode) {
@@ -198,7 +224,7 @@
       } else {
         q = currentPracticeList[currentPracticeIndex];
         document.getElementById('practiceHeader').textContent =
-          `練習：第 ${currentPracticeIndex + 1} / ${currentPracticeList.length} 題`;
+          `練習（${q.type === 'correction' ? '改錯' : '填空'}）：第 ${currentPracticeIndex + 1} / ${currentPracticeList.length} 題`;
       }
 
       questionText.innerHTML = q.question;
@@ -274,7 +300,7 @@
     window.addEventListener('resize', resizeCanvas);
 
     aiInput.addEventListener('input', () => {
-      activeColumns = aiInput.value.length;
+      activeColumns = Math.min(aiInput.value.trim().length, MAX_COLUMNS);
       updateLabels();
       drawBackground();
     });
@@ -324,7 +350,6 @@
       points = [];
     });
 
-    // ===== 提交 =====
     document.getElementById('submitBtn').addEventListener('click', () => {
       const userAnswer = aiInput.value.trim().toLowerCase();
       let q;
@@ -336,7 +361,7 @@
       const fb = document.getElementById('feedback');
       const explanation = document.getElementById('explanation');
 
-      if (activeColumns === 0) {
+      if (aiInput.value.trim().length === 0) {
         fb.textContent = '⚠️ 請先在上方輸入答案生成格仔！';
         fb.className = 'warning-text';
         return;
@@ -347,11 +372,11 @@
         return;
       }
 
-      if (userAnswer === q.answer) {
+      if (userAnswer === q.answer.toLowerCase()) {
         fb.textContent = '✅ 完全正確！';
         fb.className = 'correct-text';
       } else {
-        fb.textContent = '❌ 拼寫有誤，請看下方解析。';
+        fb.textContent = '❌ 答案有誤，請看下方解析。';
         fb.className = 'wrong-text';
       }
 
@@ -361,34 +386,28 @@
       nextBtn.style.display = 'block';
     });
 
-    // ===== 下一題 =====
     nextBtn.addEventListener('click', () => {
       if (isChallengeMode) {
-        // 挑戰模式
         if (challengeIndex < challengeList.length - 1) {
           challengeIndex++;
           loadPractice();
         } else {
-          // 挑戰完成
           document.getElementById('practiceHeader').textContent = '🔥 挑戰完成！';
-          document.getElementById('feedback').textContent = '🎉 你完成咗 15 題挑戰！';
+          document.getElementById('feedback').textContent = '🎉 你完成咗 20 題挑戰！';
           document.getElementById('feedback').className = 'correct-text';
           nextBtn.style.display = 'none';
         }
       } else {
-        // 練習模式
         if (currentPracticeIndex < currentPracticeList.length - 1) {
           currentPracticeIndex++;
           loadPractice();
         } else {
-          // 該知識點兩條問題做完
           if (currentKnowledgeIndex < knowledgePoints.length - 1) {
             currentKnowledgeIndex++;
             practiceSection.style.display = 'none';
             learnSection.style.display = 'block';
             loadKnowledge();
           } else {
-            // 所有知識點練習做完 -> 完成頁
             practiceSection.style.display = 'none';
             finishSection.style.display = 'block';
           }
@@ -396,18 +415,13 @@
       }
     });
 
-    // ===== 完成頁：挑戰 =====
     challengeBtnFinal.addEventListener('click', () => {
-      // 建立 15 題挑戰（由所有知識點嘅 practices 抽 15 題）
       challengeList = [];
       knowledgePoints.forEach(k => {
-        k.practices.forEach(p => {
-          challengeList.push(p);
-        });
+        k.practices.forEach(p => challengeList.push(p));
       });
-      // 如果超過 15 題，隨機抽 15 題
-      if (challengeList.length > 15) {
-        challengeList = challengeList.sort(() => Math.random() - 0.5).slice(0, 15);
+      if (challengeList.length > 20) {
+        challengeList = challengeList.sort(() => Math.random() - 0.5).slice(0, 20);
       }
       challengeIndex = 0;
       isChallengeMode = true;
@@ -417,7 +431,6 @@
       loadPractice();
     });
 
-    // ===== 完成頁：回去重練 =====
     retryBtn.addEventListener('click', () => {
       finishSection.style.display = 'none';
       learnSection.style.display = 'block';
@@ -425,7 +438,6 @@
       loadKnowledge();
     });
 
-    // ===== 點詞睇中文 =====
     questionText.addEventListener('click', (e) => {
       if (e.target.classList.contains('word')) {
         const cnMeaning = e.target.getAttribute('data-cn');
