@@ -3,14 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>手寫填空 (分頁字典版)</title>
+  <title>英文學習闖關 - 新手村訓練營</title>
   <style>
     body { font-family: -apple-system, sans-serif; padding: 20px; max-width: 600px; margin: auto; background: #1e1e1e; color: white; }
-    #studySection { display: block; margin-bottom: 20px; }
+
+    /* ===== 封面 ===== */
+    #coverSection {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      text-align: center;
+    }
+    #coverSection h1 {
+      font-size: 2em;
+      color: #4CAF50;
+      margin-bottom: 10px;
+    }
+    #coverSection .subtitle {
+      font-size: 1.1em;
+      color: #aaa;
+      margin-bottom: 30px;
+    }
+    #coverSection .intro {
+      background: #2c3e50;
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 5px solid #3498db;
+      text-align: left;
+      line-height: 1.7;
+      margin-bottom: 30px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    #coverSection .intro p { margin: 6px 0; color: #ecf0f1; }
+    #startBtn {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.3em;
+      font-weight: bold;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    #startBtn:active { transform: scale(0.97); }
+
+    /* ===== 語法小知識 ===== */
+    #studySection { display: none; margin-bottom: 20px; }
     .study-info { background: #2c3e50; padding: 15px; border-radius: 10px; border-left: 5px solid #3498db; }
     .study-info h3 { margin: 0 0 10px 0; color: #3498db; font-size: 1.1em; }
-    
-    /* 分頁按鈕樣式 */
+
     .tabs { display: flex; border-bottom: 1px solid #444; margin-bottom: 15px; }
     .tab-btn { flex: 1; padding: 10px; background: transparent; color: #aaa; border: none; font-size: 1em; font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s; }
     .tab-btn:hover { color: white; }
@@ -20,11 +66,12 @@
     .tab-content.active { display: block; }
 
     .study-info p { margin: 5px 0; font-size: 0.95em; line-height: 1.5; color: #ecf0f1; }
-    
+
     #skipBtn { width: 100%; background: #3498db; color: white; padding: 12px; font-size: 1.1em; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 15px; transition: 0.2s;}
     #skipBtn:active { transform: scale(0.98); }
     #showInfoBtn { display: none; width: 100%; background: #555; color: white; padding: 10px; font-size: 1em; border: none; border-radius: 8px; cursor: pointer; margin-bottom: 15px; }
-    
+
+    /* ===== 做題區 ===== */
     #testSection { display: none; }
     .question { font-size: 1.5em; margin-bottom: 20px; text-align: center; min-height: 40px; line-height: 1.6; }
     .blank { color: #4CAF50; font-weight: bold; }
@@ -43,7 +90,7 @@
     button.action-btn:active { transform: scale(0.95); }
     #submitBtn { background: #4CAF50; color: white; }
     #clearBtn { background: #555; color: white; }
-    #nextBtn { background: #2196F3; color: white; display: none; } 
+    #nextBtn { background: #2196F3; color: white; display: none; }
     #feedback { margin-top: 20px; font-size: 1.2em; font-weight: bold; text-align: center; min-height: 30px; line-height: 1.4; }
     .correct-text { color: #4CAF50; }
     .wrong-text { color: #f44336; }
@@ -57,24 +104,34 @@
 </head>
 <body>
 
+  <!-- ===== 封面 ===== -->
+  <div id="coverSection">
+    <h1>🏫 新手村訓練營</h1>
+    <div class="subtitle">英文語法闖關 · 手寫填空</div>
+    <div class="intro">
+      <p>📚 先學語法，再寫答案</p>
+      <p>✍️ 用筆手寫填空，加深記憶</p>
+      <p>🎯 由小學到 DSE 都啱用</p>
+      <p>🏆 完成每一關，解鎖新挑戰</p>
+    </div>
+    <button id="startBtn">開始訓練 ➔</button>
+  </div>
+
+  <!-- ===== 語法小知識 ===== -->
   <div id="studySection">
     <div class="study-info">
       <h3 id="studyTitle">📖 語法小知識</h3>
-      
-      <!-- 分頁按鈕 -->
       <div class="tabs">
         <button class="tab-btn active" onclick="switchTab(1)">Be 動詞</button>
         <button class="tab-btn" onclick="switchTab(2)">其他動詞</button>
       </div>
-      
-      <!-- 分頁內容 -->
       <div id="tabContent1" class="tab-content active"></div>
       <div id="tabContent2" class="tab-content"></div>
-
     </div>
     <button id="skipBtn">我懂了，直接做題 ➔</button>
   </div>
 
+  <!-- ===== 做題區 ===== -->
   <div id="testSection">
     <button id="showInfoBtn">💡 查看語法提示</button>
     <div class="question" id="questionText"></div>
@@ -109,45 +166,50 @@
     const zoneLabels = document.getElementById('zoneLabels');
     const dictTooltip = document.getElementById('dictTooltip');
     const questionText = document.getElementById('questionText');
-    
+
+    const coverSection = document.getElementById('coverSection');
     const studySection = document.getElementById('studySection');
     const testSection = document.getElementById('testSection');
+    const startBtn = document.getElementById('startBtn');
     const skipBtn = document.getElementById('skipBtn');
     const showInfoBtn = document.getElementById('showInfoBtn');
-    
-    let currentQuestionIndex = 0; 
-    const MAX_COLUMNS = 6; 
-    let activeColumns = 0; 
+
+    let currentQuestionIndex = 0;
+    const MAX_COLUMNS = 6;
+    let activeColumns = 0;
     let drawing = false;
     let lastX = 0, lastY = 0;
-    let points = []; 
+    let points = [];
 
-    // 分頁切換邏輯
     function switchTab(tabIndex) {
       document.getElementById('tabContent1').classList.remove('active');
       document.getElementById('tabContent2').classList.remove('active');
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      
       document.getElementById('tabContent' + tabIndex).classList.add('active');
       document.querySelectorAll('.tab-btn')[tabIndex - 1].classList.add('active');
     }
 
     function initApp() {
       document.getElementById('studyTitle').innerHTML = grammarTopic.title;
-      // 載入分頁內容
       document.getElementById('tabContent1').innerHTML = grammarTopic.tab1;
       document.getElementById('tabContent2').innerHTML = grammarTopic.tab2;
 
+      // 封面 -> 語法小知識
+      startBtn.addEventListener('click', () => {
+        coverSection.style.display = 'none';
+        studySection.style.display = 'block';
+      });
+
+      // 語法小知識 -> 做題區
       skipBtn.addEventListener('click', () => {
         studySection.style.display = 'none';
         testSection.style.display = 'block';
         showInfoBtn.style.display = 'block';
-        resizeCanvas(); 
+        resizeCanvas();
         loadQuestion();
       });
 
       showInfoBtn.addEventListener('click', () => {
-        // 提示框顯示兩個分頁的文字內容
         let textContent = "【Be 動詞】\n" + grammarTopic.tab1.replace(/<[^>]+>/g, '') + "\n\n【其他動詞】\n" + grammarTopic.tab2.replace(/<[^>]+>/g, '');
         alert(textContent);
       });
@@ -166,9 +228,9 @@
     function loadQuestion() {
       const q = questionBank[currentQuestionIndex];
       questionText.innerHTML = q.question;
-      dictTooltip.style.display = 'none'; 
+      dictTooltip.style.display = 'none';
       aiInput.value = '';
-      activeColumns = 0; 
+      activeColumns = 0;
       document.getElementById('feedback').textContent = '';
       document.getElementById('explanation').style.display = 'none';
       nextBtn.style.display = 'none';
@@ -193,13 +255,13 @@
 
     function drawBackground() {
       const rect = canvas.getBoundingClientRect();
-      const w = rect.width / MAX_COLUMNS; 
+      const w = rect.width / MAX_COLUMNS;
       const h = rect.height;
       ctx.clearRect(0, 0, rect.width, rect.height);
-      ctx.strokeStyle = '#eee'; 
+      ctx.strokeStyle = '#eee';
       ctx.setLineDash([8, 8]);
       ctx.lineWidth = 2;
-      
+
       for (let i = 1; i <= activeColumns; i++) {
         ctx.beginPath();
         ctx.moveTo(w * i, 0);
@@ -212,7 +274,7 @@
       }
       const templateText = aiInput.value.trim().toLowerCase();
       if (templateText.length > 0) {
-        const fontSize = Math.min(80, w * 0.7); 
+        const fontSize = Math.min(80, w * 0.7);
         ctx.font = `bold ${fontSize}px Arial`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -223,7 +285,7 @@
           ctx.strokeText(templateText[i], (i + 0.5) * w, h * 0.5);
         }
       }
-      ctx.setLineDash([]); 
+      ctx.setLineDash([]);
     }
 
     function resizeCanvas() {
@@ -233,7 +295,7 @@
       canvas.height = rect.height * dpr;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(dpr, dpr);
-      drawBackground(); 
+      drawBackground();
     }
     window.addEventListener('resize', resizeCanvas);
 
@@ -249,7 +311,7 @@
     }
 
     canvas.addEventListener('pointerdown', (e) => {
-      if (activeColumns === 0) return; 
+      if (activeColumns === 0) return;
       drawing = true;
       const pos = getPos(e);
       lastX = pos.x; lastY = pos.y;
@@ -302,7 +364,7 @@
       if (points.length < 10) {
         fb.textContent = '⚠️ 請先沿著模板寫字！';
         fb.className = 'warning-text';
-        return; 
+        return;
       }
 
       if (userAnswer === currentQ.answer) {
@@ -331,9 +393,6 @@
     });
 
     initApp();
-  </script>
-</body>
-</html>
   </script>
 </body>
 </html>
