@@ -26,26 +26,26 @@ const knowledgePoints = [
     practices: [
       {
         type: "fill",
-        question: `I <span class="blank">___</span> every day. (walk)`,
+        question: `I <span class="blank">___</span> every day. (walk / every / day)`,
         answer: "walk",
         words: [
           { word: "I", pos: "pron.", cn: "我" },
-          { word: "___", pos: "v." },
+          { word: "___", pos: "" },
           { word: "every", pos: "adj.", cn: "每個" },
           { word: "day", pos: "n.", cn: "天" }
         ],
-        reason: "主詞 I 係第一人稱，動詞用原形 walk，唔加 s。"
+        reason: "呢句係模板 A（pron. + v.）。I 係代名詞（主詞），後面要放動詞。walk（走路）係動詞，所以填 walk。"
       },
       {
         type: "correction",
-        question: `改錯：<span class="wrong-sentence">Tom walk here</span> → 輸入正確句子`,
+        question: `改錯：<span class="wrong-sentence">Tom walk here</span> → 輸入正確句子（提示：動詞要配合主詞）`,
         answer: "Tom walks here",
         words: [
           { word: "Tom", pos: "n.", cn: "Tom（人名）" },
-          { word: "___", pos: "v." },
+          { word: "___", pos: "" },
           { word: "here", pos: "adv.", cn: "這裡" }
         ],
-        reason: "主詞 Tom 係第三人稱單數，動詞 walk 要加 s 變成 walks：Tom walks here。（呢題係改錯題，順便複習動詞加 s。）"
+        reason: "Tom 係名詞（主詞），後面要放動詞。呢句用第三人稱單數，動詞要加 s：Tom walks here。"
       }
     ]
   },
@@ -60,26 +60,26 @@ const knowledgePoints = [
     practices: [
       {
         type: "fill",
-        question: `I <span class="blank">___</span> water. (drink / drinks)`,
+        question: `I <span class="blank">___</span> water. (drink / water / I)`,
         answer: "drink",
         words: [
           { word: "I", pos: "pron.", cn: "我" },
-          { word: "___", pos: "v." },
+          { word: "___", pos: "" },
           { word: "water", pos: "n.", cn: "水" }
         ],
-        reason: "主詞 I 係第一人稱，動詞用原形 drink，唔加 s。"
+        reason: "呢句係模板 B（pron. + v. + n.）。I 係代名詞（主詞），water 係名詞（受詞），中間要放動詞。drink（喝）係動詞，所以填 drink。"
       },
       {
         type: "correction",
-        question: `改錯：<span class="wrong-sentence">She reads book</span> → 輸入正確句子`,
+        question: `改錯：<span class="wrong-sentence">She reads book</span> → 輸入正確句子（提示：單數名詞前面要加冠詞）`,
         answer: "She reads a book",
         words: [
           { word: "She", pos: "pron.", cn: "她" },
           { word: "reads", pos: "v.", cn: "閱讀" },
-          { word: "___", pos: "art." },
+          { word: "___", pos: "" },
           { word: "book", pos: "n.", cn: "書" }
         ],
-        reason: "book 係單數可數名詞，前面要加冠詞 a：She reads a book。"
+        reason: "模板 B 係 pron. + v. + n.。book 係單數名詞（受詞），前面要加冠詞 a：She reads a book。"
       }
     ]
   },
@@ -94,27 +94,27 @@ const knowledgePoints = [
     practices: [
       {
         type: "fill",
-        question: `Cats <span class="blank">___</span> cute. (be 動詞)`,
+        question: `Cats <span class="blank">___</span> cute. (are / cats / cute)`,
         answer: "are",
         words: [
           { word: "Cats", pos: "n.", cn: "貓" },
-          { word: "___", pos: "v." },
+          { word: "___", pos: "" },
           { word: "cute", pos: "adj.", cn: "可愛" }
         ],
-        reason: "Cats 係複數主詞，be 動詞用 are。"
+        reason: "呢句係模板 C（pron./n. + v. + adj.）。Cats 係名詞（主詞），cute 係形容詞，中間要放 be 動詞。Cats 係複數，所以用 are。"
       },
       {
         type: "correction",
-        question: `改錯：<span class="wrong-sentence">She a nice girl is</span> → 輸入正確句子`,
+        question: `改錯：<span class="wrong-sentence">She a nice girl is</span> → 輸入正確句子（提示：be 動詞放主詞後面）`,
         answer: "She is a nice girl",
         words: [
           { word: "She", pos: "pron.", cn: "她" },
-          { word: "___", pos: "v." },
+          { word: "___", pos: "" },
           { word: "a", pos: "art.", cn: "一個" },
           { word: "nice", pos: "adj.", cn: "好" },
           { word: "girl", pos: "n.", cn: "女孩" }
         ],
-        reason: "形容詞 nice 放喺名詞 girl 前面，be 動詞 is 放主詞 She 後面：She is a nice girl。"
+        reason: "She 係代名詞（主詞），be 動詞 is 要放主詞後面；形容詞 nice 放喺名詞 girl 前面：She is a nice girl。"
       }
     ]
   },
@@ -134,24 +134,24 @@ const knowledgePoints = [
     practices: [
       {
         type: "fill",
-        question: `She reads <span class="blank">___</span> book. (a / an)`,
+        question: `She reads <span class="blank">___</span> book. (a / an / the)`,
         answer: "a",
         words: [
           { word: "She", pos: "pron.", cn: "她" },
           { word: "reads", pos: "v.", cn: "閱讀" },
-          { word: "___", pos: "art." },
+          { word: "___", pos: "" },
           { word: "book", pos: "n.", cn: "書" }
         ],
         reason: "book 係單數名詞，冠詞用 a（唔係 an，因為 book 開頭係輔音）。"
       },
       {
         type: "correction",
-        question: `改錯：<span class="wrong-sentence">You look happy very</span> → 輸入正確句子`,
+        question: `改錯：<span class="wrong-sentence">You look happy very</span> → 輸入正確句子（提示：副詞放形容詞前面）`,
         answer: "You look very happy",
         words: [
           { word: "You", pos: "pron.", cn: "你" },
           { word: "look", pos: "v.", cn: "看" },
-          { word: "___", pos: "adv." },
+          { word: "___", pos: "" },
           { word: "happy", pos: "adj.", cn: "開心" }
         ],
         reason: "副詞 very 修飾形容詞 happy，應該放喺形容詞前面：You look very happy。"
@@ -176,13 +176,13 @@ const knowledgePoints = [
     practices: [
       {
         type: "fill",
-        question: `Tom is here. <span class="blank">___</span> is happy. (he / him)`,
+        question: `Tom is here. <span class="blank">___</span> is happy. (he / him / his)`,
         answer: "he",
         words: [
           { word: "Tom", pos: "n.", cn: "Tom（人名）" },
           { word: "is", pos: "v.", cn: "是" },
           { word: "here", pos: "adv.", cn: "這裡" },
-          { word: "___", pos: "pron." },
+          { word: "___", pos: "" },
           { word: "is", pos: "v.", cn: "是" },
           { word: "happy", pos: "adj.", cn: "開心" }
         ],
@@ -190,12 +190,12 @@ const knowledgePoints = [
       },
       {
         type: "correction",
-        question: `改錯：<span class="wrong-sentence">I see he</span> → 輸入正確句子`,
+        question: `改錯：<span class="wrong-sentence">I see he</span> → 輸入正確句子（提示：受詞用受詞格）`,
         answer: "I see him",
         words: [
           { word: "I", pos: "pron.", cn: "我" },
           { word: "see", pos: "v.", cn: "看見" },
-          { word: "___", pos: "pron." }
+          { word: "___", pos: "" }
         ],
         reason: "he 放動詞 see 後面當受詞，要用受詞格 him：I see him。"
       }
@@ -219,25 +219,25 @@ const knowledgePoints = [
     practices: [
       {
         type: "fill",
-        question: `This is <span class="blank">___</span> book. (I 的所有格)`,
+        question: `This is <span class="blank">___</span> book. (my / I / me)`,
         answer: "my",
         words: [
           { word: "This", pos: "pron.", cn: "這" },
           { word: "is", pos: "v.", cn: "是" },
-          { word: "___", pos: "adj." },
+          { word: "___", pos: "" },
           { word: "book", pos: "n.", cn: "書" }
         ],
         reason: "I 嘅所有格形容詞係 my，放喺名詞 book 前面。"
       },
       {
         type: "correction",
-        question: `改錯：<span class="wrong-sentence">The dog eats it food</span> → 輸入正確句子`,
+        question: `改錯：<span class="wrong-sentence">The dog eats it food</span> → 輸入正確句子（提示：所有格形容詞）`,
         answer: "The dog eats its food",
         words: [
           { word: "The", pos: "art.", cn: "這個" },
           { word: "dog", pos: "n.", cn: "狗" },
           { word: "eats", pos: "v.", cn: "吃" },
-          { word: "___", pos: "adj." },
+          { word: "___", pos: "" },
           { word: "food", pos: "n.", cn: "食物" }
         ],
         reason: "it 嘅所有格形容詞係 its（唔係 it），放喺名詞 food 前面：The dog eats its food。"
