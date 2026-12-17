@@ -60,6 +60,7 @@
     button.action-btn:active { transform: scale(0.95); }
     #submitBtn { background: #4CAF50; color: white; }
     #clearBtn { background: #555; color: white; }
+    #prevBtn { background: #607D8B; color: white; }
     #nextBtn { background: #2196F3; color: white; display: none; }
     #feedback { margin-top: 20px; font-size: 1.2em; font-weight: bold; text-align: center; min-height: 30px; line-height: 1.4; }
     .correct-text { color: #4CAF50; }
@@ -125,6 +126,7 @@
     <div class="zone-labels" id="zoneLabels"></div>
     <canvas id="pad"></canvas>
     <div class="buttons">
+      <button class="action-btn" id="prevBtn">⬅ 上一題</button>
       <button class="action-btn" id="clearBtn">清除重寫</button>
       <button class="action-btn" id="submitBtn">提交答案</button>
       <button class="action-btn" id="nextBtn">下一題 ➔</button>
@@ -154,6 +156,7 @@
     const ctx = canvas.getContext('2d');
     const aiInput = document.getElementById('aiInput');
     const inputLabel = document.getElementById('inputLabel');
+    const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
     const zoneLabels = document.getElementById('zoneLabels');
     const dictTooltip = document.getElementById('dictTooltip');
@@ -334,7 +337,6 @@
       nextBtn.style.display = 'none';
       points = [];
 
-      // 根據題型改輸入框標籤同 placeholder
       if (q.type === 'correction') {
         inputLabel.textContent = '輸入完整正確句子：';
         aiInput.placeholder = '請輸入完整句子（不用句號）';
@@ -452,7 +454,6 @@
     window.addEventListener('resize', resizeCanvas);
 
     aiInput.addEventListener('input', () => {
-      // 改錯題係輸入完整句子，唔使生成模板，亦唔好彈單字詞性提示
       if (currentQuestionType === 'correction') {
         inputPosHint.style.display = 'none';
         return;
@@ -520,6 +521,28 @@
       document.getElementById('feedback').textContent = '';
       document.getElementById('explanation').style.display = 'none';
       points = [];
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (isChallengeMode) {
+        if (challengeIndex > 0) {
+          challengeIndex--;
+          loadPractice();
+        } else {
+          practiceSection.style.display = 'none';
+          finishSection.style.display = 'block';
+          nextBtn.style.display = 'none';
+        }
+      } else {
+        if (currentPracticeIndex > 0) {
+          currentPracticeIndex--;
+          loadPractice();
+        } else {
+          practiceSection.style.display = 'none';
+          learnSection.style.display = 'block';
+          loadKnowledge();
+        }
+      }
     });
 
     showInfoBtn.addEventListener('click', () => {
