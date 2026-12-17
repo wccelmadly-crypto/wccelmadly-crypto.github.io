@@ -28,6 +28,7 @@ const knowledgePoints = [
         type: "fill",
         question: `I <span class="blank">___</span>.`,
         answer: "walk",
+        sentenceCn: "我走路。",
         options: [
           { word: "walk", pos: "動詞 v." },
           { word: "good", pos: "形容詞 adj." },
@@ -43,9 +44,10 @@ const knowledgePoints = [
         type: "correction",
         question: `改錯：<span class="wrong-sentence">walk I.</span> → 輸入正確句子`,
         answer: "I walk",
+        sentenceCn: "我走路。",
         words: [
-          { word: "I", pos: "pron. 代名詞", cn: "我" },
-          { word: "___", pos: "" }
+          { word: "walk", pos: "v. 動詞", cn: "走路" },
+          { word: "I", pos: "pron. 代名詞", cn: "我" }
         ],
         reason: "呢句係模板 A（pron. + v.）。I 係代名詞（主詞），要放句首；walk 係動詞，要放主詞後面，所以係 I walk。"
       }
@@ -64,6 +66,7 @@ const knowledgePoints = [
         type: "fill",
         question: `I <span class="blank">___</span> water.`,
         answer: "drink",
+        sentenceCn: "我喝水。",
         options: [
           { word: "drink", pos: "動詞 v." },
           { word: "good", pos: "形容詞 adj." },
@@ -80,10 +83,11 @@ const knowledgePoints = [
         type: "correction",
         question: `改錯：<span class="wrong-sentence">I water drink.</span> → 輸入正確句子`,
         answer: "I drink water",
+        sentenceCn: "我喝水。",
         words: [
           { word: "I", pos: "pron. 代名詞", cn: "我" },
-          { word: "___", pos: "" },
-          { word: "water", pos: "n. 名詞", cn: "水" }
+          { word: "water", pos: "n. 名詞", cn: "水" },
+          { word: "drink", pos: "v. 動詞", cn: "喝" }
         ],
         reason: "模板 B 係 pron. + v. + n.：I（主詞）+ drink（動詞）+ water（受詞）。動詞要放喺主詞同受詞中間，所以係 I drink water。"
       }
@@ -102,6 +106,7 @@ const knowledgePoints = [
         type: "fill",
         question: `Cats <span class="blank">___</span> cute.`,
         answer: "are",
+        sentenceCn: "貓很可愛。",
         options: [
           { word: "are", pos: "動詞 v." },
           { word: "cat", pos: "名詞 n." },
@@ -118,10 +123,11 @@ const knowledgePoints = [
         type: "correction",
         question: `改錯：<span class="wrong-sentence">happy are cats.</span> → 輸入正確句子`,
         answer: "Cats are happy",
+        sentenceCn: "貓很開心。",
         words: [
-          { word: "Cats", pos: "n. 名詞", cn: "貓" },
-          { word: "___", pos: "" },
-          { word: "happy", pos: "adj. 形容詞", cn: "開心" }
+          { word: "happy", pos: "adj. 形容詞", cn: "開心" },
+          { word: "are", pos: "v. 動詞", cn: "是" },
+          { word: "cats", pos: "n. 名詞", cn: "貓" }
         ],
         reason: "呢句係模板 C（n. + v. + adj.）。Cats 係名詞（主詞）要放句首；are 係 be 動詞放主詞後面；happy 係形容詞放最後，所以係 Cats are happy。"
       }
@@ -145,6 +151,7 @@ const knowledgePoints = [
         type: "fill",
         question: `I read <span class="blank">___</span> book.`,
         answer: "a",
+        sentenceCn: "我閱讀一本書。",
         options: [
           { word: "a", pos: "冠詞 art." },
           { word: "an", pos: "冠詞 art." },
@@ -162,11 +169,12 @@ const knowledgePoints = [
         type: "correction",
         question: `改錯：<span class="wrong-sentence">You look happy very.</span> → 輸入正確句子`,
         answer: "You look very happy",
+        sentenceCn: "你看起來非常開心。",
         words: [
           { word: "You", pos: "pron. 代名詞", cn: "你" },
-          { word: "look", pos: "v. 動詞", cn: "看" },
-          { word: "___", pos: "" },
-          { word: "happy", pos: "adj. 形容詞", cn: "開心" }
+          { word: "look", pos: "v. 動詞", cn: "看起來" },
+          { word: "happy", pos: "adj. 形容詞", cn: "開心" },
+          { word: "very", pos: "adv. 副詞", cn: "非常" }
         ],
         reason: "副詞 very 修飾形容詞 happy，應該放喺形容詞前面：You look very happy。"
       }
@@ -192,6 +200,7 @@ const knowledgePoints = [
         type: "fill",
         question: `Tom is here. <span class="blank">___</span> is happy.`,
         answer: "he",
+        sentenceCn: "Tom 在這裡。他很開心。",
         options: [
           { word: "he", pos: "代名詞 pron.（主格）" },
           { word: "him", pos: "代名詞 pron.（受格）" },
@@ -211,10 +220,11 @@ const knowledgePoints = [
         type: "correction",
         question: `改錯：<span class="wrong-sentence">I see he.</span> → 輸入正確句子`,
         answer: "I see him",
+        sentenceCn: "我看見他。",
         words: [
           { word: "I", pos: "pron. 代名詞", cn: "我" },
           { word: "see", pos: "v. 動詞", cn: "看見" },
-          { word: "___", pos: "" }
+          { word: "he", pos: "pron. 代名詞", cn: "他（主格）" }
         ],
         reason: "he 放動詞 see 後面當受詞，要用受詞格 him：I see him。"
       }
@@ -240,6 +250,7 @@ const knowledgePoints = [
         type: "fill",
         question: `This is <span class="blank">___</span> book.`,
         answer: "my",
+        sentenceCn: "這是我的書。",
         options: [
           { word: "my", pos: "形容詞 adj.（所有格）" },
           { word: "I", pos: "代名詞 pron.（主格）" },
@@ -257,10 +268,11 @@ const knowledgePoints = [
         type: "correction",
         question: `改錯：<span class="wrong-sentence">This is it food.</span> → 輸入正確句子`,
         answer: "This is its food",
+        sentenceCn: "這是它的食物。",
         words: [
           { word: "This", pos: "pron. 代名詞", cn: "這" },
           { word: "is", pos: "v. 動詞", cn: "是" },
-          { word: "___", pos: "" },
+          { word: "it", pos: "pron. 代名詞", cn: "它" },
           { word: "food", pos: "n. 名詞", cn: "食物" }
         ],
         reason: "it 嘅所有格形容詞係 its（唔係 it），放喺名詞 food 前面：This is its food。"
