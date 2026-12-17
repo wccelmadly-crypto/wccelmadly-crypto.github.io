@@ -29,9 +29,10 @@
 
     #practiceSection { display: none; }
     .practice-header { text-align: center; color: #FFC107; font-weight: bold; margin-bottom: 15px; }
-    .question { font-size: 1.4em; margin-bottom: 15px; text-align: center; min-height: 40px; line-height: 1.6; }
+    .question { font-size: 1.4em; margin-bottom: 8px; text-align: center; min-height: 40px; line-height: 1.6; }
     .question .wrong-sentence { color: #f44336; text-decoration: line-through; }
     .blank { color: #4CAF50; font-weight: bold; }
+    #sentenceMeaning { text-align: center; font-size: 1.05em; color: #9e9e9e; margin-bottom: 15px; min-height: 22px; }
     .word { color: #64B5F6; border-bottom: 2px dashed #64B5F6; cursor: pointer; transition: 0.2s; padding: 0 2px; }
     .word:hover { background: rgba(100, 181, 246, 0.2); }
     #dictTooltip { display: none; text-align: center; font-size: 1em; color: #FFC107; background: #333; padding: 8px; border-radius: 6px; margin-top: -10px; margin-bottom: 15px; }
@@ -47,7 +48,7 @@
     .pos-tag .cn-mean { color: #aaa; margin-left: 4px; font-size: 0.9em; }
 
     .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; background: #333; padding: 10px; border-radius: 8px; flex-wrap: wrap; }
-    .simulate-box input { padding: 8px; font-size: 1.1em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 100%; max-width: 300px; text-align: center; text-transform: lowercase;}
+    .simulate-box input { padding: 8px; font-size: 1.1em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 100%; max-width: 340px; text-align: center; text-transform: lowercase; }
     #inputPosHint { display: none; text-align: center; font-size: 1em; color: #FFC107; margin-bottom: 10px; }
 
     .zone-labels { display: flex; width: 100%; margin-bottom: 5px; text-align: center; font-size: 1.1em; color: #666; font-weight: bold; overflow: hidden; min-height: 22px; }
@@ -55,7 +56,7 @@
 
     canvas { border: 2px dashed #666; border-radius: 12px; touch-action: none; width: 100%; height: 200px; background: #fff; cursor: crosshair; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
     .buttons { margin-top: 15px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    button.action-btn { padding: 12px 24px; font-size: 1.1em; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.2s;}
+    button.action-btn { padding: 12px 24px; font-size: 1.1em; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.2s; }
     button.action-btn:active { transform: scale(0.95); }
     #submitBtn { background: #4CAF50; color: white; }
     #clearBtn { background: #555; color: white; }
@@ -66,7 +67,7 @@
     .warning-text { color: #FFC107; }
     #explanation { display: none; margin-top: 15px; padding: 20px; background: #2a2a2a; border-radius: 12px; border-left: 6px solid #4CAF50; text-align: left; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
     #explanation h3 { margin-top: 0; color: #4CAF50; font-size: 1.2em; }
-    #explanation p { line-height: 1.6; color: #ccc; margin-bottom: 10px; font-size: 1em;}
+    #explanation p { line-height: 1.6; color: #ccc; margin-bottom: 10px; font-size: 1em; }
     #explanation strong { color: #fff; }
     .highlight { color: #FFC107; font-weight: bold; }
 
@@ -90,7 +91,7 @@
     <div class="intro">
       <p>📚 先學語法，再寫答案</p>
       <p>✍️ 用筆手寫填空，加深記憶</p>
-      <p>🔧 改錯題：直接輸入正確答案</p>
+      <p>🔧 改錯題：直接輸入完整正確句子</p>
       <p>🏆 完成每一關，解鎖 20 題挑戰</p>
     </div>
     <button id="startBtn">開始訓練 ➔</button>
@@ -109,6 +110,7 @@
     <button id="showInfoBtn">💡 查看文法提示</button>
     <div class="practice-header" id="practiceHeader"></div>
     <div class="question" id="questionText"></div>
+    <div id="sentenceMeaning"></div>
     <div id="dictTooltip"></div>
 
     <div class="options" id="optionsContainer"></div>
@@ -116,7 +118,7 @@
     <div class="pos-tags" id="posTags"></div>
 
     <div class="simulate-box">
-      <span>輸入答案生成模板：</span>
+      <span id="inputLabel">輸入答案生成模板：</span>
       <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off">
     </div>
     <div id="inputPosHint"></div>
@@ -131,6 +133,7 @@
     <div id="explanation">
       <h3>💡 語法解析</h3>
       <p><strong>正確答案：</strong> <span class="highlight" id="expAnswer"></span> <span id="expAnswerCn" style="color:#aaa; font-size:0.9em;"></span></p>
+      <p><strong>句意：</strong><span id="expMeaning"></span></p>
       <p><strong>為什麼？</strong><br><span id="expReason"></span></p>
     </div>
   </div>
@@ -150,10 +153,12 @@
     const canvas = document.getElementById('pad');
     const ctx = canvas.getContext('2d');
     const aiInput = document.getElementById('aiInput');
+    const inputLabel = document.getElementById('inputLabel');
     const nextBtn = document.getElementById('nextBtn');
     const zoneLabels = document.getElementById('zoneLabels');
     const dictTooltip = document.getElementById('dictTooltip');
     const questionText = document.getElementById('questionText');
+    const sentenceMeaning = document.getElementById('sentenceMeaning');
     const posTags = document.getElementById('posTags');
     const optionsContainer = document.getElementById('optionsContainer');
     const inputPosHint = document.getElementById('inputPosHint');
@@ -183,6 +188,7 @@
     let drawing = false;
     let lastX = 0, lastY = 0;
     let points = [];
+    let currentQuestionType = 'fill';
 
     const posDictionary = {
       "i": "pron. 代名詞", "you": "pron. 代名詞", "he": "pron. 代名詞", "she": "pron. 代名詞",
@@ -207,7 +213,8 @@
       "a": "art. 冠詞", "an": "art. 冠詞", "the": "art. 冠詞",
       "in": "prep. 介詞", "on": "prep. 介詞", "at": "prep. 介詞", "to": "prep. 介詞",
       "and": "conj. 連接詞", "but": "conj. 連接詞", "or": "conj. 連接詞",
-      "here": "adv. 副詞", "every": "adj. 形容詞", "day": "n. 名詞"
+      "here": "adv. 副詞", "every": "adj. 形容詞", "day": "n. 名詞",
+      "this": "pron. 代名詞"
     };
 
     const cnDictionary = {
@@ -231,7 +238,8 @@
       "a": "一個", "an": "一個", "the": "這個",
       "in": "在……裡面", "on": "在……上面", "at": "在", "to": "到",
       "and": "和", "but": "但是", "or": "或者",
-      "here": "這裡", "every": "每個", "day": "天"
+      "here": "這裡", "every": "每個", "day": "天",
+      "this": "這"
     };
 
     startBtn.addEventListener('click', () => {
@@ -313,7 +321,10 @@
           `練習（${q.type === 'correction' ? '改錯' : '填空'}）：第 ${currentPracticeIndex + 1} / ${currentPracticeList.length} 題`;
       }
 
+      currentQuestionType = q.type;
+
       questionText.innerHTML = q.question;
+      sentenceMeaning.textContent = q.sentenceCn ? `句意：${q.sentenceCn}` : '';
       dictTooltip.style.display = 'none';
       inputPosHint.style.display = 'none';
       aiInput.value = '';
@@ -322,6 +333,15 @@
       document.getElementById('explanation').style.display = 'none';
       nextBtn.style.display = 'none';
       points = [];
+
+      // 根據題型改輸入框標籤同 placeholder
+      if (q.type === 'correction') {
+        inputLabel.textContent = '輸入完整正確句子：';
+        aiInput.placeholder = '請輸入完整句子（不用句號）';
+      } else {
+        inputLabel.textContent = '輸入答案生成模板：';
+        aiInput.placeholder = '請輸入';
+      }
 
       renderOptions(q);
       renderPosTags(q);
@@ -432,6 +452,12 @@
     window.addEventListener('resize', resizeCanvas);
 
     aiInput.addEventListener('input', () => {
+      // 改錯題係輸入完整句子，唔使生成模板，亦唔好彈單字詞性提示
+      if (currentQuestionType === 'correction') {
+        inputPosHint.style.display = 'none';
+        return;
+      }
+
       const val = aiInput.value.trim().toLowerCase();
       activeColumns = val.length > 0 ? Math.min(val.length, MAX_COLUMNS) : 0;
       updateLabels();
@@ -504,8 +530,12 @@
       alert(text);
     });
 
+    function normalizeSentence(s) {
+      return s.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.。!！?？]+$/g, '');
+    }
+
     document.getElementById('submitBtn').addEventListener('click', () => {
-      const userAnswer = aiInput.value.trim().toLowerCase();
+      const rawUser = aiInput.value.trim();
       let q;
       if (isChallengeMode) {
         q = challengeList[challengeIndex];
@@ -515,7 +545,7 @@
       const fb = document.getElementById('feedback');
       const explanation = document.getElementById('explanation');
 
-      if (aiInput.value.trim().length === 0) {
+      if (rawUser.length === 0) {
         fb.textContent = '⚠️ 請先在上方輸入答案！';
         fb.className = 'warning-text';
         return;
@@ -527,7 +557,10 @@
         return;
       }
 
-      if (userAnswer === q.answer.toLowerCase()) {
+      const userAnswer = normalizeSentence(rawUser);
+      const correctAnswer = normalizeSentence(q.answer);
+
+      if (userAnswer === correctAnswer) {
         fb.textContent = '✅ 完全正確！';
         fb.className = 'correct-text';
       } else {
@@ -538,6 +571,7 @@
       document.getElementById('expAnswer').textContent = q.answer;
       const cn = cnDictionary[q.answer.toLowerCase()] || '';
       document.getElementById('expAnswerCn').textContent = cn ? `（${cn}）` : '';
+      document.getElementById('expMeaning').textContent = q.sentenceCn || '';
       document.getElementById('expReason').innerHTML = q.reason;
       explanation.style.display = 'block';
       nextBtn.style.display = 'block';
