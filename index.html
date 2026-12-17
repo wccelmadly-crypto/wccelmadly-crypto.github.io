@@ -29,10 +29,9 @@
 
     #practiceSection { display: none; }
     .practice-header { text-align: center; color: #FFC107; font-weight: bold; margin-bottom: 15px; }
-    .question { font-size: 1.4em; margin-bottom: 8px; text-align: center; min-height: 40px; line-height: 1.6; }
+    .question { font-size: 1.4em; margin-bottom: 15px; text-align: center; min-height: 40px; line-height: 1.6; }
     .question .wrong-sentence { color: #f44336; text-decoration: line-through; }
     .blank { color: #4CAF50; font-weight: bold; }
-    #sentenceMeaning { text-align: center; font-size: 1.05em; color: #9e9e9e; margin-bottom: 15px; min-height: 22px; }
     .word { color: #64B5F6; border-bottom: 2px dashed #64B5F6; cursor: pointer; transition: 0.2s; padding: 0 2px; }
     .word:hover { background: rgba(100, 181, 246, 0.2); }
     #dictTooltip { display: none; text-align: center; font-size: 1em; color: #FFC107; background: #333; padding: 8px; border-radius: 6px; margin-top: -10px; margin-bottom: 15px; }
@@ -48,7 +47,7 @@
     .pos-tag .cn-mean { color: #aaa; margin-left: 4px; font-size: 0.9em; }
 
     .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; background: #333; padding: 10px; border-radius: 8px; flex-wrap: wrap; }
-    .simulate-box input { padding: 8px; font-size: 1.1em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 100%; max-width: 340px; text-align: center; text-transform: lowercase; }
+    .simulate-box input { padding: 8px; font-size: 1.1em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 100%; max-width: 340px; text-align: center; }
     #inputPosHint { display: none; text-align: center; font-size: 1em; color: #FFC107; margin-bottom: 10px; }
 
     .zone-labels { display: flex; width: 100%; margin-bottom: 5px; text-align: center; font-size: 1.1em; color: #666; font-weight: bold; overflow: hidden; min-height: 22px; }
@@ -111,7 +110,6 @@
     <button id="showInfoBtn">💡 查看文法提示</button>
     <div class="practice-header" id="practiceHeader"></div>
     <div class="question" id="questionText"></div>
-    <div id="sentenceMeaning"></div>
     <div id="dictTooltip"></div>
 
     <div class="options" id="optionsContainer"></div>
@@ -161,7 +159,6 @@
     const zoneLabels = document.getElementById('zoneLabels');
     const dictTooltip = document.getElementById('dictTooltip');
     const questionText = document.getElementById('questionText');
-    const sentenceMeaning = document.getElementById('sentenceMeaning');
     const posTags = document.getElementById('posTags');
     const optionsContainer = document.getElementById('optionsContainer');
     const inputPosHint = document.getElementById('inputPosHint');
@@ -327,7 +324,6 @@
       currentQuestionType = q.type;
 
       questionText.innerHTML = q.question;
-      sentenceMeaning.textContent = q.sentenceCn ? `句意：${q.sentenceCn}` : '';
       dictTooltip.style.display = 'none';
       inputPosHint.style.display = 'none';
       aiInput.value = '';
