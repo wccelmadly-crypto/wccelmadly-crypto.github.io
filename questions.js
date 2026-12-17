@@ -19,8 +19,8 @@ const knowledgePoints = [
   {
     title: "二、模板 A：pron./n. + v.（誰＋做什麼）",
     content: `
-      <p class="example">He walks.（他走路。）</p>
-      <p>• <strong>名詞 (Noun)／代名詞 (Pronoun)</strong>：放句首當「主詞」（誰）。</p>
+      <p class="example">I walk.（我走路。）</p>
+      <p>• <strong>代名詞 (Pronoun)／名詞 (Noun)</strong>：放句首當「主詞」（誰）。</p>
       <p>• <strong>動詞 (Verb)</strong>：放在主詞後面，表示動作或狀態。</p>
     `,
     practices: [
@@ -41,13 +41,13 @@ const knowledgePoints = [
       },
       {
         type: "correction",
-        question: `改錯：<span class="wrong-sentence">Tom walk.</span> → 輸入正確句子`,
-        answer: "Tom walks",
+        question: `改錯：<span class="wrong-sentence">walk I.</span> → 輸入正確句子`,
+        answer: "I walk",
         words: [
-          { word: "Tom", pos: "n. 名詞", cn: "Tom（人名）" },
+          { word: "I", pos: "pron. 代名詞", cn: "我" },
           { word: "___", pos: "" }
         ],
-        reason: "Tom 係名詞（主詞），後面要放動詞。呢句用第三人稱單數，動詞要加 s：Tom walks。"
+        reason: "呢句係模板 A（pron. + v.）。I 係代名詞（主詞），要放句首；walk 係動詞，要放主詞後面，所以係 I walk。"
       }
     ]
   },
@@ -55,7 +55,7 @@ const knowledgePoints = [
     title: "三、模板 B：pron./n. + v. + n.（誰＋做什麼＋什麼對象）",
     content: `
       <p class="example">I drink water.（我喝水。）</p>
-      <p>• <strong>名詞 (Noun)／代名詞 (Pronoun)</strong>：放句首當「主詞」。</p>
+      <p>• <strong>代名詞 (Pronoun)／名詞 (Noun)</strong>：放句首當「主詞」。</p>
       <p>• <strong>動詞 (Verb)</strong>：放在主詞後面。</p>
       <p>• <strong>名詞 (Noun)</strong>：放動詞後面當「受詞」（對象）。</p>
     `,
@@ -78,14 +78,14 @@ const knowledgePoints = [
       },
       {
         type: "correction",
-        question: `改錯：<span class="wrong-sentence">Tom play football.</span> → 輸入正確句子`,
-        answer: "Tom plays football",
+        question: `改錯：<span class="wrong-sentence">I water drink.</span> → 輸入正確句子`,
+        answer: "I drink water",
         words: [
-          { word: "Tom", pos: "n. 名詞", cn: "Tom（人名）" },
+          { word: "I", pos: "pron. 代名詞", cn: "我" },
           { word: "___", pos: "" },
-          { word: "football", pos: "n. 名詞", cn: "足球" }
+          { word: "water", pos: "n. 名詞", cn: "水" }
         ],
-        reason: "Tom 係名詞（主詞），動詞要配合第三人稱單數加 s：plays。football 係名詞（受詞）：Tom plays football。"
+        reason: "模板 B 係 pron. + v. + n.：I（主詞）+ drink（動詞）+ water（受詞）。動詞要放喺主詞同受詞中間，所以係 I drink water。"
       }
     ]
   },
@@ -93,7 +93,7 @@ const knowledgePoints = [
     title: "四、模板 C：pron./n. + v. + adj.（誰＋是／看起來＋怎麼樣）",
     content: `
       <p class="example">Cats are cute.（貓很可愛。）</p>
-      <p>• <strong>名詞 (Noun)／代名詞 (Pronoun)</strong>：放句首當「主詞」。</p>
+      <p>• <strong>代名詞 (Pronoun)／名詞 (Noun)</strong>：放句首當「主詞」。</p>
       <p>• <strong>動詞 (Verb)</strong>：放在主詞後面（be 動詞 is / am / are）。</p>
       <p>• <strong>形容詞 (Adjective)</strong>：放在 is / am / are 後面。</p>
     `,
@@ -116,14 +116,14 @@ const knowledgePoints = [
       },
       {
         type: "correction",
-        question: `改錯：<span class="wrong-sentence">She are happy.</span> → 輸入正確句子`,
-        answer: "She is happy",
+        question: `改錯：<span class="wrong-sentence">happy are cats.</span> → 輸入正確句子`,
+        answer: "Cats are happy",
         words: [
-          { word: "She", pos: "pron. 代名詞", cn: "她" },
+          { word: "Cats", pos: "n. 名詞", cn: "貓" },
           { word: "___", pos: "" },
           { word: "happy", pos: "adj. 形容詞", cn: "開心" }
         ],
-        reason: "She 係第三人稱單數代名詞，be 動詞要用 is：She is happy。"
+        reason: "呢句係模板 C（n. + v. + adj.）。Cats 係名詞（主詞）要放句首；are 係 be 動詞放主詞後面；happy 係形容詞放最後，所以係 Cats are happy。"
       }
     ]
   },
@@ -131,10 +131,10 @@ const knowledgePoints = [
     title: "五、演變模板（加入 adj/adv/art/prep/conj）",
     content: `
       <p><strong>從模板 A 演變：</strong></p>
-      <p>1. pron. + v. + adv.：<span class="example">He walks slowly.</span></p>
-      <p>2. n. + v. + prep. + n.：<span class="example">Tom lives in Hong Kong.</span></p>
+      <p>1. pron. + v. + adv.：<span class="example">I walk slowly.</span></p>
+      <p>2. n. + v. + prep. + n.：<span class="example">I live in Hong Kong.</span></p>
       <p><strong>從模板 B 演變：</strong></p>
-      <p>3. pron. + v. + art. + n.：<span class="example">She reads a book.</span></p>
+      <p>3. pron. + v. + art. + n.：<span class="example">I read a book.</span></p>
       <p>4. pron. + v. + adj. + n.：<span class="example">We like hot tea.</span></p>
       <p>5. n. + conj. + n. + v. + n.：<span class="example">John and Amy play games.</span></p>
       <p><strong>從模板 C 演變：</strong></p>
@@ -143,7 +143,7 @@ const knowledgePoints = [
     practices: [
       {
         type: "fill",
-        question: `She reads <span class="blank">___</span> book.`,
+        question: `I read <span class="blank">___</span> book.`,
         answer: "a",
         options: [
           { word: "a", pos: "冠詞 art." },
@@ -151,8 +151,8 @@ const knowledgePoints = [
           { word: "the", pos: "冠詞 art." }
         ],
         words: [
-          { word: "She", pos: "pron. 代名詞", cn: "她" },
-          { word: "reads", pos: "v. 動詞", cn: "閱讀" },
+          { word: "I", pos: "pron. 代名詞", cn: "我" },
+          { word: "read", pos: "v. 動詞", cn: "閱讀" },
           { word: "___", pos: "" },
           { word: "book", pos: "n. 名詞", cn: "書" }
         ],
@@ -255,16 +255,15 @@ const knowledgePoints = [
       },
       {
         type: "correction",
-        question: `改錯：<span class="wrong-sentence">The dog eats it food.</span> → 輸入正確句子`,
-        answer: "The dog eats its food",
+        question: `改錯：<span class="wrong-sentence">This is it food.</span> → 輸入正確句子`,
+        answer: "This is its food",
         words: [
-          { word: "The", pos: "art. 冠詞", cn: "這個" },
-          { word: "dog", pos: "n. 名詞", cn: "狗" },
-          { word: "eats", pos: "v. 動詞", cn: "吃" },
+          { word: "This", pos: "pron. 代名詞", cn: "這" },
+          { word: "is", pos: "v. 動詞", cn: "是" },
           { word: "___", pos: "" },
           { word: "food", pos: "n. 名詞", cn: "食物" }
         ],
-        reason: "it 嘅所有格形容詞係 its（唔係 it），放喺名詞 food 前面：The dog eats its food。"
+        reason: "it 嘅所有格形容詞係 its（唔係 it），放喺名詞 food 前面：This is its food。"
       }
     ]
   }
