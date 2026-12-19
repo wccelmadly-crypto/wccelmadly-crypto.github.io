@@ -19,7 +19,7 @@ const knowledgePoints = [
   {
     title: "二、模板 A：pron./n. + v.（誰＋做什麼）",
     content: `
-      <p class="example">I walk.（我走路。）</p>
+      <p class="example">I exercise.（我運動。）</p>
       <p>• <strong>代名詞 (Pronoun)／名詞 (Noun)</strong>：放句首當「主詞」（誰）。</p>
       <p>• <strong>動詞 (Verb)</strong>：放在主詞後面，表示動作或狀態。</p>
     `,
