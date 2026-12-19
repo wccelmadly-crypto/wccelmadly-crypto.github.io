@@ -435,7 +435,8 @@
       const rect = canvas.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
 
-      const templateText = aiInput.value.trim().toLowerCase();
+      // 保留大小寫！唔再用 toLowerCase()
+      const templateText = aiInput.value.trim();
       const cols = Math.max(activeColumns, templateText.length, 1);
       const w = rect.width / cols;
       const h = rect.height;
@@ -499,18 +500,19 @@
         return;
       }
 
-      const val = aiInput.value.trim().toLowerCase();
-      activeColumns = val.length > 0 ? Math.min(val.length, MAX_COLUMNS) : 0;
+      const rawVal = aiInput.value.trim();
+      const val = rawVal.toLowerCase();
+      activeColumns = rawVal.length > 0 ? Math.min(rawVal.length, MAX_COLUMNS) : 0;
       updateLabels();
       drawBackground();
 
       if (val.length > 0) {
         const pos = posDictionary[val];
         if (pos) {
-          inputPosHint.textContent = `🔤 ${val} 的詞性：${pos}`;
+          inputPosHint.textContent = `🔤 ${rawVal} 的詞性：${pos}`;
           inputPosHint.style.display = 'block';
         } else {
-          inputPosHint.textContent = `🔤 ${val}（詞性未知）`;
+          inputPosHint.textContent = `🔤 ${rawVal}（詞性未知）`;
           inputPosHint.style.display = 'block';
         }
       } else {
