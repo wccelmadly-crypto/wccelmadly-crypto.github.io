@@ -167,7 +167,7 @@ const knowledgePoints = [
         words: [
           { word: "I", pos: "pron. 代名詞", cn: "我" },
           { word: "read", pos: "v. 動詞", cn: "閱讀" },
-          { word: "___", pos: "art. 冠詞", cn: "名詞前要加冠詞" },
+          { word: "___", pos: "" },
           { word: "book", pos: "n. 名詞", cn: "書" }
         ],
         reason: "呢句係模板 B 演變：pron.（代名詞）+ v.（動詞）+ art.（冠詞）+ n.（名詞）。I 係代名詞（主詞），read 係動詞，book 係名詞（受詞），book 前面要放冠詞（art. 冠詞），所以填 a。"
