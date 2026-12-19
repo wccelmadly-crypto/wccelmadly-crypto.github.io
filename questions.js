@@ -50,6 +50,33 @@ const knowledgePoints = [
           { word: "I", pos: "pron. 代名詞", cn: "我" }
         ],
         reason: "呢句係模板 A（pron. + v.）。I 係代名詞（主詞），要放句首；walk 係動詞，要放主詞後面，所以係 I walk。"
+      },
+      {
+        type: "fill",
+        question: `She <span class="blank">___</span>.`,
+        answer: "runs",
+        sentenceCn: "她跑步。",
+        options: [
+          { word: "runs", pos: "動詞 v." },
+          { word: "happy", pos: "形容詞 adj." },
+          { word: "book", pos: "名詞 n." }
+        ],
+        words: [
+          { word: "She", pos: "pron. 代名詞", cn: "她" },
+          { word: "___", pos: "" }
+        ],
+        reason: "呢句係模板 A（pron. + v.）。She 係代名詞（主詞），後面要放動詞。runs（跑）係動詞，所以填 runs。"
+      },
+      {
+        type: "correction",
+        question: `改錯：<span class="wrong-sentence">runs She.</span> → 輸入正確句子`,
+        answer: "She runs",
+        sentenceCn: "她跑步。",
+        words: [
+          { word: "runs", pos: "v. 動詞", cn: "跑" },
+          { word: "She", pos: "pron. 代名詞", cn: "她" }
+        ],
+        reason: "呢句係模板 A（pron. + v.）。She 係代名詞（主詞），要放句首；runs 係動詞，要放主詞後面，所以係 She runs。"
       }
     ]
   },
@@ -90,6 +117,35 @@ const knowledgePoints = [
           { word: "drink", pos: "v. 動詞", cn: "喝" }
         ],
         reason: "模板 B 係 pron. + v. + n.：I（主詞）+ drink（動詞）+ water（受詞）。動詞要放喺主詞同受詞中間，所以係 I drink water。"
+      },
+      {
+        type: "fill",
+        question: `She reads <span class="blank">___</span>.`,
+        answer: "books",
+        sentenceCn: "她閱讀書籍。",
+        options: [
+          { word: "books", pos: "名詞 n." },
+          { word: "reads", pos: "動詞 v." },
+          { word: "happy", pos: "形容詞 adj." }
+        ],
+        words: [
+          { word: "She", pos: "pron. 代名詞", cn: "她" },
+          { word: "reads", pos: "v. 動詞", cn: "閱讀" },
+          { word: "___", pos: "" }
+        ],
+        reason: "呢句係模板 B（pron. + v. + n.）。She 係代名詞（主詞），reads 係動詞，動詞後面要放名詞（受詞）。books（書）係名詞，所以填 books。"
+      },
+      {
+        type: "correction",
+        question: `改錯：<span class="wrong-sentence">books reads She.</span> → 輸入正確句子`,
+        answer: "She reads books",
+        sentenceCn: "她閱讀書籍。",
+        words: [
+          { word: "books", pos: "n. 名詞", cn: "書" },
+          { word: "reads", pos: "v. 動詞", cn: "閱讀" },
+          { word: "She", pos: "pron. 代名詞", cn: "她" }
+        ],
+        reason: "模板 B 係 pron. + v. + n.：She（主詞）+ reads（動詞）+ books（受詞）。所以係 She reads books。"
       }
     ]
   },
@@ -130,6 +186,35 @@ const knowledgePoints = [
           { word: "cats", pos: "n. 名詞", cn: "貓" }
         ],
         reason: "呢句係模板 C（n. + v. + adj.）。Cats 係名詞（主詞）要放句首；are 係 be 動詞放主詞後面；happy 係形容詞放最後，所以係 Cats are happy。"
+      },
+      {
+        type: "fill",
+        question: `He is <span class="blank">___</span>.`,
+        answer: "tall",
+        sentenceCn: "他很高。",
+        options: [
+          { word: "tall", pos: "形容詞 adj." },
+          { word: "he", pos: "代名詞 pron." },
+          { word: "is", pos: "動詞 v." }
+        ],
+        words: [
+          { word: "He", pos: "pron. 代名詞", cn: "他" },
+          { word: "is", pos: "v. 動詞", cn: "是" },
+          { word: "___", pos: "" }
+        ],
+        reason: "呢句係模板 C（pron. + v. + adj.）。He 係代名詞（主詞），is 係 be 動詞，be 動詞後面要放形容詞。tall（高）係形容詞，所以填 tall。"
+      },
+      {
+        type: "correction",
+        question: `改錯：<span class="wrong-sentence">tall is He.</span> → 輸入正確句子`,
+        answer: "He is tall",
+        sentenceCn: "他很高。",
+        words: [
+          { word: "tall", pos: "adj. 形容詞", cn: "高" },
+          { word: "is", pos: "v. 動詞", cn: "是" },
+          { word: "He", pos: "pron. 代名詞", cn: "他" }
+        ],
+        reason: "呢句係模板 C（pron. + v. + adj.）。He 係代名詞（主詞）要放句首；is 係 be 動詞放主詞後面；tall 係形容詞放最後，所以係 He is tall。"
       }
     ]
   },
@@ -156,6 +241,41 @@ const knowledgePoints = [
     practices: [
       {
         type: "fill",
+        question: `I run <span class="blank">___</span>.`,
+        answer: "quickly",
+        sentenceCn: "我快速地跑。",
+        options: [
+          { word: "quickly", pos: "adv. 副詞" },
+          { word: "happy", pos: "adj. 形容詞" },
+          { word: "books", pos: "n. 名詞" }
+        ],
+        words: [
+          { word: "I", pos: "pron. 代名詞", cn: "我" },
+          { word: "run", pos: "v. 動詞", cn: "跑" },
+          { word: "___", pos: "" }
+        ],
+        reason: "呢句係模板 A 演變：pron.（代名詞）+ v.（動詞）+ adv.（副詞）。run 係動詞，後面要放副詞修飾動作。quickly（快速地）係副詞，所以填 quickly。"
+      },
+      {
+        type: "fill",
+        question: `I live <span class="blank">___</span> Hong Kong.`,
+        answer: "in",
+        sentenceCn: "我住在香港。",
+        options: [
+          { word: "in", pos: "prep. 介詞" },
+          { word: "hot", pos: "adj. 形容詞" },
+          { word: "book", pos: "n. 名詞" }
+        ],
+        words: [
+          { word: "I", pos: "pron. 代名詞", cn: "我" },
+          { word: "live", pos: "v. 動詞", cn: "居住" },
+          { word: "___", pos: "" },
+          { word: "Hong Kong", pos: "n. 名詞", cn: "香港" }
+        ],
+        reason: "呢句係模板 A 演變：n.（名詞）+ v.（動詞）+ prep.（介詞）+ n.（名詞）。live 係動詞，Hong Kong 係名詞（地點），中間要放介詞 in，所以填 in。"
+      },
+      {
+        type: "fill",
         question: `I read <span class="blank">___</span> book.`,
         answer: "a",
         sentenceCn: "我閱讀一本書。",
@@ -170,7 +290,44 @@ const knowledgePoints = [
           { word: "___", pos: "" },
           { word: "book", pos: "n. 名詞", cn: "書" }
         ],
-        reason: "呢句係模板 B 演變：pron.（代名詞）+ v.（動詞）+ art.（冠詞）+ n.（名詞）。I 係代名詞（主詞），read 係動詞，book 係名詞（受詞），book 前面要放冠詞（art. 冠詞），所以填 a。"
+        reason: "呢句係模板 B 演變：pron.（代名詞）+ v.（動詞）+ art.（冠詞）+ n.（名詞）。book 係名詞，前面要放冠詞。a 係冠詞，所以填 a。"
+      },
+      {
+        type: "fill",
+        question: `We like <span class="blank">___</span> tea.`,
+        answer: "hot",
+        sentenceCn: "我們喜歡熱茶。",
+        options: [
+          { word: "hot", pos: "adj. 形容詞" },
+          { word: "tea", pos: "n. 名詞" },
+          { word: "like", pos: "v. 動詞" }
+        ],
+        words: [
+          { word: "We", pos: "pron. 代名詞", cn: "我們" },
+          { word: "like", pos: "v. 動詞", cn: "喜歡" },
+          { word: "___", pos: "" },
+          { word: "tea", pos: "n. 名詞", cn: "茶" }
+        ],
+        reason: "呢句係模板 B 演變：pron.（代名詞）+ v.（動詞）+ adj.（形容詞）+ n.（名詞）。tea 係名詞，前面要放形容詞修飾。hot（熱）係形容詞，所以填 hot。"
+      },
+      {
+        type: "fill",
+        question: `John <span class="blank">___</span> Amy play games.`,
+        answer: "and",
+        sentenceCn: "John 和 Amy 玩遊戲。",
+        options: [
+          { word: "and", pos: "conj. 連接詞" },
+          { word: "play", pos: "v. 動詞" },
+          { word: "games", pos: "n. 名詞" }
+        ],
+        words: [
+          { word: "John", pos: "n. 名詞", cn: "John（人名）" },
+          { word: "___", pos: "" },
+          { word: "Amy", pos: "n. 名詞", cn: "Amy（人名）" },
+          { word: "play", pos: "v. 動詞", cn: "玩" },
+          { word: "games", pos: "n. 名詞", cn: "遊戲" }
+        ],
+        reason: "呢句係模板 B 演變：n.（名詞）+ conj.（連接詞）+ n.（名詞）+ v.（動詞）+ n.（名詞）。John 同 Amy 係兩個名詞，要用連接詞 and 連接，所以填 and。"
       },
       {
         type: "correction",
@@ -183,7 +340,7 @@ const knowledgePoints = [
           { word: "happy", pos: "adj. 形容詞", cn: "開心" },
           { word: "very", pos: "adv. 副詞", cn: "非常" }
         ],
-        reason: "副詞 very 修飾形容詞 happy，應該放喺形容詞前面：You look very happy。"
+        reason: "呢句係模板 C 演變：pron.（代名詞）+ v.（動詞）+ adv.（副詞）+ adj.（形容詞）。副詞 very 修飾形容詞 happy，應該放喺形容詞前面：You look very happy。"
       }
     ]
   },
