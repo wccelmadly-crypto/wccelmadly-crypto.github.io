@@ -102,6 +102,7 @@
     <div class="knowledge-card" id="knowledgeCard"></div>
     <div class="page-nav" id="pageNav"></div>
     <div class="buttons">
+      <button class="action-btn" id="learnBackBtn" style="background:#607D8B; color:white;">⬅ 返回封面</button>
       <button class="action-btn" id="goPracticeBtn" style="background:#3498db; color:white;">做練習 ➔</button>
     </div>
   </div>
@@ -163,6 +164,7 @@
     const optionsContainer = document.getElementById('optionsContainer');
     const inputPosHint = document.getElementById('inputPosHint');
     const showInfoBtn = document.getElementById('showInfoBtn');
+    const learnBackBtn = document.getElementById('learnBackBtn');
 
     const coverSection = document.getElementById('coverSection');
     const learnSection = document.getElementById('learnSection');
@@ -205,16 +207,17 @@
       "cat": "n. 名詞", "cats": "n. 名詞", "dog": "n. 名詞", "dogs": "n. 名詞",
       "book": "n. 名詞", "books": "n. 名詞", "water": "n. 名詞", "tea": "n. 名詞",
       "girl": "n. 名詞", "boy": "n. 名詞", "school": "n. 名詞", "food": "n. 名詞",
-      "car": "n. 名詞", "bag": "n. 名詞", "room": "n. 名詞", "apple": "n. 名詞",
+      "car": "n. 名詞", "bag": "n. 名詞", "room": "n. 名詞", "apple": "n. 名詞", "apples": "n. 名詞",
       "tom": "n. 名詞", "amy": "n. 名詞", "john": "n. 名詞", "hong": "n. 名詞", "kong": "n. 名詞",
       "football": "n. 名詞",
       "cute": "adj. 形容詞", "nice": "adj. 形容詞", "happy": "adj. 形容詞", "hot": "adj. 形容詞", "good": "adj. 形容詞",
+      "tall": "adj. 形容詞", "tired": "adj. 形容詞",
       "slowly": "adv. 副詞", "quickly": "adv. 副詞", "very": "adv. 副詞",
       "a": "art. 冠詞", "an": "art. 冠詞", "the": "art. 冠詞",
       "in": "prep. 介詞", "on": "prep. 介詞", "at": "prep. 介詞", "to": "prep. 介詞",
       "and": "conj. 連接詞", "but": "conj. 連接詞", "or": "conj. 連接詞",
       "here": "adv. 副詞", "every": "adj. 形容詞", "day": "n. 名詞",
-      "this": "pron. 代名詞"
+      "this": "pron. 代名詞", "feels": "v. 動詞"
     };
 
     const cnDictionary = {
@@ -230,16 +233,17 @@
       "cat": "貓", "cats": "貓", "dog": "狗", "dogs": "狗",
       "book": "書", "books": "書", "water": "水", "tea": "茶",
       "girl": "女孩", "boy": "男孩", "school": "學校", "food": "食物",
-      "car": "車", "bag": "袋", "room": "房間", "apple": "蘋果",
+      "car": "車", "bag": "袋", "room": "房間", "apple": "蘋果", "apples": "蘋果",
       "tom": "Tom（人名）", "amy": "Amy（人名）", "john": "John（人名）", "hong": "香港", "kong": "香港",
       "football": "足球",
       "cute": "可愛", "nice": "好", "happy": "開心", "hot": "熱", "good": "好",
+      "tall": "高", "tired": "疲倦",
       "slowly": "慢慢地", "quickly": "快速地", "very": "非常",
       "a": "一個", "an": "一個", "the": "這個",
       "in": "在……裡面", "on": "在……上面", "at": "在", "to": "到",
       "and": "和", "but": "但是", "or": "或者",
       "here": "這裡", "every": "每個", "day": "天",
-      "this": "這"
+      "this": "這", "feels": "感到"
     };
 
     startBtn.addEventListener('click', () => {
@@ -248,6 +252,17 @@
       currentKnowledgeIndex = 0;
       loadKnowledge();
     });
+
+    function updateLearnBackBtn() {
+      const k = knowledgePoints[currentKnowledgeIndex];
+      if (k && k.contentPage2 && currentPage === 2) {
+        learnBackBtn.textContent = '⬅ 上一頁';
+      } else if (currentKnowledgeIndex > 0) {
+        learnBackBtn.textContent = '⬅ 上一個知識點';
+      } else {
+        learnBackBtn.textContent = '⬅ 返回封面';
+      }
+    }
 
     function loadKnowledge() {
       document.getElementById('learnProgress').textContent =
@@ -285,7 +300,23 @@
           nav.appendChild(btn);
         }
       }
+
+      updateLearnBackBtn();
     }
+
+    learnBackBtn.addEventListener('click', () => {
+      const k = knowledgePoints[currentKnowledgeIndex];
+      if (k && k.contentPage2 && currentPage === 2) {
+        currentPage = 1;
+        renderKnowledgePage();
+      } else if (currentKnowledgeIndex > 0) {
+        currentKnowledgeIndex--;
+        loadKnowledge();
+      } else {
+        learnSection.style.display = 'none';
+        coverSection.style.display = 'flex';
+      }
+    });
 
     goPracticeBtn.addEventListener('click', () => {
       const k = knowledgePoints[currentKnowledgeIndex];
@@ -410,7 +441,6 @@
 
       ctx.clearRect(0, 0, rect.width, rect.height);
 
-      // 格線（改用清晰的灰色）
       ctx.strokeStyle = '#ccc';
       ctx.setLineDash([8, 8]);
       ctx.lineWidth = 2;
@@ -422,13 +452,11 @@
         ctx.stroke();
       }
 
-      // 未輸入部分的淺灰底
       if (activeColumns > 0 && activeColumns < cols) {
         ctx.fillStyle = 'rgba(150, 150, 150, 0.15)';
         ctx.fillRect(w * activeColumns, 0, rect.width - w * activeColumns, h);
       }
 
-      // 虛線英文模板（加深顏色，確保睇得到）
       if (templateText.length > 0) {
         const fontSize = Math.min(80, w * 0.7);
         ctx.font = `bold ${fontSize}px Arial`;
@@ -441,11 +469,9 @@
           const x = (i + 0.5) * w;
           const y = h * 0.5;
 
-          // 淺色填充，方便睇到字形
           ctx.fillStyle = 'rgba(120, 144, 156, 0.18)';
           ctx.fillText(templateText[i], x, y);
 
-          // 藍灰色虛線描邊
           ctx.strokeStyle = '#78909c';
           ctx.strokeText(templateText[i], x, y);
         }
