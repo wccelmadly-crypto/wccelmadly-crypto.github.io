@@ -136,15 +136,22 @@ const knowledgePoints = [
   {
     title: "五、演變模板（加入 adj/adv/art/prep/conj）",
     content: `
+      <p><strong>先睇詞性縮寫：</strong></p>
+      <p>• <strong>pron.</strong> = 代名詞（I / you / he / she…）　<strong>n.</strong> = 名詞（人、事、物）　<strong>v.</strong> = 動詞（動作或狀態）</p>
+      <p>• <strong>adj.</strong> = 形容詞（修飾名詞）　<strong>adv.</strong> = 副詞（修飾動詞或形容詞）</p>
+      <p>• <strong>art.</strong> = 冠詞（a / an / the）　<strong>prep.</strong> = 介詞（in / on / at / to…）　<strong>conj.</strong> = 連接詞（and / but / or…）</p>
+
       <p><strong>從模板 A 演變：</strong></p>
-      <p>1. pron. + v. + adv.：<span class="example">I run quickly.</span></p>
-      <p>2. n. + v. + prep. + n.：<span class="example">I live in Hong Kong.</span></p>
+      <p>1. pron.（代名詞）+ v.（動詞）+ adv.（副詞）：<span class="example">I run quickly.</span><br><span style="color:#aaa;font-size:0.9em;">I（代名詞）＋ run（動詞）＋ quickly（副詞）</span></p>
+      <p>2. n.（名詞／主詞）+ v.（動詞）+ prep.（介詞）+ n.（名詞）：<span class="example">I live in Hong Kong.</span><br><span style="color:#aaa;font-size:0.9em;">I（代名詞，做句首主詞）＋ live（動詞）＋ in（介詞）＋ Hong Kong（名詞）</span></p>
+
       <p><strong>從模板 B 演變：</strong></p>
-      <p>3. pron. + v. + art. + n.：<span class="example">I eat an apple.</span></p>
-      <p>4. pron. + v. + adj. + n.：<span class="example">We like hot tea.</span></p>
-      <p>5. n. + conj. + n. + v. + n.：<span class="example">John and Amy play games.</span></p>
+      <p>3. pron.（代名詞）+ v.（動詞）+ art.（冠詞）+ n.（名詞）：<span class="example">I eat an apple.</span><br><span style="color:#aaa;font-size:0.9em;">I（代名詞）＋ eat（動詞）＋ an（冠詞）＋ apple（名詞）</span></p>
+      <p>4. pron.（代名詞）+ v.（動詞）+ adj.（形容詞）+ n.（名詞）：<span class="example">We like hot tea.</span><br><span style="color:#aaa;font-size:0.9em;">We（代名詞）＋ like（動詞）＋ hot（形容詞）＋ tea（名詞）</span></p>
+      <p>5. n.（名詞）+ conj.（連接詞）+ n.（名詞）+ v.（動詞）+ n.（名詞）：<span class="example">John and Amy play games.</span><br><span style="color:#aaa;font-size:0.9em;">John（名詞）＋ and（連接詞）＋ Amy（名詞）＋ play（動詞）＋ games（名詞）</span></p>
+
       <p><strong>從模板 C 演變：</strong></p>
-      <p>6. pron. + v. + adv. + adj.：<span class="example">She feels very tired.</span></p>
+      <p>6. pron.（代名詞）+ v.（動詞）+ adv.（副詞）+ adj.（形容詞）：<span class="example">She feels very tired.</span><br><span style="color:#aaa;font-size:0.9em;">She（代名詞）＋ feels（動詞）＋ very（副詞）＋ tired（形容詞）</span></p>
     `,
     practices: [
       {
