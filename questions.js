@@ -206,10 +206,10 @@ const knowledgePoints = [
       {
         type: "fill",
         question: `Tom is here. <span class="blank">___</span> is happy.`,
-        answer: "he",
+        answer: "He",
         sentenceCn: "Tom 在這裡。他很開心。",
         options: [
-          { word: "he", pos: "代名詞 pron.（主格）" },
+          { word: "He", pos: "代名詞 pron.（主格）" },
           { word: "him", pos: "代名詞 pron.（受格）" },
           { word: "his", pos: "形容詞 adj.（所有格）" }
         ],
@@ -221,7 +221,7 @@ const knowledgePoints = [
           { word: "is", pos: "v. 動詞", cn: "是" },
           { word: "happy", pos: "adj. 形容詞", cn: "開心" }
         ],
-        reason: "Tom 係單數男性，放句首當主詞用 he。"
+        reason: "Tom 係單數男性，放句首當主詞用 He。"
       },
       {
         type: "correction",
