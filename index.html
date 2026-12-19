@@ -208,6 +208,7 @@
       "book": "n. 名詞", "books": "n. 名詞", "water": "n. 名詞", "tea": "n. 名詞",
       "girl": "n. 名詞", "boy": "n. 名詞", "school": "n. 名詞", "food": "n. 名詞",
       "car": "n. 名詞", "bag": "n. 名詞", "room": "n. 名詞", "apple": "n. 名詞", "apples": "n. 名詞",
+      "games": "n. 名詞",
       "tom": "n. 名詞", "amy": "n. 名詞", "john": "n. 名詞", "hong": "n. 名詞", "kong": "n. 名詞",
       "football": "n. 名詞",
       "cute": "adj. 形容詞", "nice": "adj. 形容詞", "happy": "adj. 形容詞", "hot": "adj. 形容詞", "good": "adj. 形容詞",
@@ -234,6 +235,7 @@
       "book": "書", "books": "書", "water": "水", "tea": "茶",
       "girl": "女孩", "boy": "男孩", "school": "學校", "food": "食物",
       "car": "車", "bag": "袋", "room": "房間", "apple": "蘋果", "apples": "蘋果",
+      "games": "遊戲",
       "tom": "Tom（人名）", "amy": "Amy（人名）", "john": "John（人名）", "hong": "香港", "kong": "香港",
       "football": "足球",
       "cute": "可愛", "nice": "好", "happy": "開心", "hot": "熱", "good": "好",
@@ -435,7 +437,6 @@
       const rect = canvas.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
 
-      // 保留大小寫！唔再用 toLowerCase()
       const templateText = aiInput.value.trim();
       const cols = Math.max(activeColumns, templateText.length, 1);
       const w = rect.width / cols;
