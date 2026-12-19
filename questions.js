@@ -104,20 +104,20 @@ const knowledgePoints = [
     practices: [
       {
         type: "fill",
-        question: `Cats <span class="blank">___</span> cute.`,
-        answer: "are",
+        question: `Cats are <span class="blank">___</span>.`,
+        answer: "cute",
         sentenceCn: "貓很可愛。",
         options: [
-          { word: "are", pos: "動詞 v." },
+          { word: "cute", pos: "形容詞 adj." },
           { word: "cat", pos: "名詞 n." },
-          { word: "cute", pos: "形容詞 adj." }
+          { word: "are", pos: "動詞 v." }
         ],
         words: [
           { word: "Cats", pos: "n. 名詞", cn: "貓" },
-          { word: "___", pos: "" },
-          { word: "cute", pos: "adj. 形容詞", cn: "可愛" }
+          { word: "are", pos: "v. 動詞", cn: "是" },
+          { word: "___", pos: "" }
         ],
-        reason: "呢句係模板 C（n. + v. + adj.）。Cats 係名詞（主詞），cute 係形容詞，中間要放 be 動詞。Cats 係複數，所以用 are。"
+        reason: "呢句係模板 C（n. + v. + adj.）。Cats 係名詞（主詞），are 係 be 動詞，be 動詞後面要放形容詞。cute（可愛）係形容詞，所以填 cute。"
       },
       {
         type: "correction",
