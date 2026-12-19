@@ -56,7 +56,7 @@ const knowledgePoints = [
   {
     title: "三、模板 B：pron./n. + v. + n.（誰＋做什麼＋什麼對象）",
     content: `
-      <p class="example">I drink water.（我喝水。）</p>
+      <p class="example">I eat apples.（我吃蘋果。）</p>
       <p>• <strong>代名詞 (Pronoun)／名詞 (Noun)</strong>：放句首當「主詞」。</p>
       <p>• <strong>動詞 (Verb)</strong>：放在主詞後面。</p>
       <p>• <strong>名詞 (Noun)</strong>：放動詞後面當「受詞」（對象）。</p>
@@ -96,7 +96,7 @@ const knowledgePoints = [
   {
     title: "四、模板 C：pron./n. + v. + adj.（誰＋是／看起來＋怎麼樣）",
     content: `
-      <p class="example">Cats are cute.（貓很可愛。）</p>
+      <p class="example">He is tall.（他很高。）</p>
       <p>• <strong>代名詞 (Pronoun)／名詞 (Noun)</strong>：放句首當「主詞」。</p>
       <p>• <strong>動詞 (Verb)</strong>：放在主詞後面（be 動詞 is / am / are）。</p>
       <p>• <strong>形容詞 (Adjective)</strong>：放在 is / am / are 後面。</p>
@@ -137,14 +137,14 @@ const knowledgePoints = [
     title: "五、演變模板（加入 adj/adv/art/prep/conj）",
     content: `
       <p><strong>從模板 A 演變：</strong></p>
-      <p>1. pron. + v. + adv.：<span class="example">I walk slowly.</span></p>
+      <p>1. pron. + v. + adv.：<span class="example">I run quickly.</span></p>
       <p>2. n. + v. + prep. + n.：<span class="example">I live in Hong Kong.</span></p>
       <p><strong>從模板 B 演變：</strong></p>
-      <p>3. pron. + v. + art. + n.：<span class="example">I read a book.</span></p>
+      <p>3. pron. + v. + art. + n.：<span class="example">I eat an apple.</span></p>
       <p>4. pron. + v. + adj. + n.：<span class="example">We like hot tea.</span></p>
       <p>5. n. + conj. + n. + v. + n.：<span class="example">John and Amy play games.</span></p>
       <p><strong>從模板 C 演變：</strong></p>
-      <p>6. pron. + v. + adv. + adj.：<span class="example">You look very happy.</span></p>
+      <p>6. pron. + v. + adv. + adj.：<span class="example">She feels very tired.</span></p>
     `,
     practices: [
       {
