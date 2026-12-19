@@ -139,7 +139,7 @@ const knowledgePoints = [
       <p><strong>先睇詞性縮寫：</strong></p>
       <p>• <strong>pron.</strong> = 代名詞（I / you / he / she…）　<strong>n.</strong> = 名詞（人、事、物）　<strong>v.</strong> = 動詞（動作或狀態）</p>
       <p>• <strong>adj.</strong> = 形容詞（修飾名詞）　<strong>adv.</strong> = 副詞（修飾動詞或形容詞）</p>
-      <p>• <strong>art.</strong> = 冠詞（a / an / the）　<strong>prep.</strong> = 介詞（in / on / at / to…）　<strong>conj.</strong> = 連接詞（and / but / or…）</p>
+      <p>• <strong>art.</strong> = 冠詞（放在名詞前）　<strong>prep.</strong> = 介詞（in / on / at / to…）　<strong>conj.</strong> = 連接詞（and / but / or…）</p>
 
       <p><strong>從模板 A 演變：</strong></p>
       <p>1. pron.（代名詞）+ v.（動詞）+ adv.（副詞）：<span class="example">I run quickly.</span><br><span style="color:#aaa;font-size:0.9em;">I（代名詞）＋ run（動詞）＋ quickly（副詞）</span></p>
@@ -160,17 +160,17 @@ const knowledgePoints = [
         answer: "a",
         sentenceCn: "我閱讀一本書。",
         options: [
-          { word: "a", pos: "冠詞 art." },
-          { word: "an", pos: "冠詞 art." },
-          { word: "the", pos: "冠詞 art." }
+          { word: "a", pos: "art. 冠詞" },
+          { word: "cute", pos: "adj. 形容詞" },
+          { word: "apple", pos: "n. 名詞" }
         ],
         words: [
           { word: "I", pos: "pron. 代名詞", cn: "我" },
           { word: "read", pos: "v. 動詞", cn: "閱讀" },
-          { word: "___", pos: "" },
+          { word: "___", pos: "art. 冠詞", cn: "名詞前要加冠詞" },
           { word: "book", pos: "n. 名詞", cn: "書" }
         ],
-        reason: "book 係單數名詞，冠詞用 a（唔係 an，因為 book 開頭係輔音）。"
+        reason: "呢句係模板 B 演變：pron.（代名詞）+ v.（動詞）+ art.（冠詞）+ n.（名詞）。I 係代名詞（主詞），read 係動詞，book 係名詞（受詞），book 前面要放冠詞（art. 冠詞），所以填 a。"
       },
       {
         type: "correction",
