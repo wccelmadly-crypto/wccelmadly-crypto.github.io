@@ -148,6 +148,7 @@
     </div>
   </div>
 
+  <script src="study.js"></script>
   <script src="questions.js"></script>
 
   <script>
@@ -176,7 +177,7 @@
     const challengeBtnFinal = document.getElementById('challengeBtnFinal');
     const retryBtn = document.getElementById('retryBtn');
 
-    let currentKnowledgeIndex = 0;
+    let currentStudyIndex = 0;
     let currentPracticeIndex = 0;
     let currentPracticeList = [];
     let isChallengeMode = false;
@@ -251,15 +252,15 @@
     startBtn.addEventListener('click', () => {
       coverSection.style.display = 'none';
       learnSection.style.display = 'block';
-      currentKnowledgeIndex = 0;
+      currentStudyIndex = 0;
       loadKnowledge();
     });
 
     function updateLearnBackBtn() {
-      const k = knowledgePoints[currentKnowledgeIndex];
+      const k = studyPoints[currentStudyIndex];
       if (k && k.contentPage2 && currentPage === 2) {
         learnBackBtn.textContent = '⬅ 上一頁';
-      } else if (currentKnowledgeIndex > 0) {
+      } else if (currentStudyIndex > 0) {
         learnBackBtn.textContent = '⬅ 上一個知識點';
       } else {
         learnBackBtn.textContent = '⬅ 返回封面';
@@ -268,13 +269,13 @@
 
     function loadKnowledge() {
       document.getElementById('learnProgress').textContent =
-        `知識點 ${currentKnowledgeIndex + 1} / ${knowledgePoints.length}`;
+        `知識點 ${currentStudyIndex + 1} / ${studyPoints.length}`;
       currentPage = 1;
       renderKnowledgePage();
     }
 
     function renderKnowledgePage() {
-      const k = knowledgePoints[currentKnowledgeIndex];
+      const k = studyPoints[currentStudyIndex];
       const card = document.getElementById('knowledgeCard');
       const nav = document.getElementById('pageNav');
 
@@ -307,12 +308,12 @@
     }
 
     learnBackBtn.addEventListener('click', () => {
-      const k = knowledgePoints[currentKnowledgeIndex];
+      const k = studyPoints[currentStudyIndex];
       if (k && k.contentPage2 && currentPage === 2) {
         currentPage = 1;
         renderKnowledgePage();
-      } else if (currentKnowledgeIndex > 0) {
-        currentKnowledgeIndex--;
+      } else if (currentStudyIndex > 0) {
+        currentStudyIndex--;
         loadKnowledge();
       } else {
         learnSection.style.display = 'none';
@@ -321,10 +322,11 @@
     });
 
     goPracticeBtn.addEventListener('click', () => {
-      const k = knowledgePoints[currentKnowledgeIndex];
-      if (k.practices.length === 0) {
-        if (currentKnowledgeIndex < knowledgePoints.length - 1) {
-          currentKnowledgeIndex++;
+      const k = studyPoints[currentStudyIndex];
+      const practices = questionBank.filter(q => q.studyId === k.id);
+      if (practices.length === 0) {
+        if (currentStudyIndex < studyPoints.length - 1) {
+          currentStudyIndex++;
           loadKnowledge();
         } else {
           learnSection.style.display = 'none';
@@ -332,7 +334,7 @@
         }
         return;
       }
-      currentPracticeList = k.practices;
+      currentPracticeList = practices;
       currentPracticeIndex = 0;
       isChallengeMode = false;
       learnSection.style.display = 'none';
@@ -589,7 +591,7 @@
     });
 
     showInfoBtn.addEventListener('click', () => {
-      const k = knowledgePoints[currentKnowledgeIndex];
+      const k = studyPoints[currentStudyIndex];
       const text = (k.title + "\n\n" + k.content + (k.contentPage2 ? "\n\n" + k.contentPage2 : ""))
         .replace(/<[^>]+>/g, '')
         .replace(/\n{3,}/g, '\n\n');
@@ -659,8 +661,8 @@
           currentPracticeIndex++;
           loadPractice();
         } else {
-          if (currentKnowledgeIndex < knowledgePoints.length - 1) {
-            currentKnowledgeIndex++;
+          if (currentStudyIndex < studyPoints.length - 1) {
+            currentStudyIndex++;
             practiceSection.style.display = 'none';
             learnSection.style.display = 'block';
             loadKnowledge();
@@ -673,10 +675,7 @@
     });
 
     challengeBtnFinal.addEventListener('click', () => {
-      let pool = [];
-      knowledgePoints.forEach(k => {
-        k.practices.forEach(p => pool.push(p));
-      });
+      const pool = questionBank.slice();
 
       challengeList = [];
       if (pool.length >= 20) {
@@ -699,7 +698,7 @@
     retryBtn.addEventListener('click', () => {
       finishSection.style.display = 'none';
       learnSection.style.display = 'block';
-      currentKnowledgeIndex = 0;
+      currentStudyIndex = 0;
       loadKnowledge();
     });
 
