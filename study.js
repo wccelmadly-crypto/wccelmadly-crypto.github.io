@@ -46,25 +46,74 @@ const studyPoints = [
     `
   },
   {
-    id: "evolutions",
-    title: "五、演變模板（加入 adj/adv/art/prep/conj）",
+    id: "evo1",
+    title: "五（1）、演變模板：pron. + v. + adv.（代名詞＋動詞＋副詞）",
     content: `
-      <p><strong>先睇詞性縮寫：</strong></p>
-      <p>• <strong>pron.</strong> = 代名詞（I / you / he / she…）　<strong>n.</strong> = 名詞（人、事、物）　<strong>v.</strong> = 動詞（動作或狀態）</p>
-      <p>• <strong>adj.</strong> = 形容詞（修飾名詞）　<strong>adv.</strong> = 副詞（修飾動詞或形容詞）</p>
-      <p>• <strong>art.</strong> = 冠詞（放在名詞前）　<strong>prep.</strong> = 介詞（in / on / at / to…）　<strong>conj.</strong> = 連接詞（and / but / or…）</p>
-
-      <p><strong>從模板 A 演變：</strong></p>
-      <p>1. pron.（代名詞）+ v.（動詞）+ adv.（副詞）：<span class="example">I run quickly.</span><br><span style="color:#aaa;font-size:0.9em;">I（代名詞）＋ run（動詞）＋ quickly（副詞）</span></p>
-      <p>2. n.（名詞／主詞）+ v.（動詞）+ prep.（介詞）+ n.（名詞）：<span class="example">I live in Hong Kong.</span><br><span style="color:#aaa;font-size:0.9em;">I（代名詞，做句首主詞）＋ live（動詞）＋ in（介詞）＋ Hong Kong（名詞）</span></p>
-
-      <p><strong>從模板 B 演變：</strong></p>
-      <p>3. pron.（代名詞）+ v.（動詞）+ art.（冠詞）+ n.（名詞）：<span class="example">I eat an apple.</span><br><span style="color:#aaa;font-size:0.9em;">I（代名詞）＋ eat（動詞）＋ an（冠詞）＋ apple（名詞）</span></p>
-      <p>4. pron.（代名詞）+ v.（動詞）+ adj.（形容詞）+ n.（名詞）：<span class="example">We like hot tea.</span><br><span style="color:#aaa;font-size:0.9em;">We（代名詞）＋ like（動詞）＋ hot（形容詞）＋ tea（名詞）</span></p>
-      <p>5. n.（名詞）+ conj.（連接詞）+ n.（名詞）+ v.（動詞）+ n.（名詞）：<span class="example">John and Amy play games.</span><br><span style="color:#aaa;font-size:0.9em;">John（名詞）＋ and（連接詞）＋ Amy（名詞）＋ play（動詞）＋ games（名詞）</span></p>
-
-      <p><strong>從模板 C 演變：</strong></p>
-      <p>6. pron.（代名詞）+ v.（動詞）+ adv.（副詞）+ adj.（形容詞）：<span class="example">She feels very tired.</span><br><span style="color:#aaa;font-size:0.9em;">She（代名詞）＋ feels（動詞）＋ very（副詞）＋ tired（形容詞）</span></p>
+      <p class="example">I run quickly.（我快速地跑。）</p>
+      <p>• <strong>pron.（代名詞）</strong>：做主詞（誰）。</p>
+      <p>• <strong>v.（動詞）</strong>：表示動作。</p>
+      <p>• <strong>adv.（副詞）</strong>：修飾動詞，講動作「點樣做」。</p>
+      <p style="color:#aaa;font-size:0.9em;">拆解：I（代名詞）＋ run（動詞）＋ quickly（副詞）</p>
+    `
+  },
+  {
+    id: "evo2",
+    title: "五（2）、演變模板：n./pron. + v. + prep. + n.（主詞＋動詞＋介詞＋名詞）",
+    content: `
+      <p class="example">I live in Hong Kong.（我住在香港。）</p>
+      <p>• <strong>n./pron.（名詞／代名詞）</strong>：做主詞。</p>
+      <p>• <strong>v.（動詞）</strong>：表示動作或狀態。</p>
+      <p>• <strong>prep.（介詞）</strong>：表示地點／位置（in / on / at / to…）。</p>
+      <p>• <strong>n.（名詞）</strong>：介詞後面嘅地點／對象。</p>
+      <p style="color:#aaa;font-size:0.9em;">拆解：I（代名詞，做主詞）＋ live（動詞）＋ in（介詞）＋ Hong Kong（名詞）</p>
+    `
+  },
+  {
+    id: "evo3",
+    title: "五（3）、演變模板：pron. + v. + art. + n.（代名詞＋動詞＋冠詞＋名詞）",
+    content: `
+      <p class="example">I eat an apple.（我吃一個蘋果。）</p>
+      <p>• <strong>pron.（代名詞）</strong>：主詞。</p>
+      <p>• <strong>v.（動詞）</strong>：動作。</p>
+      <p>• <strong>art.（冠詞）</strong>：放喺單數名詞前面（a / an / the）。</p>
+      <p>• <strong>n.（名詞）</strong>：受詞。</p>
+      <p style="color:#aaa;font-size:0.9em;">拆解：I（代名詞）＋ eat（動詞）＋ an（冠詞）＋ apple（名詞）</p>
+    `
+  },
+  {
+    id: "evo4",
+    title: "五（4）、演變模板：pron. + v. + adj. + n.（代名詞＋動詞＋形容詞＋名詞）",
+    content: `
+      <p class="example">We like hot tea.（我們喜歡熱茶。）</p>
+      <p>• <strong>pron.（代名詞）</strong>：主詞。</p>
+      <p>• <strong>v.（動詞）</strong>：動作。</p>
+      <p>• <strong>adj.（形容詞）</strong>：放喺名詞前面，修飾名詞。</p>
+      <p>• <strong>n.（名詞）</strong>：受詞。</p>
+      <p style="color:#aaa;font-size:0.9em;">拆解：We（代名詞）＋ like（動詞）＋ hot（形容詞）＋ tea（名詞）</p>
+    `
+  },
+  {
+    id: "evo5",
+    title: "五（5）、演變模板：n. + conj. + n. + v. + n.（名詞＋連接詞＋名詞＋動詞＋名詞）",
+    content: `
+      <p class="example">John and Amy play games.（John 和 Amy 玩遊戲。）</p>
+      <p>• <strong>n.（名詞）</strong>：主詞（人物）。</p>
+      <p>• <strong>conj.（連接詞）</strong>：連接兩個名詞（and / but / or）。</p>
+      <p>• <strong>v.（動詞）</strong>：動作。</p>
+      <p>• <strong>n.（名詞）</strong>：受詞。</p>
+      <p style="color:#aaa;font-size:0.9em;">拆解：John（名詞）＋ and（連接詞）＋ Amy（名詞）＋ play（動詞）＋ games（名詞）</p>
+    `
+  },
+  {
+    id: "evo6",
+    title: "五（6）、演變模板：pron. + v. + adv. + adj.（代名詞＋動詞＋副詞＋形容詞）",
+    content: `
+      <p class="example">She feels very tired.（她感到很疲倦。）</p>
+      <p>• <strong>pron.（代名詞）</strong>：主詞。</p>
+      <p>• <strong>v.（動詞）</strong>：表示狀態／看起來（feel / look）。</p>
+      <p>• <strong>adv.（副詞）</strong>：修飾形容詞，放喺形容詞前面（very）。</p>
+      <p>• <strong>adj.（形容詞）</strong>：放喺動詞後面。</p>
+      <p style="color:#aaa;font-size:0.9em;">拆解：She（代名詞）＋ feels（動詞）＋ very（副詞）＋ tired（形容詞）</p>
     `
   },
   {
