@@ -187,46 +187,50 @@ const questionBank = [
     reason: "呢句係模板 C（pron. + v. + adj.）。She 係代名詞（主詞）要放句首；is 係 be 動詞放主詞後面；nice 係形容詞放最後，所以係 She is nice。"
   },
 
-  // ===== 演變模板 (studyId: evolutions) =====
+  // ===== 五（1）evo1: pron. + v. + adv. =====
   {
-    studyId: "evolutions",
+    studyId: "evo1",
     type: "fill",
-    question: `I run <span class="blank">___</span>.`,
-    answer: "quickly",
-    sentenceCn: "我快速地跑。",
+    question: `She runs <span class="blank">___</span>.`,
+    answer: "slowly",
+    sentenceCn: "她慢慢地跑。",
     options: [
-      { word: "quickly", pos: "adv. 副詞" },
+      { word: "slowly", pos: "adv. 副詞" },
       { word: "happy", pos: "adj. 形容詞" },
       { word: "books", pos: "n. 名詞" }
     ],
     words: [
-      { word: "I", pos: "pron. 代名詞", cn: "我" },
-      { word: "run", pos: "v. 動詞", cn: "跑" },
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
+      { word: "runs", pos: "v. 動詞", cn: "跑" },
       { word: "___", pos: "" }
     ],
-    reason: "呢句係模板 A 演變：pron.（代名詞）+ v.（動詞）+ adv.（副詞）。run 係動詞，後面要放副詞修飾動作。quickly（快速地）係副詞，所以填 quickly。"
+    reason: "呢句係 pron. + v. + adv.：She（代名詞）＋ runs（動詞）＋ 副詞。動詞 runs 後面要放副詞修飾動作，slowly（慢慢地）係副詞，所以填 slowly。"
   },
+
+  // ===== 五（2）evo2: n./pron. + v. + prep. + n. =====
   {
-    studyId: "evolutions",
+    studyId: "evo2",
     type: "fill",
-    question: `I live <span class="blank">___</span> Hong Kong.`,
-    answer: "in",
-    sentenceCn: "我住在香港。",
+    question: `We walk <span class="blank">___</span> school.`,
+    answer: "to",
+    sentenceCn: "我們走路去學校。",
     options: [
-      { word: "in", pos: "prep. 介詞" },
+      { word: "to", pos: "prep. 介詞" },
       { word: "hot", pos: "adj. 形容詞" },
       { word: "book", pos: "n. 名詞" }
     ],
     words: [
-      { word: "I", pos: "pron. 代名詞", cn: "我" },
-      { word: "live", pos: "v. 動詞", cn: "居住" },
+      { word: "We", pos: "pron. 代名詞", cn: "我們" },
+      { word: "walk", pos: "v. 動詞", cn: "走路" },
       { word: "___", pos: "" },
-      { word: "Hong Kong", pos: "n. 名詞", cn: "香港" }
+      { word: "school", pos: "n. 名詞", cn: "學校" }
     ],
-    reason: "呢句係模板 A 演變：n.（名詞）+ v.（動詞）+ prep.（介詞）+ n.（名詞）。live 係動詞，Hong Kong 係名詞（地點），中間要放介詞 in，所以填 in。"
+    reason: "呢句係 n./pron. + v. + prep. + n.：We（代名詞）＋ walk（動詞）＋ to（介詞）＋ school（名詞）。動詞同地點名詞中間要放介詞 to，所以填 to。"
   },
+
+  // ===== 五（3）evo3: pron. + v. + art. + n. =====
   {
-    studyId: "evolutions",
+    studyId: "evo3",
     type: "fill",
     question: `I read <span class="blank">___</span> book.`,
     answer: "a",
@@ -242,49 +246,55 @@ const questionBank = [
       { word: "___", pos: "" },
       { word: "book", pos: "n. 名詞", cn: "書" }
     ],
-    reason: "呢句係模板 B 演變：pron.（代名詞）+ v.（動詞）+ art.（冠詞）+ n.（名詞）。book 係名詞，前面要放冠詞。a 係冠詞，所以填 a。"
+    reason: "呢句係 pron. + v. + art. + n.：I（代名詞）＋ read（動詞）＋ a（冠詞）＋ book（名詞）。book 係單數名詞，前面要放冠詞 a。"
   },
+
+  // ===== 五（4）evo4: pron. + v. + adj. + n. =====
   {
-    studyId: "evolutions",
+    studyId: "evo4",
     type: "fill",
-    question: `We like <span class="blank">___</span> tea.`,
-    answer: "hot",
-    sentenceCn: "我們喜歡熱茶。",
+    question: `They like <span class="blank">___</span> food.`,
+    answer: "good",
+    sentenceCn: "他們喜歡好嘅食物。",
     options: [
-      { word: "hot", pos: "adj. 形容詞" },
-      { word: "tea", pos: "n. 名詞" },
+      { word: "good", pos: "adj. 形容詞" },
+      { word: "food", pos: "n. 名詞" },
       { word: "like", pos: "v. 動詞" }
     ],
     words: [
-      { word: "We", pos: "pron. 代名詞", cn: "我們" },
+      { word: "They", pos: "pron. 代名詞", cn: "他們" },
       { word: "like", pos: "v. 動詞", cn: "喜歡" },
       { word: "___", pos: "" },
-      { word: "tea", pos: "n. 名詞", cn: "茶" }
+      { word: "food", pos: "n. 名詞", cn: "食物" }
     ],
-    reason: "呢句係模板 B 演變：pron.（代名詞）+ v.（動詞）+ adj.（形容詞）+ n.（名詞）。tea 係名詞，前面要放形容詞修飾。hot（熱）係形容詞，所以填 hot。"
+    reason: "呢句係 pron. + v. + adj. + n.：They（代名詞）＋ like（動詞）＋ good（形容詞）＋ food（名詞）。名詞 food 前面要放形容詞修飾，所以填 good。"
   },
+
+  // ===== 五（5）evo5: n. + conj. + n. + v. + n. =====
   {
-    studyId: "evolutions",
+    studyId: "evo5",
     type: "fill",
-    question: `John <span class="blank">___</span> Amy play games.`,
+    question: `John <span class="blank">___</span> Tom play football.`,
     answer: "and",
-    sentenceCn: "John 和 Amy 玩遊戲。",
+    sentenceCn: "John 和 Tom 踢足球。",
     options: [
       { word: "and", pos: "conj. 連接詞" },
       { word: "play", pos: "v. 動詞" },
-      { word: "games", pos: "n. 名詞" }
+      { word: "football", pos: "n. 名詞" }
     ],
     words: [
       { word: "John", pos: "n. 名詞", cn: "John（人名）" },
       { word: "___", pos: "" },
-      { word: "Amy", pos: "n. 名詞", cn: "Amy（人名）" },
+      { word: "Tom", pos: "n. 名詞", cn: "Tom（人名）" },
       { word: "play", pos: "v. 動詞", cn: "玩" },
-      { word: "games", pos: "n. 名詞", cn: "遊戲" }
+      { word: "football", pos: "n. 名詞", cn: "足球" }
     ],
-    reason: "呢句係模板 B 演變：n.（名詞）+ conj.（連接詞）+ n.（名詞）+ v.（動詞）+ n.（名詞）。John 同 Amy 係兩個名詞，要用連接詞 and 連接，所以填 and。"
+    reason: "呢句係 n. + conj. + n. + v. + n.：John（名詞）＋ and（連接詞）＋ Tom（名詞）＋ play（動詞）＋ football（名詞）。兩個名詞之間要用連接詞 and，所以填 and。"
   },
+
+  // ===== 五（6）evo6: pron. + v. + adv. + adj. =====
   {
-    studyId: "evolutions",
+    studyId: "evo6",
     type: "correction",
     question: `改錯：<span class="wrong-sentence">You look happy very.</span> → 輸入正確句子`,
     answer: "You look very happy",
@@ -295,7 +305,7 @@ const questionBank = [
       { word: "happy", pos: "adj. 形容詞", cn: "開心" },
       { word: "very", pos: "adv. 副詞", cn: "非常" }
     ],
-    reason: "呢句係模板 C 演變：pron.（代名詞）+ v.（動詞）+ adv.（副詞）+ adj.（形容詞）。副詞 very 修飾形容詞 happy，應該放喺形容詞前面：You look very happy。"
+    reason: "呢句係 pron. + v. + adv. + adj.：You（代名詞）＋ look（動詞）＋ very（副詞）＋ happy（形容詞）。副詞 very 修飾形容詞 happy，要放喺形容詞前面：You look very happy。"
   },
 
   // ===== 代名詞 (studyId: pronouns) =====
