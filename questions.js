@@ -158,33 +158,33 @@ const questionBank = [
   {
     studyId: "templateC",
     type: "fill",
-    question: `He is <span class="blank">___</span>.`,
-    answer: "tall",
-    sentenceCn: "他很高。",
+    question: `She is <span class="blank">___</span>.`,
+    answer: "nice",
+    sentenceCn: "她很好。",
     options: [
-      { word: "tall", pos: "形容詞 adj." },
-      { word: "he", pos: "代名詞 pron." },
+      { word: "nice", pos: "形容詞 adj." },
+      { word: "she", pos: "代名詞 pron." },
       { word: "is", pos: "動詞 v." }
     ],
     words: [
-      { word: "He", pos: "pron. 代名詞", cn: "他" },
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
       { word: "is", pos: "v. 動詞", cn: "是" },
       { word: "___", pos: "" }
     ],
-    reason: "呢句係模板 C（pron. + v. + adj.）。He 係代名詞（主詞），is 係 be 動詞，be 動詞後面要放形容詞。tall（高）係形容詞，所以填 tall。"
+    reason: "呢句係模板 C（pron. + v. + adj.）。She 係代名詞（主詞），is 係 be 動詞，be 動詞後面要放形容詞。nice（好）係形容詞，所以填 nice。"
   },
   {
     studyId: "templateC",
     type: "correction",
-    question: `改錯：<span class="wrong-sentence">tall is He.</span> → 輸入正確句子`,
-    answer: "He is tall",
-    sentenceCn: "他很高。",
+    question: `改錯：<span class="wrong-sentence">nice is She.</span> → 輸入正確句子`,
+    answer: "She is nice",
+    sentenceCn: "她很好。",
     words: [
-      { word: "tall", pos: "adj. 形容詞", cn: "高" },
+      { word: "nice", pos: "adj. 形容詞", cn: "好" },
       { word: "is", pos: "v. 動詞", cn: "是" },
-      { word: "He", pos: "pron. 代名詞", cn: "他" }
+      { word: "She", pos: "pron. 代名詞", cn: "她" }
     ],
-    reason: "呢句係模板 C（pron. + v. + adj.）。He 係代名詞（主詞）要放句首；is 係 be 動詞放主詞後面；tall 係形容詞放最後，所以係 He is tall。"
+    reason: "呢句係模板 C（pron. + v. + adj.）。She 係代名詞（主詞）要放句首；is 係 be 動詞放主詞後面；nice 係形容詞放最後，所以係 She is nice。"
   },
 
   // ===== 演變模板 (studyId: evolutions) =====
