@@ -1,5 +1,5 @@
 const questionBank = [
-  // ===== templateA =====
+  // ===== templateA: pron./n. + v. =====
   {
     studyId: "templateA",
     type: "fill",
@@ -58,8 +58,37 @@ const questionBank = [
     ],
     reason: "模板 A：She（主詞）放句首，runs（動詞）放後面，所以係 She runs。"
   },
+  {
+    studyId: "templateA",
+    type: "fill",
+    question: `He <span class="blank">___</span>.`,
+    answer: "plays",
+    sentenceCn: "他玩。",
+    options: [
+      { word: "plays", pos: "動詞 v." },
+      { word: "good", pos: "形容詞 adj." },
+      { word: "book", pos: "名詞 n." }
+    ],
+    words: [
+      { word: "He", pos: "pron. 代名詞", cn: "他" },
+      { word: "___", pos: "" }
+    ],
+    reason: "模板 A：He 係代名詞（主詞），後面要放動詞。plays（玩）係動詞，所以填 plays。"
+  },
+  {
+    studyId: "templateA",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">read They.</span> → 輸入正確句子`,
+    answer: "They read",
+    sentenceCn: "他們閱讀。",
+    words: [
+      { word: "read", pos: "v. 動詞", cn: "閱讀" },
+      { word: "They", pos: "pron. 代名詞", cn: "他們" }
+    ],
+    reason: "模板 A：They（主詞）放句首，read（動詞）放後面，所以係 They read。"
+  },
 
-  // ===== templateB =====
+  // ===== templateB: pron./n. + v. + n. =====
   {
     studyId: "templateB",
     type: "fill",
@@ -122,8 +151,39 @@ const questionBank = [
     ],
     reason: "模板 B：We（主詞）+ eat（動詞）+ apples（受詞），所以係 We eat apples。"
   },
+  {
+    studyId: "templateB",
+    type: "fill",
+    question: `He drinks <span class="blank">___</span>.`,
+    answer: "tea",
+    sentenceCn: "他喝茶。",
+    options: [
+      { word: "tea", pos: "名詞 n." },
+      { word: "drinks", pos: "動詞 v." },
+      { word: "hot", pos: "形容詞 adj." }
+    ],
+    words: [
+      { word: "He", pos: "pron. 代名詞", cn: "他" },
+      { word: "drinks", pos: "v. 動詞", cn: "喝" },
+      { word: "___", pos: "" }
+    ],
+    reason: "模板 B：drinks 係動詞，後面要放名詞（受詞）。tea（茶）係名詞，所以填 tea。"
+  },
+  {
+    studyId: "templateB",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">football plays Tom.</span> → 輸入正確句子`,
+    answer: "Tom plays football",
+    sentenceCn: "Tom 踢足球。",
+    words: [
+      { word: "football", pos: "n. 名詞", cn: "足球" },
+      { word: "plays", pos: "v. 動詞", cn: "玩" },
+      { word: "Tom", pos: "n. 名詞", cn: "Tom（人名）" }
+    ],
+    reason: "模板 B：Tom（主詞）+ plays（動詞）+ football（受詞），所以係 Tom plays football。"
+  },
 
-  // ===== templateC =====
+  // ===== templateC: pron./n. + v. + adj. =====
   {
     studyId: "templateC",
     type: "fill",
@@ -186,8 +246,40 @@ const questionBank = [
     ],
     reason: "模板 C：Dogs（主詞）+ are（be 動詞）+ happy（形容詞），所以係 Dogs are happy。"
   },
+  {
+    studyId: "templateC",
+    type: "fill",
+    question: `The car is <span class="blank">___</span>.`,
+    answer: "red",
+    sentenceCn: "這輛車是紅色的。",
+    options: [
+      { word: "red", pos: "形容詞 adj." },
+      { word: "car", pos: "名詞 n." },
+      { word: "is", pos: "動詞 v." }
+    ],
+    words: [
+      { word: "The", pos: "art. 冠詞", cn: "這個" },
+      { word: "car", pos: "n. 名詞", cn: "車" },
+      { word: "is", pos: "v. 動詞", cn: "是" },
+      { word: "___", pos: "" }
+    ],
+    reason: "模板 C：is 係 be 動詞，後面要放形容詞。red（紅色）係形容詞，所以填 red。"
+  },
+  {
+    studyId: "templateC",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">tall is Tom.</span> → 輸入正確句子`,
+    answer: "Tom is tall",
+    sentenceCn: "Tom 很高。",
+    words: [
+      { word: "tall", pos: "adj. 形容詞", cn: "高" },
+      { word: "is", pos: "v. 動詞", cn: "是" },
+      { word: "Tom", pos: "n. 名詞", cn: "Tom（人名）" }
+    ],
+    reason: "模板 C：Tom（主詞）+ is（be 動詞）+ tall（形容詞），所以係 Tom is tall。"
+  },
 
-  // ===== evo1 =====
+  // ===== evo1: pron. + v. + adv. =====
   {
     studyId: "evo1",
     type: "fill",
@@ -206,8 +298,39 @@ const questionBank = [
     ],
     reason: "pron. + v. + adv.：動詞 runs 後面要放副詞修飾動作。quickly（快速地）係副詞，所以填 quickly。"
   },
+  {
+    studyId: "evo1",
+    type: "fill",
+    question: `She sleeps <span class="blank">___</span>.`,
+    answer: "early",
+    sentenceCn: "她很早睡。",
+    options: [
+      { word: "early", pos: "adv. 副詞" },
+      { word: "happy", pos: "adj. 形容詞" },
+      { word: "book", pos: "n. 名詞" }
+    ],
+    words: [
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
+      { word: "sleeps", pos: "v. 動詞", cn: "睡覺" },
+      { word: "___", pos: "" }
+    ],
+    reason: "pron. + v. + adv.：動詞 sleeps 後面要放副詞修飾動作。early（早）係副詞，所以填 early。"
+  },
+  {
+    studyId: "evo1",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">She runs quick.</span> → 輸入正確句子`,
+    answer: "She runs quickly",
+    sentenceCn: "她快速地跑。",
+    words: [
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
+      { word: "runs", pos: "v. 動詞", cn: "跑" },
+      { word: "quick", pos: "adj. 形容詞", cn: "快" }
+    ],
+    reason: "動詞 runs 後面要用副詞修飾動作，quick 要改成副詞 quickly：She runs quickly。"
+  },
 
-  // ===== evo2 =====
+  // ===== evo2: n. + v. + prep. + n. =====
   {
     studyId: "evo2",
     type: "fill",
@@ -227,8 +350,40 @@ const questionBank = [
     ],
     reason: "n./pron. + v. + prep. + n.：動詞 walk 同地點名詞 school 中間要放介詞 to，所以填 to。"
   },
+  {
+    studyId: "evo2",
+    type: "fill",
+    question: `She lives <span class="blank">___</span> Hong Kong.`,
+    answer: "in",
+    sentenceCn: "她住在香港。",
+    options: [
+      { word: "in", pos: "prep. 介詞" },
+      { word: "hot", pos: "adj. 形容詞" },
+      { word: "book", pos: "n. 名詞" }
+    ],
+    words: [
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
+      { word: "lives", pos: "v. 動詞", cn: "居住" },
+      { word: "___", pos: "" },
+      { word: "Hong Kong", pos: "n. 名詞", cn: "香港" }
+    ],
+    reason: "pron. + v. + prep. + n.：live 同地點 Hong Kong 中間要放介詞 in，所以填 in。"
+  },
+  {
+    studyId: "evo2",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">Tom lives Hong Kong.</span> → 輸入正確句子`,
+    answer: "Tom lives in Hong Kong",
+    sentenceCn: "Tom 住在香港。",
+    words: [
+      { word: "Tom", pos: "n. 名詞", cn: "Tom（人名）" },
+      { word: "lives", pos: "v. 動詞", cn: "居住" },
+      { word: "Hong Kong", pos: "n. 名詞", cn: "香港" }
+    ],
+    reason: "live 後面要加介詞 in 再接地點：Tom lives in Hong Kong。"
+  },
 
-  // ===== evo3 =====
+  // ===== evo3: pron. + v. + art. + n. =====
   {
     studyId: "evo3",
     type: "fill",
@@ -248,8 +403,40 @@ const questionBank = [
     ],
     reason: "pron. + v. + art. + n.：bag 係單數名詞，前面要放冠詞。a 係冠詞，所以填 a。"
   },
+  {
+    studyId: "evo3",
+    type: "fill",
+    question: `I see <span class="blank">___</span> cat.`,
+    answer: "a",
+    sentenceCn: "我看見一隻貓。",
+    options: [
+      { word: "a", pos: "art. 冠詞" },
+      { word: "happy", pos: "adj. 形容詞" },
+      { word: "book", pos: "n. 名詞" }
+    ],
+    words: [
+      { word: "I", pos: "pron. 代名詞", cn: "我" },
+      { word: "see", pos: "v. 動詞", cn: "看見" },
+      { word: "___", pos: "" },
+      { word: "cat", pos: "n. 名詞", cn: "貓" }
+    ],
+    reason: "pron. + v. + art. + n.：cat 係單數名詞，前面要放冠詞 a。"
+  },
+  {
+    studyId: "evo3",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">We have book.</span> → 輸入正確句子`,
+    answer: "We have a book",
+    sentenceCn: "我們有一本書。",
+    words: [
+      { word: "We", pos: "pron. 代名詞", cn: "我們" },
+      { word: "have", pos: "v. 動詞", cn: "有" },
+      { word: "book", pos: "n. 名詞", cn: "書" }
+    ],
+    reason: "book 係單數可數名詞，前面要加冠詞 a：We have a book。"
+  },
 
-  // ===== evo4 =====
+  // ===== evo4: pron. + v. + adj. + n. =====
   {
     studyId: "evo4",
     type: "fill",
@@ -269,8 +456,41 @@ const questionBank = [
     ],
     reason: "pron. + v. + adj. + n.：名詞 food 前面要放形容詞修飾。good（好）係形容詞，所以填 good。"
   },
+  {
+    studyId: "evo4",
+    type: "fill",
+    question: `He likes <span class="blank">___</span> tea.`,
+    answer: "hot",
+    sentenceCn: "他喜歡熱茶。",
+    options: [
+      { word: "hot", pos: "adj. 形容詞" },
+      { word: "tea", pos: "n. 名詞" },
+      { word: "likes", pos: "v. 動詞" }
+    ],
+    words: [
+      { word: "He", pos: "pron. 代名詞", cn: "他" },
+      { word: "likes", pos: "v. 動詞", cn: "喜歡" },
+      { word: "___", pos: "" },
+      { word: "tea", pos: "n. 名詞", cn: "茶" }
+    ],
+    reason: "pron. + v. + adj. + n.：名詞 tea 前面要放形容詞修飾。hot（熱）係形容詞，所以填 hot。"
+  },
+  {
+    studyId: "evo4",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">She drinks water hot.</span> → 輸入正確句子`,
+    answer: "She drinks hot water",
+    sentenceCn: "她喝熱水。",
+    words: [
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
+      { word: "drinks", pos: "v. 動詞", cn: "喝" },
+      { word: "water", pos: "n. 名詞", cn: "水" },
+      { word: "hot", pos: "adj. 形容詞", cn: "熱" }
+    ],
+    reason: "形容詞 hot 要放喺名詞 water 前面修飾：She drinks hot water。"
+  },
 
-  // ===== evo5 =====
+  // ===== evo5: n. + conj. + n. + v. + n. =====
   {
     studyId: "evo5",
     type: "fill",
@@ -291,8 +511,43 @@ const questionBank = [
     ],
     reason: "n. + conj. + n. + v. + n.：兩個名詞之間要用連接詞 and，所以填 and。"
   },
+  {
+    studyId: "evo5",
+    type: "fill",
+    question: `John <span class="blank">___</span> Jay read books.`,
+    answer: "and",
+    sentenceCn: "John 和 Jay 閱讀書籍。",
+    options: [
+      { word: "and", pos: "conj. 連接詞" },
+      { word: "read", pos: "v. 動詞" },
+      { word: "books", pos: "n. 名詞" }
+    ],
+    words: [
+      { word: "John", pos: "n. 名詞", cn: "John（人名）" },
+      { word: "___", pos: "" },
+      { word: "Jay", pos: "n. 名詞", cn: "Jay（人名）" },
+      { word: "read", pos: "v. 動詞", cn: "閱讀" },
+      { word: "books", pos: "n. 名詞", cn: "書" }
+    ],
+    reason: "兩個名詞之間要用連接詞 and：John and Jay read books。"
+  },
+  {
+    studyId: "evo5",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">Tom and Jay plays football.</span> → 輸入正確句子`,
+    answer: "Tom and Jay play football",
+    sentenceCn: "Tom 和 Jay 踢足球。",
+    words: [
+      { word: "Tom", pos: "n. 名詞", cn: "Tom（人名）" },
+      { word: "and", pos: "conj. 連接詞", cn: "和" },
+      { word: "Jay", pos: "n. 名詞", cn: "Jay（人名）" },
+      { word: "plays", pos: "v. 動詞", cn: "玩（三單）" },
+      { word: "football", pos: "n. 名詞", cn: "足球" }
+    ],
+    reason: "主詞 Tom and Jay 係兩個人（複數），動詞唔加 -s，用原形 play：Tom and Jay play football。"
+  },
 
-  // ===== evo6 =====
+  // ===== evo6: pron. + v. + adv. + adj. =====
   {
     studyId: "evo6",
     type: "correction",
@@ -306,6 +561,39 @@ const questionBank = [
       { word: "very", pos: "adv. 副詞", cn: "非常" }
     ],
     reason: "pron. + v. + adv. + adj.：副詞 very 修飾形容詞 tired，要放喺形容詞前面：She feels very tired。"
+  },
+  {
+    studyId: "evo6",
+    type: "fill",
+    question: `He looks <span class="blank">___</span> happy.`,
+    answer: "very",
+    sentenceCn: "他看起來非常開心。",
+    options: [
+      { word: "very", pos: "adv. 副詞" },
+      { word: "happy", pos: "adj. 形容詞" },
+      { word: "looks", pos: "v. 動詞" }
+    ],
+    words: [
+      { word: "He", pos: "pron. 代名詞", cn: "他" },
+      { word: "looks", pos: "v. 動詞", cn: "看起來" },
+      { word: "___", pos: "" },
+      { word: "happy", pos: "adj. 形容詞", cn: "開心" }
+    ],
+    reason: "pron. + v. + adv. + adj.：動詞 looks 同形容詞 happy 中間要放副詞 very 修飾：He looks very happy。"
+  },
+  {
+    studyId: "evo6",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">He looks tired very.</span> → 輸入正確句子`,
+    answer: "He looks very tired",
+    sentenceCn: "他看起來非常疲倦。",
+    words: [
+      { word: "He", pos: "pron. 代名詞", cn: "他" },
+      { word: "looks", pos: "v. 動詞", cn: "看起來" },
+      { word: "tired", pos: "adj. 形容詞", cn: "疲倦" },
+      { word: "very", pos: "adv. 副詞", cn: "非常" }
+    ],
+    reason: "副詞 very 要放喺形容詞 tired 前面：He looks very tired。"
   },
 
   // ===== pronouns =====
@@ -377,6 +665,77 @@ const questionBank = [
     ],
     reason: "動詞 help 後面要用受詞 us：They help us。"
   },
+  {
+    studyId: "pronouns",
+    type: "fill",
+    question: `This is my book. I like <span class="blank">___</span>.`,
+    answer: "it",
+    sentenceCn: "這是我的書。我喜歡它。",
+    options: [
+      { word: "it", pos: "代名詞 pron.（受格）" },
+      { word: "its", pos: "形容詞 adj.（所有格）" },
+      { word: "they", pos: "代名詞 pron.（主格）" }
+    ],
+    words: [
+      { word: "This", pos: "pron. 代名詞", cn: "這" },
+      { word: "is", pos: "v. 動詞", cn: "是" },
+      { word: "my", pos: "adj. 所有格形容詞", cn: "我的" },
+      { word: "book", pos: "n. 名詞", cn: "書" },
+      { word: "I", pos: "pron. 代名詞", cn: "我" },
+      { word: "like", pos: "v. 動詞", cn: "喜歡" },
+      { word: "___", pos: "" }
+    ],
+    reason: "book 係單數物品，用 it 做受詞：I like it。"
+  },
+  {
+    studyId: "pronouns",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">She sees I.</span> → 輸入正確句子`,
+    answer: "She sees me",
+    sentenceCn: "她看到我。",
+    words: [
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
+      { word: "sees", pos: "v. 動詞", cn: "看到" },
+      { word: "I", pos: "pron. 代名詞", cn: "我（主格）" }
+    ],
+    reason: "動詞 sees 後面要用受格 me：She sees me。"
+  },
+  {
+    studyId: "pronouns",
+    type: "fill",
+    question: `Tom and Jay are friends. I help <span class="blank">___</span>.`,
+    answer: "them",
+    sentenceCn: "Tom 和 Jay 是朋友。我幫助他們。",
+    options: [
+      { word: "them", pos: "代名詞 pron.（受格）" },
+      { word: "they", pos: "代名詞 pron.（主格）" },
+      { word: "their", pos: "形容詞 adj.（所有格）" }
+    ],
+    words: [
+      { word: "Tom", pos: "n. 名詞", cn: "Tom（人名）" },
+      { word: "and", pos: "conj. 連接詞", cn: "和" },
+      { word: "Jay", pos: "n. 名詞", cn: "Jay（人名）" },
+      { word: "are", pos: "v. 動詞", cn: "是" },
+      { word: "friends", pos: "n. 名詞", cn: "朋友" },
+      { word: "I", pos: "pron. 代名詞", cn: "我" },
+      { word: "help", pos: "v. 動詞", cn: "幫助" },
+      { word: "___", pos: "" }
+    ],
+    reason: "Tom and Jay 係複數人物，做受詞用 them：I help them。"
+  },
+  {
+    studyId: "pronouns",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">We love she.</span> → 輸入正確句子`,
+    answer: "We love her",
+    sentenceCn: "我們愛她。",
+    words: [
+      { word: "We", pos: "pron. 代名詞", cn: "我們" },
+      { word: "love", pos: "v. 動詞", cn: "愛" },
+      { word: "she", pos: "pron. 代名詞", cn: "她（主格）" }
+    ],
+    reason: "動詞 love 後面要用受格 her：We love her。"
+  },
 
   // ===== reflexive =====
   {
@@ -410,6 +769,81 @@ const questionBank = [
       { word: "them", pos: "pron. 代名詞", cn: "他們（受格）" }
     ],
     reason: "主詞 They 同受詞係同一個人，要用反身代名詞 themselves：They enjoy themselves。"
+  },
+  {
+    studyId: "reflexive",
+    type: "fill",
+    question: `They teach <span class="blank">___</span>.`,
+    answer: "themselves",
+    sentenceCn: "他們自學。",
+    options: [
+      { word: "themselves", pos: "反身代名詞 reflex. pron." },
+      { word: "them", pos: "代名詞 pron.（受格）" },
+      { word: "they", pos: "代名詞 pron.（主格）" }
+    ],
+    words: [
+      { word: "They", pos: "pron. 代名詞", cn: "他們" },
+      { word: "teach", pos: "v. 動詞", cn: "教" },
+      { word: "___", pos: "" }
+    ],
+    reason: "主詞 They 同受詞係同一個人，要用反身代名詞 themselves。"
+  },
+  {
+    studyId: "reflexive",
+    type: "fill",
+    question: `He looks at <span class="blank">___</span>.`,
+    answer: "himself",
+    sentenceCn: "他看著他自己。",
+    options: [
+      { word: "himself", pos: "反身代名詞 reflex. pron." },
+      { word: "him", pos: "代名詞 pron.（受格）" },
+      { word: "he", pos: "代名詞 pron.（主格）" }
+    ],
+    words: [
+      { word: "He", pos: "pron. 代名詞", cn: "他" },
+      { word: "looks at", pos: "v. 動詞片語", cn: "看著" },
+      { word: "___", pos: "" }
+    ],
+    reason: "主詞 He 同受詞係同一個人，要用反身代名詞 himself。"
+  },
+  {
+    studyId: "reflexive",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">I teach me.</span> → 輸入正確句子`,
+    answer: "I teach myself",
+    sentenceCn: "我自學。",
+    words: [
+      { word: "I", pos: "pron. 代名詞", cn: "我" },
+      { word: "teach", pos: "v. 動詞", cn: "教" },
+      { word: "me", pos: "pron. 代名詞", cn: "我（受格）" }
+    ],
+    reason: "主詞 I 同受詞係同一個人，要用反身代名詞 myself：I teach myself。"
+  },
+  {
+    studyId: "reflexive",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">She cleans she.</span> → 輸入正確句子`,
+    answer: "She cleans herself",
+    sentenceCn: "她清潔她自己。",
+    words: [
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
+      { word: "cleans", pos: "v. 動詞", cn: "清潔" },
+      { word: "she", pos: "pron. 代名詞", cn: "她（主格）" }
+    ],
+    reason: "主詞 She 同受詞係同一個人，要用反身代名詞 herself。"
+  },
+  {
+    studyId: "reflexive",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">They look at they.</span> → 輸入正確句子`,
+    answer: "They look at themselves",
+    sentenceCn: "他們看著他們自己。",
+    words: [
+      { word: "They", pos: "pron. 代名詞", cn: "他們" },
+      { word: "look at", pos: "v. 動詞片語", cn: "看著" },
+      { word: "they", pos: "pron. 代名詞", cn: "他們（主格）" }
+    ],
+    reason: "主詞 They 同受詞係同一個人，要用反身代名詞 themselves。"
   },
 
   // ===== possessive =====
@@ -445,6 +879,92 @@ const questionBank = [
       { word: "book", pos: "n. 名詞", cn: "書" }
     ],
     reason: "it 嘅所有格形容詞係 its（唔係 it），放喺名詞 book 前面：This is its book。"
+  },
+  {
+    studyId: "possessive",
+    type: "fill",
+    question: `She washes <span class="blank">___</span> car.`,
+    answer: "her",
+    sentenceCn: "她洗她的車。",
+    options: [
+      { word: "her", pos: "形容詞 adj.（所有格）" },
+      { word: "she", pos: "代名詞 pron.（主格）" },
+      { word: "hers", pos: "代名詞 pron.（所有格）" }
+    ],
+    words: [
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
+      { word: "washes", pos: "v. 動詞", cn: "洗" },
+      { word: "___", pos: "" },
+      { word: "car", pos: "n. 名詞", cn: "車" }
+    ],
+    reason: "she 嘅所有格形容詞係 her，放喺名詞 car 前面。"
+  },
+  {
+    studyId: "possessive",
+    type: "fill",
+    question: `You like <span class="blank">___</span> bag.`,
+    answer: "your",
+    sentenceCn: "你喜歡你的袋子。",
+    options: [
+      { word: "your", pos: "形容詞 adj.（所有格）" },
+      { word: "you", pos: "代名詞 pron.（主格）" },
+      { word: "my", pos: "形容詞 adj.（所有格）" }
+    ],
+    words: [
+      { word: "You", pos: "pron. 代名詞", cn: "你" },
+      { word: "like", pos: "v. 動詞", cn: "喜歡" },
+      { word: "___", pos: "" },
+      { word: "bag", pos: "n. 名詞", cn: "袋" }
+    ],
+    reason: "you 嘅所有格形容詞係 your，放喺名詞 bag 前面。"
+  },
+  {
+    studyId: "possessive",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">He cleans he room.</span> → 輸入正確句子`,
+    answer: "He cleans his room",
+    sentenceCn: "他打掃他的房間。",
+    words: [
+      { word: "He", pos: "pron. 代名詞", cn: "他" },
+      { word: "cleans", pos: "v. 動詞", cn: "打掃" },
+      { word: "he", pos: "pron. 代名詞", cn: "他（主格）" },
+      { word: "room", pos: "n. 名詞", cn: "房間" }
+    ],
+    reason: "he 嘅所有格形容詞係 his，放喺名詞 room 前面：He cleans his room。"
+  },
+  {
+    studyId: "possessive",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">I like I bag.</span> → 輸入正確句子`,
+    answer: "I like my bag",
+    sentenceCn: "我喜歡我的袋子。",
+    words: [
+      { word: "I", pos: "pron. 代名詞", cn: "我" },
+      { word: "like", pos: "v. 動詞", cn: "喜歡" },
+      { word: "I", pos: "pron. 代名詞", cn: "我（主格）" },
+      { word: "bag", pos: "n. 名詞", cn: "袋" }
+    ],
+    reason: "I 嘅所有格形容詞係 my，放喺名詞 bag 前面：I like my bag。"
+  },
+  {
+    studyId: "possessive",
+    type: "fill",
+    question: `The cat drinks <span class="blank">___</span> water.`,
+    answer: "its",
+    sentenceCn: "這隻貓喝牠的水。",
+    options: [
+      { word: "its", pos: "形容詞 adj.（所有格）" },
+      { word: "it", pos: "代名詞 pron.（主格／受格）" },
+      { word: "it's", pos: "縮寫" }
+    ],
+    words: [
+      { word: "The", pos: "art. 冠詞", cn: "這隻" },
+      { word: "cat", pos: "n. 名詞", cn: "貓" },
+      { word: "drinks", pos: "v. 動詞", cn: "喝" },
+      { word: "___", pos: "" },
+      { word: "water", pos: "n. 名詞", cn: "水" }
+    ],
+    reason: "it 嘅所有格形容詞係 its，放喺名詞 water 前面。"
   },
 
   // ===== beVerb1 =====
@@ -486,6 +1006,87 @@ const questionBank = [
     ],
     reason: "Tom and Amy 係兩個人（複數），be 動詞用 are。"
   },
+  {
+    studyId: "beVerb1",
+    type: "fill",
+    question: `She <span class="blank">___</span> happy.`,
+    answer: "is",
+    sentenceCn: "她很開心。",
+    options: [
+      { word: "is", pos: "動詞 v." },
+      { word: "am", pos: "動詞 v." },
+      { word: "are", pos: "動詞 v." }
+    ],
+    words: [
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
+      { word: "___", pos: "" },
+      { word: "happy", pos: "adj. 形容詞", cn: "開心" }
+    ],
+    reason: "主詞 She 係第三人稱單數，be 動詞用 is。"
+  },
+  {
+    studyId: "beVerb1",
+    type: "fill",
+    question: `You <span class="blank">___</span> nice.`,
+    answer: "are",
+    sentenceCn: "你很好。",
+    options: [
+      { word: "are", pos: "動詞 v." },
+      { word: "is", pos: "動詞 v." },
+      { word: "am", pos: "動詞 v." }
+    ],
+    words: [
+      { word: "You", pos: "pron. 代名詞", cn: "你" },
+      { word: "___", pos: "" },
+      { word: "nice", pos: "adj. 形容詞", cn: "好" }
+    ],
+    reason: "主詞 You 永遠配 be 動詞 are，即使只有一個人。"
+  },
+  {
+    studyId: "beVerb1",
+    type: "fill",
+    question: `The cat <span class="blank">___</span> cute.`,
+    answer: "is",
+    sentenceCn: "這隻貓很可愛。",
+    options: [
+      { word: "is", pos: "動詞 v." },
+      { word: "am", pos: "動詞 v." },
+      { word: "are", pos: "動詞 v." }
+    ],
+    words: [
+      { word: "The", pos: "art. 冠詞", cn: "這隻" },
+      { word: "cat", pos: "n. 名詞", cn: "貓" },
+      { word: "___", pos: "" },
+      { word: "cute", pos: "adj. 形容詞", cn: "可愛" }
+    ],
+    reason: "The cat 係單數名詞，be 動詞用 is。"
+  },
+  {
+    studyId: "beVerb1",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">He are tall.</span> → 輸入正確句子`,
+    answer: "He is tall",
+    sentenceCn: "他很高。",
+    words: [
+      { word: "He", pos: "pron. 代名詞", cn: "他" },
+      { word: "are", pos: "v. 動詞", cn: "是" },
+      { word: "tall", pos: "adj. 形容詞", cn: "高" }
+    ],
+    reason: "主詞 He 係單數，be 動詞用 is：He is tall。"
+  },
+  {
+    studyId: "beVerb1",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">They is happy.</span> → 輸入正確句子`,
+    answer: "They are happy",
+    sentenceCn: "他們很開心。",
+    words: [
+      { word: "They", pos: "pron. 代名詞", cn: "他們" },
+      { word: "is", pos: "v. 動詞", cn: "是" },
+      { word: "happy", pos: "adj. 形容詞", cn: "開心" }
+    ],
+    reason: "主詞 They 係複數，be 動詞用 are：They are happy。"
+  },
 
   // ===== beVerb2 =====
   {
@@ -523,6 +1124,37 @@ const questionBank = [
     ],
     reason: "Don't be + 形容詞：否定命令句，用原形 be。"
   },
+  {
+    studyId: "beVerb2",
+    type: "fill",
+    question: `Don't <span class="blank">___</span>.`,
+    answer: "late",
+    sentenceCn: "不要遲到。",
+    options: [
+      { word: "late", pos: "形容詞 adj." },
+      { word: "be", pos: "動詞 v." },
+      { word: "is", pos: "動詞 v." }
+    ],
+    words: [
+      { word: "Don't", pos: "aux. v. 助動詞", cn: "不要" },
+      { word: "be", pos: "v. 動詞", cn: "是／保持" },
+      { word: "___", pos: "" }
+    ],
+    reason: "Don't be + 形容詞：Don't be late（不要遲到）。"
+  },
+  {
+    studyId: "beVerb2",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">Be is happy.</span> → 輸入正確句子`,
+    answer: "Be happy",
+    sentenceCn: "開心一點。",
+    words: [
+      { word: "Be", pos: "v. 動詞", cn: "做／保持" },
+      { word: "is", pos: "v. 動詞", cn: "是" },
+      { word: "happy", pos: "adj. 形容詞", cn: "開心" }
+    ],
+    reason: "命令／建議句直接用原形 Be，唔加 is：Be happy。"
+  },
 
   // ===== modal1 =====
   {
@@ -543,6 +1175,38 @@ const questionBank = [
       { word: "happy", pos: "adj. 形容詞", cn: "開心" }
     ],
     reason: "情態助動詞 will 後面要接原形動詞；be 動詞要用原形 be，唔可以寫 is/am/are。"
+  },
+  {
+    studyId: "modal1",
+    type: "fill",
+    question: `They should <span class="blank">___</span> quiet.`,
+    answer: "be",
+    sentenceCn: "他們應該保持安靜。",
+    options: [
+      { word: "be", pos: "動詞 v.（原形）" },
+      { word: "are", pos: "動詞 v." },
+      { word: "is", pos: "動詞 v." }
+    ],
+    words: [
+      { word: "They", pos: "pron. 代名詞", cn: "他們" },
+      { word: "should", pos: "aux. v. 情態助動詞", cn: "應該" },
+      { word: "___", pos: "" },
+      { word: "quiet", pos: "adj. 形容詞", cn: "安靜" }
+    ],
+    reason: "情態助動詞 should 後面接原形 be 動詞 be。"
+  },
+  {
+    studyId: "modal1",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">I can swims.</span> → 輸入正確句子`,
+    answer: "I can swim",
+    sentenceCn: "我會游泳。",
+    words: [
+      { word: "I", pos: "pron. 代名詞", cn: "我" },
+      { word: "can", pos: "aux. v. 情態助動詞", cn: "會／可以" },
+      { word: "swims", pos: "v. 動詞", cn: "游泳（三單）" }
+    ],
+    reason: "情態助動詞 can 後面必須接原形動詞 swim，唔可以加 -s。"
   },
 
   // ===== modal2 =====
@@ -576,6 +1240,105 @@ const questionBank = [
       { word: "plays", pos: "v. 動詞", cn: "玩（三單）" }
     ],
     reason: "情態助動詞 can 後面接原形動詞 play，唔加 -s：She can play。"
+  },
+  {
+    studyId: "modal2",
+    type: "fill",
+    question: `They must <span class="blank">___</span> here.`,
+    answer: "stop",
+    sentenceCn: "他們必須停在這裡。",
+    options: [
+      { word: "stop", pos: "動詞 v.（原形）" },
+      { word: "stops", pos: "動詞 v.（三單）" },
+      { word: "stopping", pos: "動詞 v.（進行式）" }
+    ],
+    words: [
+      { word: "They", pos: "pron. 代名詞", cn: "他們" },
+      { word: "must", pos: "aux. v. 情態助動詞", cn: "必須" },
+      { word: "___", pos: "" },
+      { word: "here", pos: "adv. 副詞", cn: "這裡" }
+    ],
+    reason: "情態助動詞 must 後面接原形動詞 stop。"
+  },
+  {
+    studyId: "modal2",
+    type: "fill",
+    question: `She would <span class="blank">___</span> tea.`,
+    answer: "like",
+    sentenceCn: "她想要茶。",
+    options: [
+      { word: "like", pos: "動詞 v.（原形）" },
+      { word: "likes", pos: "動詞 v.（三單）" },
+      { word: "liking", pos: "動詞 v.（進行式）" }
+    ],
+    words: [
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
+      { word: "would", pos: "aux. v. 情態助動詞", cn: "會／願意" },
+      { word: "___", pos: "" },
+      { word: "tea", pos: "n. 名詞", cn: "茶" }
+    ],
+    reason: "情態助動詞 would 後面接原形動詞 like。"
+  },
+  {
+    studyId: "modal2",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">They will is happy.</span> → 輸入正確句子`,
+    answer: "They will be happy",
+    sentenceCn: "他們會開心。",
+    words: [
+      { word: "They", pos: "pron. 代名詞", cn: "他們" },
+      { word: "will", pos: "aux. v. 情態助動詞", cn: "將會" },
+      { word: "is", pos: "v. 動詞", cn: "是" },
+      { word: "happy", pos: "adj. 形容詞", cn: "開心" }
+    ],
+    reason: "情態助動詞 will 後面接原形 be 動詞 be，唔可以用 is：They will be happy。"
+  },
+  {
+    studyId: "modal2",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">She must goes home.</span> → 輸入正確句子`,
+    answer: "She must go home",
+    sentenceCn: "她必須回家。",
+    words: [
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
+      { word: "must", pos: "aux. v. 情態助動詞", cn: "必須" },
+      { word: "goes", pos: "v. 動詞", cn: "去（三單）" },
+      { word: "home", pos: "n. 名詞", cn: "家" }
+    ],
+    reason: "情態助動詞 must 後面接原形動詞 go：She must go home。"
+  },
+  {
+    studyId: "modal2",
+    type: "fill",
+    question: `Can we <span class="blank">___</span> football?`,
+    answer: "play",
+    sentenceCn: "我們可以踢足球嗎？",
+    options: [
+      { word: "play", pos: "動詞 v.（原形）" },
+      { word: "plays", pos: "動詞 v.（三單）" },
+      { word: "playing", pos: "動詞 v.（進行式）" }
+    ],
+    words: [
+      { word: "Can", pos: "aux. v. 情態助動詞", cn: "可以" },
+      { word: "we", pos: "pron. 代名詞", cn: "我們" },
+      { word: "___", pos: "" },
+      { word: "football", pos: "n. 名詞", cn: "足球" }
+    ],
+    reason: "情態助動詞 Can 後面接原形動詞 play。"
+  },
+  {
+    studyId: "modal2",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">Would you likes tea?</span> → 輸入正確句子`,
+    answer: "Would you like tea",
+    sentenceCn: "你想要茶嗎？",
+    words: [
+      { word: "Would", pos: "aux. v. 情態助動詞", cn: "想要" },
+      { word: "you", pos: "pron. 代名詞", cn: "你" },
+      { word: "likes", pos: "v. 動詞", cn: "喜歡（三單）" },
+      { word: "tea", pos: "n. 名詞", cn: "茶" }
+    ],
+    reason: "情態助動詞 Would 後面接原形動詞 like，唔加 -s：Would you like tea。"
   },
 
   // ===== verbS1 =====
@@ -617,6 +1380,107 @@ const questionBank = [
     ],
     reason: "主詞 Tom and Amy 係兩個人（複數），一般動詞唔加 -s，用原形 play。"
   },
+  {
+    studyId: "verbS1",
+    type: "fill",
+    question: `He <span class="blank">___</span> a dog.`,
+    answer: "has",
+    sentenceCn: "他有一隻狗。",
+    options: [
+      { word: "has", pos: "動詞 v.（三單）" },
+      { word: "have", pos: "動詞 v.（原形）" },
+      { word: "having", pos: "動詞 v.（進行式）" }
+    ],
+    words: [
+      { word: "He", pos: "pron. 代名詞", cn: "他" },
+      { word: "___", pos: "" },
+      { word: "a", pos: "art. 冠詞", cn: "一隻" },
+      { word: "dog", pos: "n. 名詞", cn: "狗" }
+    ],
+    reason: "主詞 He 係第三人稱單數，have 要變成 has。"
+  },
+  {
+    studyId: "verbS1",
+    type: "fill",
+    question: `The dog <span class="blank">___</span> water.`,
+    answer: "drinks",
+    sentenceCn: "這隻狗喝水。",
+    options: [
+      { word: "drinks", pos: "動詞 v.（三單）" },
+      { word: "drink", pos: "動詞 v.（原形）" },
+      { word: "drinking", pos: "動詞 v.（進行式）" }
+    ],
+    words: [
+      { word: "The", pos: "art. 冠詞", cn: "這隻" },
+      { word: "dog", pos: "n. 名詞", cn: "狗" },
+      { word: "___", pos: "" },
+      { word: "water", pos: "n. 名詞", cn: "水" }
+    ],
+    reason: "主詞 The dog 係單數名詞（第三人稱單數），動詞加 -s：drinks。"
+  },
+  {
+    studyId: "verbS1",
+    type: "fill",
+    question: `My cat <span class="blank">___</span> fast.`,
+    answer: "runs",
+    sentenceCn: "我的貓跑得很快。",
+    options: [
+      { word: "runs", pos: "動詞 v.（三單）" },
+      { word: "run", pos: "動詞 v.（原形）" },
+      { word: "running", pos: "動詞 v.（進行式）" }
+    ],
+    words: [
+      { word: "My", pos: "adj. 所有格形容詞", cn: "我的" },
+      { word: "cat", pos: "n. 名詞", cn: "貓" },
+      { word: "___", pos: "" },
+      { word: "fast", pos: "adv. 副詞", cn: "快地" }
+    ],
+    reason: "主詞 My cat 係單數，動詞 run 要加 -s：runs。"
+  },
+  {
+    studyId: "verbS1",
+    type: "fill",
+    question: `Amy <span class="blank">___</span> books.`,
+    answer: "reads",
+    sentenceCn: "Amy 閱讀書籍。",
+    options: [
+      { word: "reads", pos: "動詞 v.（三單）" },
+      { word: "read", pos: "動詞 v.（原形）" },
+      { word: "reading", pos: "動詞 v.（進行式）" }
+    ],
+    words: [
+      { word: "Amy", pos: "n. 名詞", cn: "Amy（人名）" },
+      { word: "___", pos: "" },
+      { word: "books", pos: "n. 名詞", cn: "書" }
+    ],
+    reason: "主詞 Amy 係單數人物，動詞 read 要加 -s：reads。"
+  },
+  {
+    studyId: "verbS1",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">She play football.</span> → 輸入正確句子`,
+    answer: "She plays football",
+    sentenceCn: "她踢足球。",
+    words: [
+      { word: "She", pos: "pron. 代名詞", cn: "她" },
+      { word: "play", pos: "v. 動詞（原形）", cn: "玩" },
+      { word: "football", pos: "n. 名詞", cn: "足球" }
+    ],
+    reason: "主詞 She 係第三人稱單數，動詞要加 -s：She plays football。"
+  },
+  {
+    studyId: "verbS1",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">They goes home.</span> → 輸入正確句子`,
+    answer: "They go home",
+    sentenceCn: "他們回家。",
+    words: [
+      { word: "They", pos: "pron. 代名詞", cn: "他們" },
+      { word: "goes", pos: "v. 動詞（三單）", cn: "去" },
+      { word: "home", pos: "n. 名詞", cn: "家" }
+    ],
+    reason: "主詞 They 係複數，一般動詞唔加 -s，用原形 go：They go home。"
+  },
 
   // ===== verbS2 =====
   {
@@ -643,5 +1507,45 @@ const questionBank = [
       { word: "sleeps", pos: "v. 動詞（三單）", cn: "睡覺" }
     ],
     reason: "Dogs 係複數名詞，一般動詞唔加 -s，用原形 sleep：Dogs sleep。"
-  }
-];
+  },
+  {
+    studyId: "verbS2",
+    type: "fill",
+    question: `The cats <span class="blank">___</span> cute.`,
+    answer: "are",
+    sentenceCn: "這些貓很可愛。",
+    options: [
+      { word: "are", pos: "動詞 v." },
+      { word: "is", pos: "動詞 v." },
+      { word: "am", pos: "動詞 v." }
+    ],
+    words: [
+      { word: "The", pos: "art. 冠詞", cn: "這些" },
+      { word: "cats", pos: "n. 名詞（複數）", cn: "貓" },
+      { word: "___", pos: "" },
+      { word: "cute", pos: "adj. 形容詞", cn: "可愛" }
+    ],
+    reason: "cats 係複數名詞（等於 they），be 動詞用 are。"
+  },
+  {
+    studyId: "verbS2",
+    type: "fill",
+    question: `My friends <span class="blank">___</span> football.`,
+    answer: "play",
+    sentenceCn: "我的朋友們踢足球。",
+    options: [
+      { word: "play", pos: "動詞 v.（原形）" },
+      { word: "plays", pos: "動詞 v.（三單）" },
+      { word: "playing", pos: "動詞 v.（進行式）" }
+    ],
+    words: [
+      { word: "My", pos: "adj. 所有格形容詞", cn: "我的" },
+      { word: "friends", pos: "n. 名詞（複數）", cn: "朋友" },
+      { word: "___", pos: "" },
+      { word: "football", pos: "n. 名詞", cn: "足球" }
+    ],
+    reason: "friends 係複數名詞，一般動詞唔加 -s，用原形 play。"
+  },
+  {
+    studyId: "verbS2",
+    type: "correction",
