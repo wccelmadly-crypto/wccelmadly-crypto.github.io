@@ -128,20 +128,21 @@ const studyPoints = [
         <tr><td>我＋其他人（我們）</td><td>we ／ us</td></tr>
         <tr><td>複數人、物品、動物</td><td>they ／ them</td></tr>
       </table>
-      <p><strong>小提醒</strong>：同一個句子裡可以同時放兩個代名詞（動詞前＝主詞，動詞後＝受詞），例如 <span class="inline-word">I like him.</span></p>
-      <p class="example">I like him.（我喜歡他。）</p>
+      <p><strong>小提醒</strong>：同一個句子裡<strong>可以同時放兩個代名詞</strong>（動詞前＝主詞，動詞後＝受詞），例如 <span class="inline-word">I like him.</span></p>
+      <p><strong>造句示範（前 3 句示範同一句裡放兩個代名詞；後 4 句用底線標出互相指代的名詞與代名詞）：</strong></p>
+      <p class="example">1. I like him.（我喜歡他。）</p>
       <p>• <span class="inline-word">I</span> (pron.)代名詞（主詞）+ <span class="inline-word">like</span> (v.)動詞 + <span class="inline-word">him</span> (pron.)代名詞（受詞）</p>
-      <p class="example">She sees me.（她看到我。）</p>
+      <p class="example">2. She sees me.（她看到我。）</p>
       <p>• <span class="inline-word">She</span> (pron.)代名詞（主詞）+ <span class="inline-word">sees</span> (v.)動詞 + <span class="inline-word">me</span> (pron.)代名詞（受詞）</p>
-      <p class="example">We help them.（我們幫助他們。）</p>
+      <p class="example">3. We help them.（我們幫助他們。）</p>
       <p>• <span class="inline-word">We</span> (pron.)代名詞（主詞）+ <span class="inline-word">help</span> (v.)動詞 + <span class="inline-word">them</span> (pron.)代名詞（受詞）</p>
-      <p class="example">Tom is here. He is happy. I see him.（Tom 在這裡。他很開心。我看到他。）</p>
+      <p class="example">4. <u style="text-decoration-color:#FFC107;">Tom</u> is here. <strong><u style="text-decoration-color:#FFC107;">He</u></strong> is happy. I see <strong><u style="text-decoration-color:#FFC107;">him</u></strong>.（Tom 在這裡。他很開心。我看到他。）</p>
       <p>• <span class="inline-word">Tom</span> (n.)名詞 + <span class="inline-word">is</span> (v.)動詞 + <span class="inline-word">here</span> (adv.)副詞 ／ <span class="inline-word">He</span> (pron.)代名詞 + <span class="inline-word">is</span> (v.)動詞 + <span class="inline-word">happy</span> (adj.)形容詞 ／ <span class="inline-word">I</span> (pron.)代名詞 + <span class="inline-word">see</span> (v.)動詞 + <span class="inline-word">him</span> (pron.)代名詞</p>
-      <p class="example">Amy is tall. She runs fast. I know her.（Amy 很高。她跑得快。我認識她。）</p>
+      <p class="example">5. <u style="text-decoration-color:#FFC107;">Amy</u> is tall. <strong><u style="text-decoration-color:#FFC107;">She</u></strong> runs fast. I know <strong><u style="text-decoration-color:#FFC107;">her</u></strong>.（Amy 很高。她跑得快。我認識她。）</p>
       <p>• <span class="inline-word">Amy</span> (n.)名詞 + <span class="inline-word">is</span> (v.)動詞 + <span class="inline-word">tall</span> (adj.)形容詞 ／ <span class="inline-word">She</span> (pron.)代名詞 + <span class="inline-word">runs</span> (v.)動詞 + <span class="inline-word">fast</span> (adv.)副詞 ／ <span class="inline-word">I</span> (pron.)代名詞 + <span class="inline-word">know</span> (v.)動詞 + <span class="inline-word">her</span> (pron.)代名詞</p>
-      <p class="example">This is an apple. It is red. I eat it.（這是一顆蘋果。它是紅色的。我吃它。）</p>
+      <p class="example">6. This is <u style="text-decoration-color:#FFC107;">an</u> <u style="text-decoration-color:#FFC107;">apple</u>. <strong><u style="text-decoration-color:#FFC107;">It</u></strong> is red. I eat <strong><u style="text-decoration-color:#FFC107;">it</u></strong>.（這是一顆蘋果。它是紅色的。我吃它。）</p>
       <p>• <span class="inline-word">This</span> (pron.)代名詞 + <span class="inline-word">is</span> (v.)動詞 + <span class="inline-word">an</span> (art.)冠詞 + <span class="inline-word">apple</span> (n.)名詞 ／ <span class="inline-word">It</span> (pron.)代名詞 + <span class="inline-word">is</span> (v.)動詞 + <span class="inline-word">red</span> (adj.)形容詞 ／ <span class="inline-word">I</span> (pron.)代名詞 + <span class="inline-word">eat</span> (v.)動詞 + <span class="inline-word">it</span> (pron.)代名詞</p>
-      <p class="example">Two cats are sleeping. They are cute. I love them.（兩隻貓在睡覺。牠們很可愛。我愛牠們。）</p>
+      <p class="example">7. <u style="text-decoration-color:#FFC107;">Two</u> <u style="text-decoration-color:#FFC107;">cats</u> are sleeping. <strong><u style="text-decoration-color:#FFC107;">They</u></strong> are cute. I love <strong><u style="text-decoration-color:#FFC107;">them</u></strong>.（兩隻貓在睡覺。牠們很可愛。我愛牠們。）</p>
       <p>• <span class="inline-word">Two</span> (adj.)數量形容詞 + <span class="inline-word">cats</span> (n.)名詞 + <span class="inline-word">are sleeping</span> (v.)動詞 ／ <span class="inline-word">They</span> (pron.)代名詞 + <span class="inline-word">are</span> (v.)動詞 + <span class="inline-word">cute</span> (adj.)形容詞 ／ <span class="inline-word">I</span> (pron.)代名詞 + <span class="inline-word">love</span> (v.)動詞 + <span class="inline-word">them</span> (pron.)代名詞</p>
     `
   },
@@ -160,19 +161,19 @@ const studyPoints = [
         <tr><td>we（我們）</td><td>ourselves</td><td>我們自己</td></tr>
         <tr><td>they（他們／牠們／它們）</td><td>themselves</td><td>他們自己／牠們自己</td></tr>
       </table>
-      <p class="example">I want to help myself.（我想幫我自己。）</p>
+      <p class="example">1. I want to help myself.（我想幫我自己。）</p>
       <p>• <span class="inline-word">I</span> (pron.)代名詞 + <span class="inline-word">want to help</span> (v.)動詞 + <span class="inline-word">myself</span> (reflex. pron.)反身代名詞</p>
-      <p class="example">You should trust yourself.（你應該相信你自己。）</p>
+      <p class="example">2. You should trust yourself.（你應該相信你自己。）</p>
       <p>• <span class="inline-word">You</span> (pron.)代名詞 + <span class="inline-word">should</span> (aux. v.)情態助動詞 + <span class="inline-word">trust</span> (v.)原形動詞 + <span class="inline-word">yourself</span> (reflex. pron.)反身代名詞</p>
-      <p class="example">He teaches himself.（他自學／教他自己。）</p>
+      <p class="example">3. He teaches himself.（他自學／教他自己。）</p>
       <p>• <span class="inline-word">He</span> (pron.)代名詞 + <span class="inline-word">teaches</span> (v.)動詞 + <span class="inline-word">himself</span> (reflex. pron.)反身代名詞</p>
-      <p class="example">She looks at herself.（她看著她自己。）</p>
+      <p class="example">4. She looks at herself.（她看著她自己。）</p>
       <p>• <span class="inline-word">She</span> (pron.)代名詞 + <span class="inline-word">looks at</span> (v.)動詞片語 + <span class="inline-word">herself</span> (reflex. pron.)反身代名詞</p>
-      <p class="example">The cat cleans itself.（這隻貓清潔牠自己。）</p>
+      <p class="example">5. The cat cleans itself.（這隻貓清潔牠自己。）</p>
       <p>• <span class="inline-word">The</span> (art.)冠詞 + <span class="inline-word">cat</span> (n.)名詞 + <span class="inline-word">cleans</span> (v.)動詞 + <span class="inline-word">itself</span> (reflex. pron.)反身代名詞</p>
-      <p class="example">We enjoy ourselves.（我們玩得很開心。）</p>
+      <p class="example">6. We enjoy ourselves.（我們玩得很開心。）</p>
       <p>• <span class="inline-word">We</span> (pron.)代名詞 + <span class="inline-word">enjoy</span> (v.)動詞 + <span class="inline-word">ourselves</span> (reflex. pron.)反身代名詞</p>
-      <p class="example">They hurt themselves.（他們傷到他們自己。）</p>
+      <p class="example">7. They hurt themselves.（他們傷到他們自己。）</p>
       <p>• <span class="inline-word">They</span> (pron.)代名詞 + <span class="inline-word">hurt</span> (v.)動詞 + <span class="inline-word">themselves</span> (reflex. pron.)反身代名詞</p>
     `
   },
@@ -192,19 +193,20 @@ const studyPoints = [
         <tr><td>they（他們／牠們／它們）</td><td>their</td><td>他們的／牠們的／它們的</td></tr>
       </table>
       <p><strong>小提醒</strong>：只要有「我」在裡面（例如 <span class="inline-word">Tom and I</span>），就用 <span class="inline-word">our</span>；沒有「我」的多個人或物（例如 <span class="inline-word">Tom and Jay</span>），就用 <span class="inline-word">their</span>。</p>
-      <p class="example">This is my book.（這是我的書。）</p>
+      <p><strong>造句示範（粗體＝所有格形容詞＋後面的名詞）：</strong></p>
+      <p class="example">1. This is <strong>my book</strong>.（這是<strong>我的書</strong>。）</p>
       <p>• <span class="inline-word">This</span> (pron.)代名詞 + <span class="inline-word">is</span> (v.)動詞 + <span class="inline-word">my</span> (poss. adj.)所有格形容詞 + <span class="inline-word">book</span> (n.)名詞</p>
-      <p class="example">I like your bag.（我喜歡你的袋子。）</p>
+      <p class="example">2. I like <strong>your bag</strong>.（我喜歡<strong>你的袋子</strong>。）</p>
       <p>• <span class="inline-word">I</span> (pron.)代名詞 + <span class="inline-word">like</span> (v.)動詞 + <span class="inline-word">your</span> (poss. adj.)所有格形容詞 + <span class="inline-word">bag</span> (n.)名詞</p>
-      <p class="example">Tom washes his car.（Tom 洗他的車。）</p>
+      <p class="example">3. Tom washes <strong>his car</strong>.（Tom 洗<strong>他的車</strong>。）</p>
       <p>• <span class="inline-word">Tom</span> (n.)名詞 + <span class="inline-word">washes</span> (v.)動詞 + <span class="inline-word">his</span> (poss. adj.)所有格形容詞 + <span class="inline-word">car</span> (n.)名詞</p>
-      <p class="example">Amy loves her cat.（Amy 愛她的貓。）</p>
+      <p class="example">4. Amy loves <strong>her cat</strong>.（Amy 愛<strong>她的貓</strong>。）</p>
       <p>• <span class="inline-word">Amy</span> (n.)名詞 + <span class="inline-word">loves</span> (v.)動詞 + <span class="inline-word">her</span> (poss. adj.)所有格形容詞 + <span class="inline-word">cat</span> (n.)名詞</p>
-      <p class="example">The dog eats its food.（這隻狗吃牠的食物。）</p>
+      <p class="example">5. The dog eats <strong>its food</strong>.（這隻狗吃<strong>牠的食物</strong>。）</p>
       <p>• <span class="inline-word">The</span> (art.)冠詞 + <span class="inline-word">dog</span> (n.)名詞 + <span class="inline-word">eats</span> (v.)動詞 + <span class="inline-word">its</span> (poss. adj.)所有格形容詞 + <span class="inline-word">food</span> (n.)名詞</p>
-      <p class="example">We clean our room.（我們打掃我們的房間。）</p>
+      <p class="example">6. We clean <strong>our room</strong>.（我們打掃<strong>我們的房間</strong>。）</p>
       <p>• <span class="inline-word">We</span> (pron.)代名詞 + <span class="inline-word">clean</span> (v.)動詞 + <span class="inline-word">our</span> (poss. adj.)所有格形容詞 + <span class="inline-word">room</span> (n.)名詞</p>
-      <p class="example">They visit their school.（他們參觀他們的學校。）</p>
+      <p class="example">7. They visit <strong>their school</strong>.（他們參觀<strong>他們的學校</strong>。）</p>
       <p>• <span class="inline-word">They</span> (pron.)代名詞 + <span class="inline-word">visit</span> (v.)動詞 + <span class="inline-word">their</span> (poss. adj.)所有格形容詞 + <span class="inline-word">school</span> (n.)名詞</p>
     `
   },
@@ -233,14 +235,14 @@ const studyPoints = [
     content: `
       <p>當句子裡不是直接配 <span class="inline-word">I / you / he / she / it / we / they</span>，而是用<strong>命令／建議</strong>或<strong>禁止</strong>（後面沒有主詞）時，直接用 <strong>be</strong>（不要變成 is / am / are）：</p>
       <p><strong>Be + adj. / noun（要……／做個……）</strong></p>
-      <p class="example">Be happy.（開心一點。）</p>
+      <p class="example">1. Be happy.（開心一點。）</p>
       <p>• <span class="inline-word">Be</span> (v.)動詞 + <span class="inline-word">happy</span> (adj.)形容詞</p>
-      <p class="example">Be a good student.（做個好學生。）</p>
+      <p class="example">2. Be a good student.（做個好學生。）</p>
       <p>• <span class="inline-word">Be</span> (v.)動詞 + <span class="inline-word">a</span> (art.)冠詞 + <span class="inline-word">good</span> (adj.)形容詞 + <span class="inline-word">student</span> (n.)名詞</p>
       <p><strong>Don't be + adj. / noun（不要……／別當……）</strong></p>
-      <p class="example">Don't be sad.（不要難過。）</p>
+      <p class="example">1. Don't be sad.（不要難過。）</p>
       <p>• <span class="inline-word">Don't</span> (aux. v.)助動詞 + <span class="inline-word">be</span> (v.)動詞 + <span class="inline-word">sad</span> (adj.)形容詞</p>
-      <p class="example">Don't be a lazy boy.（別當個懶惰的男孩。）</p>
+      <p class="example">2. Don't be a lazy boy.（別當個懶惰的男孩。）</p>
       <p>• <span class="inline-word">Don't</span> (aux. v.)助動詞 + <span class="inline-word">be</span> (v.)動詞 + <span class="inline-word">a</span> (art.)冠詞 + <span class="inline-word">lazy</span> (adj.)形容詞 + <span class="inline-word">boy</span> (n.)名詞</p>
     `
   },
@@ -277,21 +279,21 @@ const studyPoints = [
       <p>• <strong>補充說明</strong>：如果句子裡有情態助動詞（aux. v.），同時又有 is / am / are，必須把 is / am / are 改成 <strong>be</strong>。</p>
       <p>❌ He will <strong>is</strong> happy.　✅ <strong>He will be happy.</strong>（他會開心的。）</p>
       <p><strong>3. 造句示範 (Examples)</strong></p>
-      <p class="example">She can swim.（她會游泳。）</p>
+      <p class="example">1. She can swim.（她會游泳。）</p>
       <p>• <span class="inline-word">She</span> (pron.)代名詞 + <span class="inline-word">can</span> (aux. v.)情態助動詞 + <span class="inline-word">swim</span> (v.)原形動詞</p>
-      <p class="example">Could I sit here?（我可以坐這裡嗎？）</p>
+      <p class="example">2. Could I sit here?（我可以坐這裡嗎？）</p>
       <p>• <span class="inline-word">Could</span> (aux. v.)情態助動詞 + <span class="inline-word">I</span> (pron.)代名詞 + <span class="inline-word">sit</span> (v.)原形動詞 + <span class="inline-word">here</span> (adv.)副詞</p>
-      <p class="example">I will call you.（我會打電話給你。）</p>
+      <p class="example">3. I will call you.（我會打電話給你。）</p>
       <p>• <span class="inline-word">I</span> (pron.)代名詞 + <span class="inline-word">will</span> (aux. v.)情態助動詞 + <span class="inline-word">call</span> (v.)原形動詞 + <span class="inline-word">you</span> (pron.)代名詞</p>
-      <p class="example">Would you like tea?（您想要茶嗎？）</p>
+      <p class="example">4. Would you like tea?（您想要茶嗎？）</p>
       <p>• <span class="inline-word">Would</span> (aux. v.)情態助動詞 + <span class="inline-word">you</span> (pron.)代名詞 + <span class="inline-word">like</span> (v.)原形動詞 + <span class="inline-word">tea</span> (n.)名詞</p>
-      <p class="example">You must stop here.（你必須停在這裡。）</p>
+      <p class="example">5. You must stop here.（你必須停在這裡。）</p>
       <p>• <span class="inline-word">You</span> (pron.)代名詞 + <span class="inline-word">must</span> (aux. v.)情態助動詞 + <span class="inline-word">stop</span> (v.)原形動詞 + <span class="inline-word">here</span> (adv.)副詞</p>
-      <p class="example">We should be quiet.（我們應該保持安靜。）</p>
+      <p class="example">6. We should be quiet.（我們應該保持安靜。）</p>
       <p>• <span class="inline-word">We</span> (pron.)代名詞 + <span class="inline-word">should</span> (aux. v.)情態助動詞 + <span class="inline-word">be</span> (v.)原形 be 動詞 + <span class="inline-word">quiet</span> (adj.)形容詞</p>
-      <p class="example">You may come in.（你可以進來。）</p>
+      <p class="example">7. You may come in.（你可以進來。）</p>
       <p>• <span class="inline-word">You</span> (pron.)代名詞 + <span class="inline-word">may</span> (aux. v.)情態助動詞 + <span class="inline-word">come in</span> (v.)原形動詞片語</p>
-      <p class="example">He might be late.（他可能會遲到。）</p>
+      <p class="example">8. He might be late.（他可能會遲到。）</p>
       <p>• <span class="inline-word">He</span> (pron.)代名詞 + <span class="inline-word">might</span> (aux. v.)情態助動詞 + <span class="inline-word">be</span> (v.)原形 be 動詞 + <span class="inline-word">late</span> (adj.)形容詞</p>
     `
   },
