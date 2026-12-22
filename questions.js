@@ -1549,3 +1549,28 @@ const questionBank = [
   {
     studyId: "verbS2",
     type: "correction",
+    question: `改錯：<span class="wrong-sentence">Cats drinks water.</span> → 輸入正確句子`,
+    answer: "Cats drink water",
+    sentenceCn: "貓喝水。",
+    words: [
+      { word: "Cats", pos: "n. 名詞（複數）", cn: "貓" },
+      { word: "drinks", pos: "v. 動詞（三單）", cn: "喝" },
+      { word: "water", pos: "n. 名詞", cn: "水" }
+    ],
+    reason: "Cats 係複數名詞，一般動詞唔加 -s，用原形 drink：Cats drink water。"
+  },
+  {
+    studyId: "verbS2",
+    type: "correction",
+    question: `改錯：<span class="wrong-sentence">He can plays football.</span> → 輸入正確句子`,
+    answer: "He can play football",
+    sentenceCn: "他會踢足球。",
+    words: [
+      { word: "He", pos: "pron. 代名詞", cn: "他" },
+      { word: "can", pos: "aux. v. 情態助動詞", cn: "會／可以" },
+      { word: "plays", pos: "v. 動詞（三單）", cn: "玩" },
+      { word: "football", pos: "n. 名詞", cn: "足球" }
+    ],
+    reason: "情態助動詞 can 後面接原形動詞 play，唔加 -s：He can play football。"
+  }
+];
