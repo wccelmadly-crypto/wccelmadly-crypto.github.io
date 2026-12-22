@@ -548,7 +548,10 @@
     });
 
     function normalizeSentence(s) {
-      return s.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.。!！?？]+$/g, '');
+      return s.trim().toLowerCase()
+        .replace(/[.,!?;:。！？；：]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
     }
 
     document.getElementById('submitBtn').addEventListener('click', () => {
