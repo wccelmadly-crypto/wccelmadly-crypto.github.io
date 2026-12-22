@@ -97,6 +97,7 @@
       <p>🏆 完成每一關，解鎖 20 題挑戰</p>
     </div>
     <button id="startBtn">開始訓練 ➔</button>
+    <button id="skipChallengeBtn" style="margin-top:12px; width:100%; padding:14px; font-size:1.15em; font-weight:bold; background:#e91e63; color:white; border:none; border-radius:10px; cursor:pointer;">⚔️ 越級而戰（直接挑戰 20 題）</button>
   </div>
 
   <div id="learnSection">
@@ -176,6 +177,7 @@
     const finishSection = document.getElementById('finishSection');
 
     const startBtn = document.getElementById('startBtn');
+    const skipChallengeBtn = document.getElementById('skipChallengeBtn');
     const goPracticeBtn = document.getElementById('goPracticeBtn');
     const challengeBtnFinal = document.getElementById('challengeBtnFinal');
     const retryBtn = document.getElementById('retryBtn');
@@ -622,7 +624,7 @@
       }
     });
 
-    challengeBtnFinal.addEventListener('click', () => {
+    function startChallenge() {
       const pool = questionBank.slice();
 
       challengeList = [];
@@ -634,6 +636,23 @@
           challengeList.push(pool[Math.floor(Math.random() * pool.length)]);
         }
       }
+
+      challengeIndex = 0;
+      isChallengeMode = true;
+      finishSection.style.display = 'none';
+      practiceSection.style.display = 'block';
+      showInfoBtn.style.display = 'block';
+      loadPractice();
+    }
+
+    challengeBtnFinal.addEventListener('click', startChallenge);
+
+    skipChallengeBtn.addEventListener('click', () => {
+      coverSection.style.display = 'none';
+      learnSection.style.display = 'none';
+      finishSection.style.display = 'none';
+      startChallenge();
+    });
 
       challengeIndex = 0;
       isChallengeMode = true;
