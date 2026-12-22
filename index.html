@@ -321,4 +321,366 @@
         aiInput.placeholder = '請輸入完整句子（不用句號）';
       } else {
         inputLabel.textContent = '輸入答案生成模板：';
-        aiInput.placeholder
+        aiInput.placeholder = '請輸入';
+      }
+
+      renderOptions(q);
+      renderPosTags(q);
+
+      if (q.type === 'correction') {
+        canvas.style.display = 'none';
+        document.getElementById('clearBtn').style.display = 'none';
+        zoneLabels.style.display = 'none';
+      } else {
+        canvas.style.display = 'block';
+        document.getElementById('clearBtn').style.display = 'inline-block';
+        zoneLabels.style.display = 'flex';
+        resizeCanvas();
+      }
+
+      updateLabels();
+      drawBackground();
+    }
+
+    function renderOptions(q) {
+      optionsContainer.innerHTML = '';
+      if (!q.options || q.options.length === 0) {
+        optionsContainer.style.display = 'none';
+        return;
+      }
+      optionsContainer.style.display = 'flex';
+      q.options.forEach(opt => {
+        const div = document.createElement('div');
+        div.className = 'option-card';
+        div.innerHTML = `<div class="option-pos">${opt.pos}</div><div class="option-word">${opt.word}</div>`;
+        optionsContainer.appendChild(div);
+      });
+    }
+
+    function renderPosTags(q) {
+      posTags.innerHTML = '';
+      if (!q.words || q.words.length === 0) return;
+      q.words.forEach(w => {
+        const tag = document.createElement('span');
+        tag.className = 'pos-tag';
+        if (w.word === '___') {
+          const cn = w.cn ? `（${w.cn}）` : '';
+          tag.innerHTML = `___${w.pos ? `<span class="pos-abbr">${w.pos}</span>` : ''}${cn ? `<span class="cn-mean">${cn}</span>` : ''}`;
+        } else {
+          const cn = w.cn ? `（${w.cn}）` : '';
+          tag.innerHTML = `${w.word}<span class="pos-abbr">${w.pos}</span><span class="cn-mean">${cn}</span>`;
+        }
+        posTags.appendChild(tag);
+      });
+    }
+
+    function updateLabels() {
+      zoneLabels.innerHTML = '';
+      const labelCount = Math.max(activeColumns, MIN_COLUMNS);
+      for (let i = 1; i <= labelCount; i++) {
+        const div = document.createElement('div');
+        div.textContent = i <= activeColumns ? i : '';
+        zoneLabels.appendChild(div);
+      }
+    }
+
+    function drawBackground() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const templateText = aiInput.value.trim();
+      const cols = Math.max(activeColumns, templateText.length, 1);
+      const w = rect.width / cols;
+      const h = rect.height;
+
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      ctx.strokeStyle = '#ccc';
+      ctx.setLineDash([8, 8]);
+      ctx.lineWidth = 2;
+
+      for (let i = 1; i <= activeColumns; i++) {
+        ctx.beginPath();
+        ctx.moveTo(w * i, 0);
+        ctx.lineTo(w * i, h);
+        ctx.stroke();
+      }
+
+      if (activeColumns > 0 && activeColumns < cols) {
+        ctx.fillStyle = 'rgba(150, 150, 150, 0.15)';
+        ctx.fillRect(w * activeColumns, 0, rect.width - w * activeColumns, h);
+      }
+
+      if (templateText.length > 0) {
+        const fontSize = Math.min(80, w * 0.7);
+        ctx.font = `bold ${fontSize}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([6, 6]);
+
+        for (let i = 0; i < templateText.length; i++) {
+          const x = (i + 0.5) * w;
+          const y = h * 0.5;
+
+          ctx.fillStyle = 'rgba(120, 144, 156, 0.18)';
+          ctx.fillText(templateText[i], x, y);
+
+          ctx.strokeStyle = '#78909c';
+          ctx.strokeText(templateText[i], x, y);
+        }
+      }
+      ctx.setLineDash([]);
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+      drawBackground();
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    aiInput.addEventListener('input', () => {
+      if (currentQuestionType === 'correction') {
+        inputPosHint.style.display = 'none';
+        return;
+      }
+
+      const rawVal = aiInput.value.trim();
+      const val = rawVal.toLowerCase();
+      activeColumns = rawVal.length > 0 ? Math.min(rawVal.length, MAX_COLUMNS) : 0;
+      updateLabels();
+      drawBackground();
+
+      if (val.length > 0) {
+        const entry = DICT[val];
+        if (entry) {
+          inputPosHint.textContent = `🔤 ${rawVal} 的詞性：${entry[0]}`;
+          inputPosHint.style.display = 'block';
+        } else {
+          inputPosHint.textContent = `🔤 ${rawVal}（詞性未知）`;
+          inputPosHint.style.display = 'block';
+        }
+      } else {
+        inputPosHint.style.display = 'none';
+      }
+    });
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (activeColumns === 0) return;
+      drawing = true;
+      const pos = getPos(e);
+      lastX = pos.x; lastY = pos.y;
+      points.push({x: pos.x, y: pos.y});
+      ctx.strokeStyle = '#222';
+      ctx.fillStyle = '#222';
+      ctx.beginPath();
+      ctx.arc(lastX, lastY, 2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      points.push({x: pos.x, y: pos.y});
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      const midX = (lastX + pos.x) / 2;
+      const midY = (lastY + pos.y) / 2;
+      ctx.quadraticCurveTo(lastX, lastY, midX, midY);
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      lastX = pos.x; lastY = pos.y;
+    });
+
+    canvas.addEventListener('pointerup', () => { drawing = false; });
+    canvas.addEventListener('pointerleave', () => { drawing = false; });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      drawBackground();
+      document.getElementById('feedback').textContent = '';
+      document.getElementById('explanation').style.display = 'none';
+      points = [];
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (isChallengeMode) {
+        if (challengeIndex > 0) {
+          challengeIndex--;
+          loadPractice();
+        } else {
+          practiceSection.style.display = 'none';
+          finishSection.style.display = 'block';
+          nextBtn.style.display = 'none';
+        }
+      } else {
+        if (currentPracticeIndex > 0) {
+          currentPracticeIndex--;
+          loadPractice();
+        } else {
+          practiceSection.style.display = 'none';
+          learnSection.style.display = 'block';
+          loadKnowledge();
+        }
+      }
+    });
+
+    showInfoBtn.addEventListener('click', () => {
+      const k = studyPoints[currentStudyIndex];
+      const text = (k.title + "\n\n" + k.content + (k.contentPage2 ? "\n\n" + k.contentPage2 : ""))
+        .replace(/<[^>]+>/g, '')
+        .replace(/\n{3,}/g, '\n\n');
+      alert(text);
+    });
+
+    function normalizeSentence(s) {
+      return s.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.。!！?？]+$/g, '');
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const rawUser = aiInput.value.trim();
+      let q;
+      if (isChallengeMode) {
+        q = challengeList[challengeIndex];
+      } else {
+        q = currentPracticeList[currentPracticeIndex];
+      }
+      const fb = document.getElementById('feedback');
+      const explanation = document.getElementById('explanation');
+
+      if (rawUser.length === 0) {
+        fb.textContent = '⚠️ 請先在上方輸入答案！';
+        fb.className = 'warning-text';
+        return;
+      }
+
+      if (q.type !== 'correction' && points.length < 10) {
+        fb.textContent = '⚠️ 請先沿著模板寫字！';
+        fb.className = 'warning-text';
+        return;
+      }
+
+      const userAnswer = normalizeSentence(rawUser);
+      const correctAnswer = normalizeSentence(q.answer);
+
+      if (userAnswer === correctAnswer) {
+        fb.textContent = '✅ 完全正確！';
+        fb.className = 'correct-text';
+      } else {
+        fb.textContent = '❌ 答案有誤，請看下方解析。';
+        fb.className = 'wrong-text';
+      }
+
+      document.getElementById('expAnswer').textContent = q.answer;
+      const cnEntry = DICT[q.answer.toLowerCase()];
+      const cn = cnEntry ? cnEntry[1] : '';
+      document.getElementById('expAnswerCn').textContent = cn ? `（${cn}）` : '';
+      document.getElementById('expMeaning').textContent = q.sentenceCn || '';
+      document.getElementById('expReason').innerHTML = q.reason;
+      explanation.style.display = 'block';
+      nextBtn.style.display = 'block';
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (isChallengeMode) {
+        if (challengeIndex < challengeList.length - 1) {
+          challengeIndex++;
+          loadPractice();
+        } else {
+          document.getElementById('practiceHeader').textContent = '🔥 挑戰完成！';
+          document.getElementById('feedback').textContent = '🎉 你完成咗 20 題挑戰！';
+          document.getElementById('feedback').className = 'correct-text';
+          nextBtn.style.display = 'none';
+        }
+      } else {
+        if (currentPracticeIndex < currentPracticeList.length - 1) {
+          currentPracticeIndex++;
+          loadPractice();
+        } else {
+          if (currentStudyIndex < studyPoints.length - 1) {
+            currentStudyIndex++;
+            practiceSection.style.display = 'none';
+            learnSection.style.display = 'block';
+            loadKnowledge();
+          } else {
+            practiceSection.style.display = 'none';
+            finishSection.style.display = 'block';
+          }
+        }
+      }
+    });
+
+    function startChallenge() {
+      const hardPool = questionBank.filter(q => q.challengeOnly);
+      const normalPool = questionBank.filter(q => !q.challengeOnly);
+
+      challengeList = [];
+
+      // 優先抽高難度挑戰題
+      const hardShuffled = hardPool.slice().sort(() => Math.random() - 0.5);
+      for (let i = 0; i < hardShuffled.length && challengeList.length < 20; i++) {
+        challengeList.push(hardShuffled[i]);
+      }
+
+      // 不足 20 題時，用普通題補足
+      const normalShuffled = normalPool.slice().sort(() => Math.random() - 0.5);
+      let ni = 0;
+      while (challengeList.length < 20 && normalPool.length > 0) {
+        challengeList.push(normalShuffled[ni % normalShuffled.length]);
+        ni++;
+        if (ni > 200) break;
+      }
+
+      // 打亂順序
+      challengeList.sort(() => Math.random() - 0.5);
+
+      challengeIndex = 0;
+      isChallengeMode = true;
+      finishSection.style.display = 'none';
+      practiceSection.style.display = 'block';
+      showInfoBtn.style.display = 'block';
+      loadPractice();
+    }
+
+    challengeBtnFinal.addEventListener('click', startChallenge);
+
+    skipChallengeBtn.addEventListener('click', () => {
+      coverSection.style.display = 'none';
+      learnSection.style.display = 'none';
+      finishSection.style.display = 'none';
+      startChallenge();
+    });
+
+    retryBtn.addEventListener('click', () => {
+      finishSection.style.display = 'none';
+      learnSection.style.display = 'block';
+      currentStudyIndex = 0;
+      loadKnowledge();
+    });
+
+    questionText.addEventListener('click', (e) => {
+      if (e.target.classList.contains('word')) {
+        const cnMeaning = e.target.getAttribute('data-cn');
+        const englishWord = e.target.textContent;
+        dictTooltip.textContent = `📖 ${englishWord} 的中文是：${cnMeaning}`;
+        dictTooltip.style.display = 'block';
+        setTimeout(() => { dictTooltip.style.display = 'none'; }, 3000);
+      }
+    });
+  </script>
+</body>
+</html>
