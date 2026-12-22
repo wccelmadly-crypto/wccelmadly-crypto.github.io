@@ -1574,155 +1574,55 @@ const questionBank = [
     reason: "情態助動詞 can 後面接原形動詞 play，唔加 -s：He can play football。"
   },
 
-  // ===== 高難度挑戰題（僅挑戰模式出現，全部改錯、無翻譯爭議）=====
+  // ===== 高難度挑戰題（僅挑戰模式出現，自然日常句子、多陷阱）=====
   {
     studyId: "templateA",
     challengeOnly: true,
     type: "correction",
-    question: `改錯：<span class="wrong-sentence">Tom and I should cleans our room and teach ourself.</span> → 輸入正確句子`,
-    answer: "Tom and I should clean our room and teach ourselves",
-    sentenceCn: "Tom 和我應該打掃我們的房間，並自學。",
+    question: `改錯：<span class="wrong-sentence">Tom and I will is happy at home because our cat can opens its box and plays with we.</span> → 輸入正確句子`,
+    answer: "Tom and I will be happy at home because our cat can open its box and play with us",
+    sentenceCn: "Tom 和我會在家很開心，因為我們的貓會打開牠的箱子並和我們玩。",
     words: [],
-    reason: "should 後面接原形動詞，cleans 改 clean；主詞 Tom and I 係兩個人，反身代名詞用複數 ourselves，唔可以寫 ourself。"
-  },
-  {
-    studyId: "templateB",
-    challengeOnly: true,
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">Cats is cute and sleeps in they room.</span> → 輸入正確句子`,
-    answer: "Cats are cute and sleep in their room",
-    sentenceCn: "貓很可愛，並在她們的房間睡覺。",
-    words: [],
-    reason: "Cats 加了 -s 係複數，be 動詞用 are；一般動詞用原形 sleep；名詞 room 前面要用所有格形容詞 their。"
-  },
-  {
-    studyId: "templateC",
-    challengeOnly: true,
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">He is drinks his tea, and he teaches he.</span> → 輸入正確句子`,
-    answer: "He drinks his tea, and he teaches himself",
-    sentenceCn: "他喝他的茶，並自學。",
-    words: [],
-    reason: "句子已有動作動詞 drinks，唔可以再加 is；主詞 he 同受詞係同一個人，要用反身代名詞 himself。"
-  },
-  {
-    studyId: "modal1",
-    challengeOnly: true,
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">Don't is a lazy boy, and you will are happy.</span> → 輸入正確句子`,
-    answer: "Don't be a lazy boy, and you will be happy",
-    sentenceCn: "別當個懶惰的男孩，而且你會開心的。",
-    words: [],
-    reason: "否定祈使句用 Don't be；情態助動詞 will 後面要接原形 be 動詞 be，唔可以用 are。"
-  },
-  {
-    studyId: "verbS1",
-    challengeOnly: true,
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">Tom and Jay washes his car, and Tom and I cleans our room.</span> → 輸入正確句子`,
-    answer: "Tom and Jay wash their car, and Tom and I clean our room",
-    sentenceCn: "Tom 和 Jay 洗他們的車，Tom 和我打掃我們的房間。",
-    words: [],
-    reason: "Tom and Jay 係複數，動詞 wash 唔加 -s；沒有「我」的多個人用 their；Tom and I 也是複數，動詞 clean 唔加 -s。"
-  },
-  {
-    studyId: "modal2",
-    challengeOnly: true,
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">She can swims, and she should trusts herself.</span> → 輸入正確句子`,
-    answer: "She can swim, and she should trust herself",
-    sentenceCn: "她會游泳，而且她應該相信她自己。",
-    words: [],
-    reason: "情態助動詞 can、should 後面接原形動詞 swim、trust；主詞同受詞同一人，用反身代名詞 herself。"
-  },
-  {
-    studyId: "possessive",
-    challengeOnly: true,
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">The dog drinks it water, and it run fast.</span> → 輸入正確句子`,
-    answer: "The dog drinks its water, and it runs fast",
-    sentenceCn: "這隻狗喝牠的水，而且牠跑得很快。",
-    words: [],
-    reason: "it 的所有格形容詞係 its；主詞 it 係第三人稱單數，run 要加 -s 變成 runs。"
+    reason: "will 後面接原形 be 動詞 be；can 後面接原形動詞 open 同 play；介詞 with 後面要用受格代名詞 us。"
   },
   {
     studyId: "beVerb1",
     challengeOnly: true,
     type: "correction",
-    question: `改錯：<span class="wrong-sentence">Amy and I is friends, and we helps ourself.</span> → 輸入正確句子`,
-    answer: "Amy and I are friends, and we help ourselves",
-    sentenceCn: "Amy 和我是朋友，而且我們幫助自己。",
+    question: `改錯：<span class="wrong-sentence">Amy and Jay is good friends, and they should helps their teacher clean the room by theirself.</span> → 輸入正確句子`,
+    answer: "Amy and Jay are good friends, and they should help their teacher clean the room by themselves",
+    sentenceCn: "Amy 和 Jay 是好朋友，而且他們應該自己幫老師打掃房間。",
     words: [],
-    reason: "Amy and I 係兩個人，be 動詞用 are；一般動詞 help 用原形；反身代名詞用 ourselves。"
-  },
-  {
-    studyId: "beVerb2",
-    challengeOnly: true,
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">You should are quiet, and don't is lazy.</span> → 輸入正確句子`,
-    answer: "You should be quiet, and don't be lazy",
-    sentenceCn: "你應該保持安靜，而且不要懶惰。",
-    words: [],
-    reason: "should 後面接原形 be；Don't be 係否定祈使句，唔可以寫 is。"
-  },
-  {
-    studyId: "verbS2",
-    challengeOnly: true,
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">He have a dog, and the dog drinks they water.</span> → 輸入正確句子`,
-    answer: "He has a dog, and the dog drinks its water",
-    sentenceCn: "他有一隻狗，而這隻狗喝牠的水。",
-    words: [],
-    reason: "主詞 He 係第三人稱單數，have 要變 has；the dog 嘅所有格形容詞係 its。"
+    reason: "Amy and Jay 係複數，be 動詞用 are；should 後面接原形動詞 help；主詞 they 同受詞係同一群人，用複數反身代名詞 themselves。"
   },
   {
     studyId: "pronouns",
     challengeOnly: true,
     type: "correction",
-    question: `改錯：<span class="wrong-sentence">Tom and Jay play football, but they is tired and teach themself.</span> → 輸入正確句子`,
-    answer: "Tom and Jay play football, but they are tired and teach themselves",
-    sentenceCn: "Tom 和 Jay 踢足球，但他們很累並自學。",
+    question: `改錯：<span class="wrong-sentence">The cats is very cute, and Tom and I wants to help they drink their water.</span> → 輸入正確句子`,
+    answer: "The cats are very cute, and Tom and I want to help them drink their water",
+    sentenceCn: "這些貓很可愛，而 Tom 和我想要幫牠們喝水。",
     words: [],
-    reason: "they 係複數，be 動詞用 are；反身代名詞用 themselves。"
+    reason: "The cats 係複數，be 動詞用 are；Tom and I 係複數，動詞用原形 want；動詞 help 後面用受格代名詞 them。"
   },
   {
-    studyId: "reflexive",
+    studyId: "modal1",
     challengeOnly: true,
     type: "correction",
-    question: `改錯：<span class="wrong-sentence">She look at she in the mirror, and she are very happy.</span> → 輸入正確句子`,
-    answer: "She looks at herself in the mirror, and she is very happy",
-    sentenceCn: "她看著鏡中的自己，而且她非常開心。",
+    question: `改錯：<span class="wrong-sentence">Don't is lazy, and you should are quiet because your teacher can gets angry with we.</span> → 輸入正確句子`,
+    answer: "Don't be lazy, and you should be quiet because your teacher can get angry with us",
+    sentenceCn: "不要懶惰，而且你應該保持安靜，因為你的老師可能會對我們生氣。",
     words: [],
-    reason: "主詞 She 係第三人稱單數，look 要加 -s 變成 looks；主詞同受詞同一人，用反身代名詞 herself；She 配 is。"
-  },
-  {
-    studyId: "verbS2",
-    challengeOnly: true,
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">The cats drinks its water, and they is cute.</span> → 輸入正確句子`,
-    answer: "The cats drink their water, and they are cute",
-    sentenceCn: "這些貓喝牠們的水，而且牠們很可愛。",
-    words: [],
-    reason: "cats 係複數名詞，動詞用原形 drink；對應所有格形容詞係 their；they 配 are。"
+    reason: "否定祈使句用 Don't be；should 後面接原形 be；can 後面接原形 get；介詞 with 後面用受格 us。"
   },
   {
     studyId: "possessive",
     challengeOnly: true,
     type: "correction",
-    question: `改錯：<span class="wrong-sentence">Tom and I washes our car, and we enjoys ourself.</span> → 輸入正確句子`,
-    answer: "Tom and I wash our car, and we enjoy ourselves",
-    sentenceCn: "Tom 和我洗我們的車，而且我們享受我們自己（玩得很開心）。",
+    question: `改錯：<span class="wrong-sentence">Tom and I is happy because we can cleans our room by ourself, and Tom and Jay should helps themself clean their room.</span> → 輸入正確句子`,
+    answer: "Tom and I are happy because we can clean our room by ourselves, and Tom and Jay should help themselves clean their room",
+    sentenceCn: "Tom 和我很開心，因為我們可以自己打掃我們的房間；而 Tom 和 Jay 應該自己幫自己打掃他們的房間。",
     words: [],
-    reason: "Tom and I 係複數主詞，wash 用原形；we 配原形 enjoy；反身代名詞用 ourselves。"
-  },
-  {
-    studyId: "modal2",
-    challengeOnly: true,
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">He can plays football, and his sister can swims.</span> → 輸入正確句子`,
-    answer: "He can play football, and his sister can swim",
-    sentenceCn: "他會踢足球，而他的姐姐／妹妹會游泳。",
-    words: [],
-    reason: "情態助動詞 can 後面必須接原形動詞 play、swim，唔可以加 -s。"
+    reason: "Tom and I 係複數，be 動詞用 are；can 後面接原形 clean；we 嘅複數反身代名詞係 ourselves；should 後面接原形 help；they 嘅複數反身代名詞係 themselves。"
   }
 ];
