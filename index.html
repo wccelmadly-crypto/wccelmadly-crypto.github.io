@@ -68,6 +68,7 @@
     #submitBtn { background: #4CAF50; color: white; }
     #clearBtn { background: #555; color: white; }
     #prevBtn { background: #607D8B; color: white; }
+    #backToKnowledgeBtn { background: #8e44ad; color: white; }
     #nextBtn { background: #2196F3; color: white; display: none; }
     #feedback { margin-top: 20px; font-size: 1.2em; font-weight: bold; text-align: center; min-height: 30px; line-height: 1.4; }
     .correct-text { color: #4CAF50; }
@@ -136,6 +137,7 @@
     <canvas id="pad"></canvas>
     <div class="buttons">
       <button class="action-btn" id="prevBtn">⬅ 上一題</button>
+      <button class="action-btn" id="backToKnowledgeBtn" style="display:none;">⬅ 返回知識點</button>
       <button class="action-btn" id="clearBtn">清除重寫</button>
       <button class="action-btn" id="submitBtn">提交答案</button>
       <button class="action-btn" id="nextBtn">下一題 ➔</button>
@@ -267,6 +269,19 @@
         q = currentPracticeList[currentPracticeIndex];
         document.getElementById('practiceHeader').textContent =
           `練習（${q.type === 'correction' ? '改錯' : '填空'}）：第 ${currentPracticeIndex + 1} / ${currentPracticeList.length} 題`;
+      }
+
+      const prevBtnEl = document.getElementById('prevBtn');
+      const backToKnowledgeBtnEl = document.getElementById('backToKnowledgeBtn');
+      if (isChallengeMode) {
+        prevBtnEl.textContent = '⬅ 上一題';
+        backToKnowledgeBtnEl.style.display = 'none';
+      } else if (currentPracticeIndex === 0) {
+        prevBtnEl.textContent = '⬅ 返回知識點';
+        backToKnowledgeBtnEl.style.display = 'none';
+      } else {
+        prevBtnEl.textContent = '⬅ 上一題';
+        backToKnowledgeBtnEl.style.display = 'inline-block';
       }
 
       currentQuestionType = q.type;
