@@ -122,37 +122,6 @@ const questionBank = [
     ],
     reason: "模板 B：We（主詞）+ eat（動詞）+ apples（受詞），所以係 We eat apples。"
   },
-  {
-    studyId: "templateB",
-    type: "fill",
-    question: `He drinks <span class="blank">___</span>.`,
-    answer: "tea",
-    sentenceCn: "他喝茶。",
-    options: [
-      { word: "tea", pos: "名詞 n." },
-      { word: "drinks", pos: "動詞 v." },
-      { word: "hot", pos: "形容詞 adj." }
-    ],
-    words: [
-      { word: "He", pos: "pron. 代名詞", cn: "他" },
-      { word: "drinks", pos: "v. 動詞", cn: "喝" },
-      { word: "___", pos: "" }
-    ],
-    reason: "模板 B：drinks 係動詞，後面要放名詞（受詞）。tea（茶）係名詞，所以填 tea。"
-  },
-  {
-    studyId: "templateB",
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">football plays Tom.</span> → 輸入正確句子`,
-    answer: "Tom plays football",
-    sentenceCn: "Tom 踢足球。",
-    words: [
-      { word: "football", pos: "n. 名詞", cn: "足球" },
-      { word: "plays", pos: "v. 動詞", cn: "玩" },
-      { word: "Tom", pos: "n. 名詞", cn: "Tom（人名）" }
-    ],
-    reason: "模板 B：Tom（主詞）+ plays（動詞）+ football（受詞），所以係 Tom plays football。"
-  },
 
   // ===== templateC: pron./n. + v. + adj. =====
   {
@@ -216,38 +185,6 @@ const questionBank = [
       { word: "dogs", pos: "n. 名詞", cn: "狗" }
     ],
     reason: "模板 C：Dogs（主詞）+ are（be 動詞）+ happy（形容詞），所以係 Dogs are happy。"
-  },
-  {
-    studyId: "templateC",
-    type: "fill",
-    question: `The car is <span class="blank">___</span>.`,
-    answer: "red",
-    sentenceCn: "這輛車是紅色的。",
-    options: [
-      { word: "red", pos: "形容詞 adj." },
-      { word: "car", pos: "名詞 n." },
-      { word: "is", pos: "動詞 v." }
-    ],
-    words: [
-      { word: "The", pos: "art. 冠詞", cn: "這個" },
-      { word: "car", pos: "n. 名詞", cn: "車" },
-      { word: "is", pos: "v. 動詞", cn: "是" },
-      { word: "___", pos: "" }
-    ],
-    reason: "模板 C：is 係 be 動詞，後面要放形容詞。red（紅色）係形容詞，所以填 red。"
-  },
-  {
-    studyId: "templateC",
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">tall is Tom.</span> → 輸入正確句子`,
-    answer: "Tom is tall",
-    sentenceCn: "Tom 很高。",
-    words: [
-      { word: "tall", pos: "adj. 形容詞", cn: "高" },
-      { word: "is", pos: "v. 動詞", cn: "是" },
-      { word: "Tom", pos: "n. 名詞", cn: "Tom（人名）" }
-    ],
-    reason: "模板 C：Tom（主詞）+ is（be 動詞）+ tall（形容詞），所以係 Tom is tall。"
   },
 
   // ===== evo1: pron. + v. + adv. =====
