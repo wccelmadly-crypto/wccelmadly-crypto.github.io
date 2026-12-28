@@ -352,20 +352,24 @@ function uniqueOptions(list, correct) {
       out.push(item);
     }
   }
-  while (out.length < 3) {
-    const extra = MIX_POOL[out.length % MIX_POOL.length];
-    if (!seen.has(extra.word.toLowerCase())) {
-      seen.add(extra.word.toLowerCase());
+  let mi = 0;
+  while (out.length < 3 && mi < MIX_POOL.length * 2) {
+    const extra = MIX_POOL[mi % MIX_POOL.length];
+    mi++;
+    const key = extra.word.toLowerCase();
+    if (!seen.has(key) && key !== correct.word.toLowerCase()) {
+      seen.add(key);
       out.push(extra);
     }
   }
   return shuffle(out);
 }
 
-function makeOptions(word, studyId) {
+function makeOptions(word, studyId, tag) {
   const correct = { word: word.text, pos: word.pos };
   const text = word.text;
   const lower = text.toLowerCase();
+  const other = (tag && tag.wrongWord) ? tag.wrongWord : null;
 
   if (studyId === "beVerb1") {
     return shuffle([
@@ -393,11 +397,10 @@ function makeOptions(word, studyId) {
         { word: "must", pos: "aux. v. 情態助動詞" }
       ]);
     }
-    const other = word.wrong || text;
-    const base = text.toLowerCase().endsWith("s") ? other : text;
+    const base = lower.endsWith("s") && other ? other : text;
     const ingMap = { run: "running", swim: "swimming", sit: "sitting", stop: "stopping" };
     const ing = ingMap[base.toLowerCase()] || (base + "ing");
-    return uniqueOptions([correct, { word: other, pos: "動詞 v." }, { word: ing, pos: "動詞 v." }], correct);
+    return uniqueOptions([correct, { word: other || (base + "s"), pos: "動詞 v." }, { word: ing, pos: "動詞 v." }], correct);
   }
 
   if (studyId === "verbS1" || studyId === "verbS2") {
@@ -408,39 +411,37 @@ function makeOptions(word, studyId) {
         { word: "are", pos: "動詞 v." }
       ]);
     }
-    const other = word.wrong || text;
-    let base = text;
-    if (lower.endsWith("s")) base = other;
+    const base = lower.endsWith("s") && other ? other : text;
     const ingMap = { run: "running", swim: "swimming", sit: "sitting", stop: "stopping" };
     const ing = ingMap[base.toLowerCase()] || (base + "ing");
-    return uniqueOptions([correct, { word: other, pos: "動詞 v." }, { word: ing, pos: "動詞 v." }], correct);
+    return uniqueOptions([correct, { word: other || (base + "s"), pos: "動詞 v." }, { word: ing, pos: "動詞 v." }], correct);
   }
 
   if (studyId === "possessive") {
     const map = {
       my: ["I", "me"], your: ["you", "you"], his: ["he", "him"],
-      her: ["she", "her"], its: ["it", "it"], our: ["we", "us"], their: ["they", "them"]
+      her: ["she", "hers"], its: ["it", "it's"], our: ["we", "us"], their: ["they", "them"]
     };
     const pair = map[lower] || ["he", "him"];
-    return shuffle([
+    return uniqueOptions([
       correct,
       { word: pair[0], pos: "代名詞 pron." },
       { word: pair[1], pos: "代名詞 pron." }
-    ]);
+    ], correct);
   }
 
   if (studyId === "pronouns") {
     const map = {
-      he: ["him", "his"], she: ["her", "her"], it: ["its", "it"],
+      he: ["him", "his"], she: ["her", "hers"], it: ["its", "it"],
       we: ["us", "our"], they: ["them", "their"], them: ["they", "their"],
-      her: ["she", "her"], us: ["we", "our"]
+      her: ["she", "hers"], us: ["we", "our"]
     };
     const pair = map[lower] || ["he", "him"];
-    return shuffle([
+    return uniqueOptions([
       correct,
       { word: pair[0], pos: "代名詞 pron." },
       { word: pair[1], pos: "代名詞 pron." }
-    ]);
+    ], correct);
   }
 
   if (studyId === "reflexive") {
@@ -449,14 +450,13 @@ function makeOptions(word, studyId) {
       herself: ["her", "she"], itself: ["it", "it"], ourselves: ["us", "we"], themselves: ["them", "they"]
     };
     const pair = map[lower] || ["them", "they"];
-    return shuffle([
+    return uniqueOptions([
       correct,
       { word: pair[0], pos: "代名詞 pron." },
       { word: pair[1], pos: "代名詞 pron." }
-    ]);
+    ], correct);
   }
 
-  // 結構 / 詞性題：混合詞性
   const candidates = MIX_POOL.filter(p => p.pos !== word.pos && p.word.toLowerCase() !== lower);
   const d1 = candidates[0] || MIX_POOL[0];
   const d2 = candidates.find(c => c.pos !== d1.pos) || candidates[1] || MIX_POOL[1];
@@ -472,7 +472,6 @@ function buildQuestionBank() {
         w.tags.forEach(tag => {
           const studyId = tag.studyId;
 
-          // ---- 填空題 ----
           const fillQuestion = sentence.words.map((word, i) =>
             i === idx ? '<span class="blank">___</span>' : word.text
           ).join(' ');
@@ -489,12 +488,11 @@ function buildQuestionBank() {
             question: fillQuestion,
             answer: w.text,
             sentenceCn: sentence.cn,
-            options: makeOptions(w, studyId),
+            options: makeOptions(w, studyId, tag),
             words: fillWords,
             reason: tag.reason
           });
 
-          // ---- 改錯題 ----
           let wrongSentence = null;
           let correctionWords = [];
 
@@ -508,16 +506,19 @@ function buildQuestionBank() {
                 .join(' ')
                 .replace(/\s+/g, ' ')
                 .trim();
+              correctionWords = sentence.words
+                .filter((_, i) => i !== idx)
+                .map(word => ({ word: word.text, pos: word.pos, cn: word.cn }));
             } else {
               wrongSentence = sentence.words
                 .map((word, i) => i === idx ? tag.wrongWord : word.text)
                 .join(' ');
+              correctionWords = sentence.words.map((word, i) =>
+                i === idx
+                  ? { word: tag.wrongWord, pos: word.pos, cn: word.cn }
+                  : { word: word.text, pos: word.pos, cn: word.cn }
+              );
             }
-            correctionWords = sentence.words.map((word, i) =>
-              i === idx
-                ? { word: tag.wrongWord || "", pos: word.pos, cn: word.cn }
-                : { word: word.text, pos: word.pos, cn: word.cn }
-            );
           }
 
           if (wrongSentence) {
