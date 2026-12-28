@@ -179,6 +179,7 @@
     const showInfoBtn = document.getElementById('showInfoBtn');
     const learnBackBtn = document.getElementById('learnBackBtn');
     const nextKnowledgeBtn = document.getElementById('nextKnowledgeBtn');
+    const goPracticeBtn = document.getElementById('goPracticeBtn');
 
     const coverSection = document.getElementById('coverSection');
     const learnSection = document.getElementById('learnSection');
@@ -187,7 +188,6 @@
 
     const startBtn = document.getElementById('startBtn');
     const skipChallengeBtn = document.getElementById('skipChallengeBtn');
-    const goPracticeBtn = document.getElementById('goPracticeBtn');
     const challengeBtnFinal = document.getElementById('challengeBtnFinal');
     const retryBtn = document.getElementById('retryBtn');
 
@@ -206,6 +206,14 @@
     let lastX = 0, lastY = 0;
     let points = [];
     let currentQuestionType = 'fill';
+
+    function findNextStudyWithPractice(startIndex) {
+      for (let i = startIndex; i < studyPoints.length; i++) {
+        const practices = questionBank.filter(q => q.studyId === studyPoints[i].id && !q.challengeOnly);
+        if (practices.length > 0) return i;
+      }
+      return -1;
+    }
 
     startBtn.addEventListener('click', () => {
       coverSection.style.display = 'none';
@@ -290,18 +298,21 @@
     });
 
     goPracticeBtn.addEventListener('click', () => {
-      const k = studyPoints[currentStudyIndex];
-      const practices = questionBank.filter(q => q.studyId === k.id && !q.challengeOnly);
+      let k = studyPoints[currentStudyIndex];
+      let practices = questionBank.filter(q => q.studyId === k.id && !q.challengeOnly);
+
       if (practices.length === 0) {
-        if (currentStudyIndex < studyPoints.length - 1) {
-          currentStudyIndex++;
-          loadKnowledge();
-        } else {
+        const nextIdx = findNextStudyWithPractice(currentStudyIndex + 1);
+        if (nextIdx === -1) {
           learnSection.style.display = 'none';
           finishSection.style.display = 'block';
+          return;
         }
-        return;
+        currentStudyIndex = nextIdx;
+        k = studyPoints[currentStudyIndex];
+        practices = questionBank.filter(q => q.studyId === k.id && !q.challengeOnly);
       }
+
       currentPracticeList = practices;
       currentPracticeIndex = 0;
       isChallengeMode = false;
@@ -633,8 +644,9 @@
           currentPracticeIndex++;
           loadPractice();
         } else {
-          if (currentStudyIndex < studyPoints.length - 1) {
-            currentStudyIndex++;
+          const nextIdx = findNextStudyWithPractice(currentStudyIndex + 1);
+          if (nextIdx !== -1) {
+            currentStudyIndex = nextIdx;
             practiceSection.style.display = 'none';
             learnSection.style.display = 'block';
             loadKnowledge();
