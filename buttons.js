@@ -11,6 +11,7 @@
   const showInfoBtnEl = document.getElementById('showInfoBtn');
   const challengeBtnFinalEl = document.getElementById('challengeBtnFinal');
   const retryBtnEl = document.getElementById('retryBtn');
+  const backToKnowledgeBtnEl = document.getElementById('backToKnowledgeBtn');
 
   startBtnEl.addEventListener('click', () => {
     coverSection.style.display = 'none';
@@ -95,6 +96,12 @@
         loadKnowledge();
       }
     }
+  });
+
+  backToKnowledgeBtnEl.addEventListener('click', () => {
+    practiceSection.style.display = 'none';
+    learnSection.style.display = 'block';
+    loadKnowledge();
   });
 
   showInfoBtnEl.addEventListener('click', () => {
