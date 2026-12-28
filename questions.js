@@ -25,7 +25,7 @@ const sentenceGroups = [
             { studyId: "verbS1", wrongWord: "run", reason: "主詞 She 係第三人稱單數，動詞要加 -s：runs。" }
           ]},
           { text: "quickly", pos: "adv. 副詞", cn: "快速地", tags: [
-            { studyId: "evo1", noCorrection: true, reason: "動詞 runs 後面要放副詞 quickly 修飾動作。" }
+            { studyId: "evo1", wrongSentence: "Runs quickly she", reason: "pron. + v. + adv.：She（代名詞，主詞）要放句首，runs（動詞）放後面，quickly（副詞）修飾動詞放最後，所以係 She runs quickly。" }
           ]}
         ]
       },
@@ -463,6 +463,18 @@ function makeOptions(word, studyId, tag) {
   return shuffle([correct, d1, d2]);
 }
 
+function wordsFromWrongSentence(wrongSentence) {
+  return wrongSentence.split(/\s+/).filter(Boolean).map(tok => {
+    const clean = tok.replace(/[.,!?;:。！？；：]/g, '');
+    const entry = (typeof DICT !== 'undefined' && DICT[clean.toLowerCase()]) ? DICT[clean.toLowerCase()] : null;
+    return {
+      word: tok,
+      pos: entry ? entry[0] : '',
+      cn: entry ? entry[1] : ''
+    };
+  });
+}
+
 function buildQuestionBank() {
   const bank = [];
   sentenceGroups.forEach(group => {
@@ -493,13 +505,12 @@ function buildQuestionBank() {
             reason: tag.reason
           });
 
-          if (tag.noCorrection) return;
-
           let wrongSentence = null;
           let correctionWords = [];
 
           if (tag.wrongSentence) {
             wrongSentence = tag.wrongSentence;
+            correctionWords = wordsFromWrongSentence(wrongSentence);
           } else if (tag.wrongWord !== undefined) {
             if (tag.wrongWord === "") {
               wrongSentence = sentence.words
