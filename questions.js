@@ -58,35 +58,6 @@ const questionBank = [
     ],
     reason: "模板 A：She（主詞）放句首，runs（動詞）放後面，所以係 She runs。"
   },
-  {
-    studyId: "templateA",
-    type: "fill",
-    question: `He <span class="blank">___</span>.`,
-    answer: "plays",
-    sentenceCn: "他玩。",
-    options: [
-      { word: "plays", pos: "動詞 v." },
-      { word: "good", pos: "形容詞 adj." },
-      { word: "book", pos: "名詞 n." }
-    ],
-    words: [
-      { word: "He", pos: "pron. 代名詞", cn: "他" },
-      { word: "___", pos: "" }
-    ],
-    reason: "模板 A：He 係代名詞（主詞），後面要放動詞。plays（玩）係動詞，所以填 plays。"
-  },
-  {
-    studyId: "templateA",
-    type: "correction",
-    question: `改錯：<span class="wrong-sentence">read They.</span> → 輸入正確句子`,
-    answer: "They read",
-    sentenceCn: "他們閱讀。",
-    words: [
-      { word: "read", pos: "v. 動詞", cn: "閱讀" },
-      { word: "They", pos: "pron. 代名詞", cn: "他們" }
-    ],
-    reason: "模板 A：They（主詞）放句首，read（動詞）放後面，所以係 They read。"
-  },
 
   // ===== templateB: pron./n. + v. + n. =====
   {
