@@ -25,7 +25,7 @@ const sentenceGroups = [
             { studyId: "verbS1", wrongWord: "run", reason: "主詞 She 係第三人稱單數，動詞要加 -s：runs。" }
           ]},
           { text: "quickly", pos: "adv. 副詞", cn: "快速地", tags: [
-            { studyId: "evo1", wrongWord: "quick", reason: "動詞 runs 後面要用副詞 quickly 修飾動作，quick 係形容詞。" }
+            { studyId: "evo1", noCorrection: true, reason: "動詞 runs 後面要放副詞 quickly 修飾動作。" }
           ]}
         ]
       },
@@ -492,6 +492,8 @@ function buildQuestionBank() {
             words: fillWords,
             reason: tag.reason
           });
+
+          if (tag.noCorrection) return;
 
           let wrongSentence = null;
           let correctionWords = [];
