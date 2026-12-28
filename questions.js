@@ -62,7 +62,7 @@ const sentenceGroups = [
           { text: "I", pos: "pron. 代名詞", cn: "我" },
           { text: "have", pos: "動詞 v.", cn: "有" },
           { text: "a", pos: "art. 冠詞", cn: "一個", tags: [
-            { studyId: "evo3", wrongWord: "an", reason: "bag 係單數名詞，前面要放冠詞 a；an 用喺元音開頭字之前。" }
+            { studyId: "evo3", wrongSentence: "I have bag a", reason: "pron. + v. + art. + n.：冠詞 a 要放喺名詞 bag 前面，所以係 I have a bag。" }
           ]},
           { text: "bag", pos: "名詞 n.", cn: "袋" }
         ]
@@ -129,7 +129,7 @@ const sentenceGroups = [
           { text: "Tom", pos: "名詞 n.", cn: "Tom（人名）" },
           { text: "lives", pos: "動詞 v.", cn: "居住" },
           { text: "in", pos: "prep. 介詞", cn: "在……裡面", tags: [
-            { studyId: "evo2", wrongWord: "", reason: "live 後面要加介詞 in 再接地點：Tom lives in Hong Kong。" }
+            { studyId: "evo2", wrongSentence: "Tom lives Hong Kong in", reason: "n. + v. + prep. + n.：介詞 in 要放喺地點名詞 Hong Kong 前面，所以係 Tom lives in Hong Kong。" }
           ]},
           { text: "Hong Kong", pos: "名詞 n.", cn: "香港" }
         ]
@@ -169,7 +169,7 @@ const sentenceGroups = [
         words: [
           { text: "John", pos: "名詞 n.", cn: "John（人名）" },
           { text: "and", pos: "conj. 連接詞", cn: "和", tags: [
-            { studyId: "evo5", wrongWord: "but", reason: "兩個名詞之間要用連接詞 and 連接：John and Amy。" }
+            { studyId: "evo5", wrongSentence: "John and Amy games play", reason: "n. + conj. + n. + v. + n.：動詞 play 要放喺主詞（John and Amy）後面、受詞 games 前面，所以係 John and Amy play games。" }
           ]},
           { text: "Amy", pos: "名詞 n.", cn: "Amy（人名）" },
           { text: "play", pos: "動詞 v.", cn: "玩" },
@@ -312,6 +312,93 @@ const sentenceGroups = [
         ]
       }
     ]
+  },
+  {
+    id: "group9",
+    sentences: [
+      {
+        cn: "我打電話給他。",
+        words: [
+          { text: "I", pos: "pron. 代名詞", cn: "我", tags: [
+            { studyId: "pronouns", onlyFill: true, reason: "主詞要用主格代名詞 I。" }
+          ]},
+          { text: "call", pos: "動詞 v.", cn: "打電話" },
+          { text: "him", pos: "pron. 代名詞", cn: "他（受詞）", tags: [
+            { studyId: "pronouns", onlyCorrection: true, wrongWord: "he", reason: "動詞 call 後面係受詞，要用受格代名詞 him。" }
+          ]}
+        ]
+      },
+      {
+        cn: "她愛我。",
+        words: [
+          { text: "She", pos: "pron. 代名詞", cn: "她", tags: [
+            { studyId: "pronouns", onlyFill: true, reason: "主詞要用主格代名詞 She。" }
+          ]},
+          { text: "loves", pos: "動詞 v.", cn: "愛" },
+          { text: "me", pos: "pron. 代名詞", cn: "我（受詞）", tags: [
+            { studyId: "pronouns", onlyCorrection: true, wrongWord: "I", reason: "動詞 loves 後面係受詞，要用受格代名詞 me。" }
+          ]}
+        ]
+      },
+      {
+        cn: "你愛它。",
+        words: [
+          { text: "You", pos: "pron. 代名詞", cn: "你", tags: [
+            { studyId: "pronouns", onlyFill: true, reason: "主詞用代名詞 You。" }
+          ]},
+          { text: "love", pos: "動詞 v.", cn: "愛" },
+          { text: "it", pos: "pron. 代名詞", cn: "它（受詞）", tags: [
+            { studyId: "pronouns", onlyCorrection: true, wrongWord: "they", reason: "單數物品做受詞用 it。" }
+          ]}
+        ]
+      },
+      {
+        cn: "他喜歡她。",
+        words: [
+          { text: "He", pos: "pron. 代名詞", cn: "他", tags: [
+            { studyId: "pronouns", onlyFill: true, reason: "主詞要用主格代名詞 He。" }
+          ]},
+          { text: "likes", pos: "動詞 v.", cn: "喜歡" },
+          { text: "her", pos: "pron. 代名詞", cn: "她（受詞）", tags: [
+            { studyId: "pronouns", onlyCorrection: true, wrongWord: "she", reason: "動詞 likes 後面係受詞，要用受格代名詞 her。" }
+          ]}
+        ]
+      },
+      {
+        cn: "我們認識他們。",
+        words: [
+          { text: "We", pos: "pron. 代名詞", cn: "我們", tags: [
+            { studyId: "pronouns", onlyFill: true, reason: "主詞要用主格代名詞 We。" }
+          ]},
+          { text: "know", pos: "動詞 v.", cn: "認識" },
+          { text: "them", pos: "pron. 代名詞", cn: "他們（受詞）", tags: [
+            { studyId: "pronouns", onlyCorrection: true, wrongWord: "they", reason: "動詞 know 後面係受詞，要用受格代名詞 them。" }
+          ]}
+        ]
+      },
+      {
+        cn: "他們幫助我們。",
+        words: [
+          { text: "They", pos: "pron. 代名詞", cn: "他們", tags: [
+            { studyId: "pronouns", onlyFill: true, reason: "主詞要用主格代名詞 They。" }
+          ]},
+          { text: "help", pos: "動詞 v.", cn: "幫助" },
+          { text: "us", pos: "pron. 代名詞", cn: "我們（受詞）", tags: [
+            { studyId: "pronouns", onlyCorrection: true, wrongWord: "we", reason: "動詞 help 後面係受詞，要用受格代名詞 us。" }
+          ]}
+        ]
+      },
+      {
+        cn: "牠很可愛。",
+        words: [
+          { text: "It", pos: "pron. 代名詞", cn: "牠", tags: [
+            { studyId: "pronouns", onlyFill: true, reason: "單數動物做主詞用 It。" }
+          ]},
+          { text: "is", pos: "動詞 v.", cn: "是" },
+          { text: "cute", pos: "形容詞 adj.", cn: "可愛" }
+        ]
+      }
+    ]
   }
 ];
 
@@ -340,6 +427,12 @@ function shuffle(arr) {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
+}
+
+function optByWord(w) {
+  const clean = String(w).replace(/[.,!?;:。！？；：]/g, '');
+  const entry = (typeof DICT !== 'undefined' && DICT[clean.toLowerCase()]) ? DICT[clean.toLowerCase()] : null;
+  return { word: w, pos: entry ? entry[0] : "代名詞 pron." };
 }
 
 function uniqueOptions(list, correct) {
@@ -425,22 +518,31 @@ function makeOptions(word, studyId, tag) {
     const pair = map[lower] || ["he", "him"];
     return uniqueOptions([
       correct,
-      { word: pair[0], pos: "代名詞 pron." },
-      { word: pair[1], pos: "代名詞 pron." }
+      optByWord(pair[0]),
+      optByWord(pair[1])
     ], correct);
   }
 
   if (studyId === "pronouns") {
     const map = {
-      he: ["him", "his"], she: ["her", "hers"], it: ["its", "it"],
-      we: ["us", "our"], they: ["them", "their"], them: ["they", "their"],
-      her: ["she", "hers"], us: ["we", "our"]
+      i: ["me", "my"],
+      me: ["I", "my"],
+      you: ["your", "yourself"],
+      he: ["him", "his"],
+      him: ["he", "his"],
+      she: ["her", "he"],
+      her: ["she", "he"],
+      it: ["its", "they"],
+      we: ["us", "our"],
+      us: ["we", "our"],
+      they: ["them", "their"],
+      them: ["they", "their"]
     };
     const pair = map[lower] || ["he", "him"];
     return uniqueOptions([
       correct,
-      { word: pair[0], pos: "代名詞 pron." },
-      { word: pair[1], pos: "代名詞 pron." }
+      optByWord(pair[0]),
+      optByWord(pair[1])
     ], correct);
   }
 
@@ -452,8 +554,8 @@ function makeOptions(word, studyId, tag) {
     const pair = map[lower] || ["them", "they"];
     return uniqueOptions([
       correct,
-      { word: pair[0], pos: "代名詞 pron." },
-      { word: pair[1], pos: "代名詞 pron." }
+      optByWord(pair[0]),
+      optByWord(pair[1])
     ], correct);
   }
 
@@ -464,15 +566,7 @@ function makeOptions(word, studyId, tag) {
 }
 
 function wordsFromWrongSentence(wrongSentence) {
-  return wrongSentence.split(/\s+/).filter(Boolean).map(tok => {
-    const clean = tok.replace(/[.,!?;:。！？；：]/g, '');
-    const entry = (typeof DICT !== 'undefined' && DICT[clean.toLowerCase()]) ? DICT[clean.toLowerCase()] : null;
-    return {
-      word: tok,
-      pos: entry ? entry[0] : '',
-      cn: entry ? entry[1] : ''
-    };
-  });
+  return wrongSentence.split(/\s+/).filter(Boolean).map(tok => optByWord(tok));
 }
 
 function buildQuestionBank() {
@@ -484,66 +578,71 @@ function buildQuestionBank() {
         w.tags.forEach(tag => {
           const studyId = tag.studyId;
 
-          const fillQuestion = sentence.words.map((word, i) =>
-            i === idx ? '<span class="blank">___</span>' : word.text
-          ).join(' ');
+          if (!tag.onlyCorrection) {
+            const fillQuestion = sentence.words.map((word, i) =>
+              i === idx ? '<span class="blank">___</span>' : word.text
+            ).join(' ');
 
-          const fillWords = sentence.words.map((word, i) =>
-            i === idx
-              ? { word: "___", pos: "" }
-              : { word: word.text, pos: word.pos, cn: word.cn }
-          );
+            const fillWords = sentence.words.map((word, i) =>
+              i === idx
+                ? { word: "___", pos: "" }
+                : { word: word.text, pos: word.pos, cn: word.cn }
+            );
 
-          bank.push({
-            studyId,
-            type: "fill",
-            question: fillQuestion,
-            answer: w.text,
-            sentenceCn: sentence.cn,
-            options: makeOptions(w, studyId, tag),
-            words: fillWords,
-            reason: tag.reason
-          });
-
-          let wrongSentence = null;
-          let correctionWords = [];
-
-          if (tag.wrongSentence) {
-            wrongSentence = tag.wrongSentence;
-            correctionWords = wordsFromWrongSentence(wrongSentence);
-          } else if (tag.wrongWord !== undefined) {
-            if (tag.wrongWord === "") {
-              wrongSentence = sentence.words
-                .filter((_, i) => i !== idx)
-                .map(word => word.text)
-                .join(' ')
-                .replace(/\s+/g, ' ')
-                .trim();
-              correctionWords = sentence.words
-                .filter((_, i) => i !== idx)
-                .map(word => ({ word: word.text, pos: word.pos, cn: word.cn }));
-            } else {
-              wrongSentence = sentence.words
-                .map((word, i) => i === idx ? tag.wrongWord : word.text)
-                .join(' ');
-              correctionWords = sentence.words.map((word, i) =>
-                i === idx
-                  ? { word: tag.wrongWord, pos: word.pos, cn: word.cn }
-                  : { word: word.text, pos: word.pos, cn: word.cn }
-              );
-            }
-          }
-
-          if (wrongSentence) {
             bank.push({
               studyId,
-              type: "correction",
-              question: `修改語法錯誤（輸入完整正確句子）：<br><span class="wrong-sentence">${wrongSentence}</span>`,
-              answer: sentence.words.map(word => word.text).join(' '),
+              type: "fill",
+              question: fillQuestion,
+              answer: w.text,
               sentenceCn: sentence.cn,
-              words: correctionWords,
+              options: makeOptions(w, studyId, tag),
+              words: fillWords,
               reason: tag.reason
             });
+          }
+
+          if (!tag.onlyFill) {
+            let wrongSentence = null;
+            let correctionWords = [];
+
+            if (tag.wrongSentence) {
+              wrongSentence = tag.wrongSentence;
+              correctionWords = wordsFromWrongSentence(wrongSentence);
+            } else if (tag.wrongWord !== undefined) {
+              if (tag.wrongWord === "") {
+                wrongSentence = sentence.words
+                  .filter((_, i) => i !== idx)
+                  .map(word => word.text)
+                  .join(' ')
+                  .replace(/\s+/g, ' ')
+                  .trim();
+                correctionWords = sentence.words
+                  .filter((_, i) => i !== idx)
+                  .map(word => ({ word: word.text, pos: word.pos, cn: word.cn }));
+              } else {
+                wrongSentence = sentence.words
+                  .map((word, i) => i === idx ? tag.wrongWord : word.text)
+                  .join(' ');
+                const wrongInfo = optByWord(tag.wrongWord);
+                correctionWords = sentence.words.map((word, i) =>
+                  i === idx
+                    ? { word: tag.wrongWord, pos: wrongInfo.pos, cn: wrongInfo.cn }
+                    : { word: word.text, pos: word.pos, cn: word.cn }
+                );
+              }
+            }
+
+            if (wrongSentence) {
+              bank.push({
+                studyId,
+                type: "correction",
+                question: `修改語法錯誤（輸入完整正確句子）：<br><span class="wrong-sentence">${wrongSentence}</span>`,
+                answer: sentence.words.map(word => word.text).join(' '),
+                sentenceCn: sentence.cn,
+                words: correctionWords,
+                reason: tag.reason
+              });
+            }
           }
         });
       });
