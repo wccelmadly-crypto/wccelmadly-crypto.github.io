@@ -1,1 +1,197 @@
+(function () {
+  const startBtnEl = document.getElementById('startBtn');
+  const skipChallengeBtnEl = document.getElementById('skipChallengeBtn');
+  const learnBackBtnEl = document.getElementById('learnBackBtn');
+  const nextKnowledgeBtnEl = document.getElementById('nextKnowledgeBtn');
+  const goPracticeBtnEl = document.getElementById('goPracticeBtn');
+  const prevBtnEl = document.getElementById('prevBtn');
+  const nextBtnEl = document.getElementById('nextBtn');
+  const clearBtnEl = document.getElementById('clearBtn');
+  const submitBtnEl = document.getElementById('submitBtn');
+  const showInfoBtnEl = document.getElementById('showInfoBtn');
+  const challengeBtnFinalEl = document.getElementById('challengeBtnFinal');
+  const retryBtnEl = document.getElementById('retryBtn');
 
+  startBtnEl.addEventListener('click', () => {
+    coverSection.style.display = 'none';
+    learnSection.style.display = 'block';
+    currentStudyIndex = 0;
+    loadKnowledge();
+  });
+
+  learnBackBtnEl.addEventListener('click', () => {
+    const k = studyPoints[currentStudyIndex];
+    if (k && k.contentPage2 && currentPage === 2) {
+      currentPage = 1;
+      renderKnowledgePage();
+    } else if (currentStudyIndex > 0) {
+      currentStudyIndex--;
+      loadKnowledge();
+    } else {
+      learnSection.style.display = 'none';
+      coverSection.style.display = 'flex';
+    }
+  });
+
+  nextKnowledgeBtnEl.addEventListener('click', () => {
+    if (currentStudyIndex < studyPoints.length - 1) {
+      currentStudyIndex++;
+      loadKnowledge();
+    } else {
+      learnSection.style.display = 'none';
+      finishSection.style.display = 'block';
+    }
+  });
+
+  goPracticeBtnEl.addEventListener('click', () => {
+    let k = studyPoints[currentStudyIndex];
+    let practices = questionBank.filter(q => q.studyId === k.id && !q.challengeOnly);
+
+    if (practices.length === 0) {
+      const nextIdx = findNextStudyWithPractice(currentStudyIndex + 1);
+      if (nextIdx === -1) {
+        learnSection.style.display = 'none';
+        finishSection.style.display = 'block';
+        return;
+      }
+      currentStudyIndex = nextIdx;
+      k = studyPoints[currentStudyIndex];
+      practices = questionBank.filter(q => q.studyId === k.id && !q.challengeOnly);
+    }
+
+    currentPracticeList = practices;
+    currentPracticeIndex = 0;
+    isChallengeMode = false;
+    learnSection.style.display = 'none';
+    practiceSection.style.display = 'block';
+    showInfoBtn.style.display = 'block';
+    loadPractice();
+  });
+
+  clearBtnEl.addEventListener('click', () => {
+    drawBackground();
+    document.getElementById('feedback').textContent = '';
+    document.getElementById('explanation').style.display = 'none';
+    points = [];
+  });
+
+  prevBtnEl.addEventListener('click', () => {
+    if (isChallengeMode) {
+      if (challengeIndex > 0) {
+        challengeIndex--;
+        loadPractice();
+      } else {
+        practiceSection.style.display = 'none';
+        finishSection.style.display = 'block';
+        nextBtn.style.display = 'none';
+      }
+    } else {
+      if (currentPracticeIndex > 0) {
+        currentPracticeIndex--;
+        loadPractice();
+      } else {
+        practiceSection.style.display = 'none';
+        learnSection.style.display = 'block';
+        loadKnowledge();
+      }
+    }
+  });
+
+  showInfoBtnEl.addEventListener('click', () => {
+    const k = studyPoints[currentStudyIndex];
+    const text = (k.title + "\n\n" + k.content + (k.contentPage2 ? "\n\n" + k.contentPage2 : ""))
+      .replace(/<[^>]+>/g, '')
+      .replace(/\n{3,}/g, '\n\n');
+    alert(text);
+  });
+
+  submitBtnEl.addEventListener('click', () => {
+    const rawUser = aiInput.value.trim();
+    let q;
+    if (isChallengeMode) {
+      q = challengeList[challengeIndex];
+    } else {
+      q = currentPracticeList[currentPracticeIndex];
+    }
+    const fb = document.getElementById('feedback');
+    const explanation = document.getElementById('explanation');
+
+    if (rawUser.length === 0) {
+      fb.textContent = '⚠️ 請先在上方輸入答案！';
+      fb.className = 'warning-text';
+      return;
+    }
+
+    if (q.type !== 'correction' && points.length < 10) {
+      fb.textContent = '⚠️ 請先沿著模板寫字！';
+      fb.className = 'warning-text';
+      return;
+    }
+
+    const userAnswer = normalizeSentence(rawUser);
+    const correctAnswer = normalizeSentence(q.answer);
+
+    if (userAnswer === correctAnswer) {
+      fb.textContent = '✅ 完全正確！';
+      fb.className = 'correct-text';
+    } else {
+      fb.textContent = '❌ 答案有誤，請看下方解析。';
+      fb.className = 'wrong-text';
+    }
+
+    document.getElementById('expAnswer').textContent = q.answer;
+    const cnEntry = DICT[q.answer.toLowerCase()];
+    const cn = cnEntry ? cnEntry[1] : '';
+    document.getElementById('expAnswerCn').textContent = cn ? `（${cn}）` : '';
+    document.getElementById('expMeaning').textContent = q.sentenceCn || '';
+    document.getElementById('expReason').innerHTML = q.reason;
+    explanation.style.display = 'block';
+    nextBtn.style.display = 'block';
+  });
+
+  nextBtnEl.addEventListener('click', () => {
+    if (isChallengeMode) {
+      if (challengeIndex < challengeList.length - 1) {
+        challengeIndex++;
+        loadPractice();
+      } else {
+        document.getElementById('practiceHeader').textContent = '🔥 挑戰完成！';
+        document.getElementById('feedback').textContent = '🎉 你完成咗 20 題挑戰！';
+        document.getElementById('feedback').className = 'correct-text';
+        nextBtn.style.display = 'none';
+      }
+    } else {
+      if (currentPracticeIndex < currentPracticeList.length - 1) {
+        currentPracticeIndex++;
+        loadPractice();
+      } else {
+        const nextIdx = findNextStudyWithPractice(currentStudyIndex + 1);
+        if (nextIdx !== -1) {
+          currentStudyIndex = nextIdx;
+          practiceSection.style.display = 'none';
+          learnSection.style.display = 'block';
+          loadKnowledge();
+        } else {
+          practiceSection.style.display = 'none';
+          finishSection.style.display = 'block';
+        }
+      }
+    }
+  });
+
+  challengeBtnFinalEl.addEventListener('click', startChallenge);
+
+  skipChallengeBtnEl.addEventListener('click', () => {
+    coverSection.style.display = 'none';
+    learnSection.style.display = 'none';
+    finishSection.style.display = 'none';
+    startChallenge();
+  });
+
+  retryBtnEl.addEventListener('click', () => {
+    finishSection.style.display = 'none';
+    learnSection.style.display = 'block';
+    currentStudyIndex = 0;
+    loadKnowledge();
+  });
+})();
