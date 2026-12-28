@@ -123,15 +123,24 @@
     const fb = document.getElementById('feedback');
     const explanation = document.getElementById('explanation');
 
+    // 等畫面更新後，把對錯提示和解析滑到畫面中間
+    const scrollToFeedback = () => {
+      setTimeout(() => {
+        fb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    };
+
     if (rawUser.length === 0) {
       fb.textContent = '⚠️ 請先在上方輸入答案！';
       fb.className = 'warning-text';
+      scrollToFeedback();
       return;
     }
 
     if (q.type !== 'correction' && points.length < 10) {
       fb.textContent = '⚠️ 請先沿著模板寫字！';
       fb.className = 'warning-text';
+      scrollToFeedback();
       return;
     }
 
@@ -153,7 +162,9 @@
     document.getElementById('expMeaning').textContent = q.sentenceCn || '';
     document.getElementById('expReason').innerHTML = q.reason;
     explanation.style.display = 'block';
-    nextBtn.style.display = 'block';
+    nextBtnEl.style.display = 'block';
+
+    scrollToFeedback();
   });
 
   nextBtnEl.addEventListener('click', () => {
