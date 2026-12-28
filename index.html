@@ -113,6 +113,7 @@
     <div class="buttons">
       <button class="action-btn" id="learnBackBtn" style="background:#607D8B; color:white;">⬅ 返回封面</button>
       <button class="action-btn" id="goPracticeBtn" style="background:#3498db; color:white;">做練習 ➔</button>
+      <button class="action-btn" id="nextKnowledgeBtn" style="background:#9b59b6; color:white;">下一個知識點 ➔</button>
     </div>
   </div>
 
@@ -177,6 +178,7 @@
     const inputPosHint = document.getElementById('inputPosHint');
     const showInfoBtn = document.getElementById('showInfoBtn');
     const learnBackBtn = document.getElementById('learnBackBtn');
+    const nextKnowledgeBtn = document.getElementById('nextKnowledgeBtn');
 
     const coverSection = document.getElementById('coverSection');
     const learnSection = document.getElementById('learnSection');
@@ -274,6 +276,16 @@
       } else {
         learnSection.style.display = 'none';
         coverSection.style.display = 'flex';
+      }
+    });
+
+    nextKnowledgeBtn.addEventListener('click', () => {
+      if (currentStudyIndex < studyPoints.length - 1) {
+        currentStudyIndex++;
+        loadKnowledge();
+      } else {
+        learnSection.style.display = 'none';
+        finishSection.style.display = 'block';
       }
     });
 
