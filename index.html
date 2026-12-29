@@ -55,7 +55,33 @@
     .pos-tag .cn-mean { color: #aaa; margin-left: 4px; font-size: 0.9em; }
 
     .simulate-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; background: #333; padding: 10px; border-radius: 8px; flex-wrap: wrap; }
-    .simulate-box input { padding: 8px; font-size: 1.1em; border-radius: 4px; border: 1px solid #555; background: #222; color: #4CAF50; width: 100%; max-width: 340px; text-align: center; }
+    .simulate-box textarea {
+      padding: 8px;
+      font-size: 1.1em;
+      border-radius: 4px;
+      border: 1px solid #555;
+      background: #222;
+      color: #4CAF50;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 42px;
+      box-sizing: border-box;
+    }
+    .simulate-box.sentence-mode {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .simulate-box.sentence-mode textarea {
+      max-width: 100%;
+      min-height: 120px;
+      text-align: left;
+      font-size: 1.15em;
+      line-height: 1.5;
+      padding: 12px;
+    }
     #inputPosHint { display: none; text-align: center; font-size: 1em; color: #FFC107; margin-bottom: 10px; }
 
     .zone-labels { display: flex; width: 100%; margin-bottom: 5px; text-align: center; font-size: 1.1em; color: #999; font-weight: bold; overflow: hidden; min-height: 22px; }
@@ -128,9 +154,9 @@
 
     <div class="pos-tags" id="posTags"></div>
 
-    <div class="simulate-box">
+    <div class="simulate-box" id="simulateBox">
       <span id="inputLabel">輸入答案生成模板：</span>
-      <input type="text" id="aiInput" placeholder="請輸入" autocomplete="off">
+      <textarea id="aiInput" placeholder="請輸入" autocomplete="off" rows="1"></textarea>
     </div>
     <div id="inputPosHint"></div>
     <div class="zone-labels" id="zoneLabels"></div>
@@ -140,7 +166,6 @@
       <button class="action-btn" id="backToKnowledgeBtn" style="display:none;">⬅ 返回知識點</button>
       <button class="action-btn" id="clearBtn">清除重寫</button>
       <button class="action-btn" id="submitBtn">提交答案</button>
-      <button class="action-btn" id="nextBtn">下一題 ➔</button>
     </div>
     <div id="feedback"></div>
     <div id="explanation">
@@ -148,6 +173,9 @@
       <p><strong>正確答案：</strong> <span class="highlight" id="expAnswer"></span> <span id="expAnswerCn" style="color:#aaa; font-size:0.9em;"></span></p>
       <p><strong>句意：</strong><span id="expMeaning"></span></p>
       <p><strong>為什麼？</strong><br><span id="expReason"></span></p>
+    </div>
+    <div class="buttons">
+      <button class="action-btn" id="nextBtn">下一題 ➔</button>
     </div>
   </div>
 
@@ -296,12 +324,18 @@
       document.getElementById('nextBtn').style.display = 'none';
       points = [];
 
+      const simulateBox = document.getElementById('simulateBox');
+
       if (q.type === 'correction') {
         inputLabel.textContent = '輸入完整正確句子：';
         aiInput.placeholder = '請輸入完整句子（不用句號）';
+        simulateBox.classList.add('sentence-mode');
+        aiInput.rows = 4;
       } else {
         inputLabel.textContent = '輸入答案生成模板：';
         aiInput.placeholder = '請輸入';
+        simulateBox.classList.remove('sentence-mode');
+        aiInput.rows = 1;
       }
 
       renderOptions(q);
