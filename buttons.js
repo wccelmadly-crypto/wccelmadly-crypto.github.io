@@ -84,7 +84,7 @@
       } else {
         practiceSection.style.display = 'none';
         finishSection.style.display = 'block';
-        nextBtn.style.display = 'none';
+        nextBtnEl.style.display = 'none';
       }
     } else {
       if (currentPracticeIndex > 0) {
@@ -123,7 +123,6 @@
     const fb = document.getElementById('feedback');
     const explanation = document.getElementById('explanation');
 
-    // 等畫面更新後，把對錯提示和解析滑到畫面中間
     const scrollToFeedback = () => {
       setTimeout(() => {
         fb.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -176,7 +175,7 @@
         document.getElementById('practiceHeader').textContent = '🔥 挑戰完成！';
         document.getElementById('feedback').textContent = '🎉 你完成咗 20 題挑戰！';
         document.getElementById('feedback').className = 'correct-text';
-        nextBtn.style.display = 'none';
+        nextBtnEl.style.display = 'none';
       }
     } else {
       if (currentPracticeIndex < currentPracticeList.length - 1) {
