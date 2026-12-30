@@ -163,6 +163,7 @@ const studyPoints = [
         <tr><td>we（我們）</td><td>ourselves</td><td>我們自己</td></tr>
         <tr><td>they（他們／牠們／它們）</td><td>themselves</td><td>他們自己／牠們自己</td></tr>
       </table>
+      <p><strong>小提醒</strong>：<strong>1 個人／物（單數）</strong>後面加 -self（例如 he → him 加 self ＝ himself）；<strong>超過 1 個人／物（複數）</strong>後面加 -selves（例如 they → them 加 selves ＝ themselves）。</p>
       <p class="example">1. I want to help myself.（我想幫我自己。）</p>
       <p>• <span class="inline-word">I</span> (pron.)代名詞 + <span class="inline-word">want to help</span> (v.)動詞 + <span class="inline-word">myself</span> (reflex. pron.)反身代名詞</p>
       <p class="example">2. You should trust yourself.（你應該相信你自己。）</p>
