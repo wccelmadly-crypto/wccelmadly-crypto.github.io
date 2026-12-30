@@ -128,7 +128,9 @@ const studyPoints = [
         <tr><td>我＋其他人（我們）</td><td>we ／ us</td></tr>
         <tr><td>複數人、物品、動物</td><td>they ／ them</td></tr>
       </table>
-      <p><strong>小提醒</strong>：同一個句子裡<strong>可以同時放兩個代名詞</strong>（動詞前＝主詞，動詞後＝受詞），例如 <span class="inline-word">I like him.</span></p>
+      <p><strong>小提醒</strong>：同一個句子裡<strong>可以同時放兩個代名詞</strong>，<br>
+      <span style="display:inline-block; background:linear-gradient(90deg, #FFC107, #FF9800); color:#1a1a1a; font-weight:900; padding:6px 14px; border-radius:20px; box-shadow:0 0 14px rgba(255,193,7,0.75); font-size:1.05em; margin:6px 0; letter-spacing:0.5px;">👉 動詞前＝主詞，動詞後＝受詞 👈</span><br>
+      例如 <span class="inline-word">I like him.</span></p>
       <p><strong>造句示範（前 3 句示範同一句裡放兩個代名詞；後 4 句用底線標出互相指代的名詞與代名詞）：</strong></p>
       <p class="example">1. I like him.（我喜歡他。）</p>
       <p>• <span class="inline-word">I</span> (pron.)代名詞（主詞）+ <span class="inline-word">like</span> (v.)動詞 + <span class="inline-word">him</span> (pron.)代名詞（受詞）</p>
