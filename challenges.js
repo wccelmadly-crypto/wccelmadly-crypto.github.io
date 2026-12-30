@@ -33,11 +33,11 @@ const challengeBank = [
     studyId: "modal1",
     challengeOnly: true,
     type: "correction",
-    question: `修改語法錯誤（輸入完整正確句子）：<br><span class="wrong-sentence">Don't is lazy, and you should are quiet because your teacher can gets angry with we.</span>`,
-    answer: "Don't be lazy, and you should be quiet because your teacher can get angry with us",
-    sentenceCn: "不要懶惰，而且你應該保持安靜，因為你的老師可能會對我們生氣。",
+    question: `修改語法錯誤（輸入完整正確句子）：<br><span class="wrong-sentence">Don't is late, and you should are quiet because our teacher might sees we.</span>`,
+    answer: "Don't be late, and you should be quiet because our teacher might see us",
+    sentenceCn: "不要遲到，而且你應該保持安靜，因為我們的老師可能會看到我們。",
     words: [],
-    reason: "否定祈使句用 Don't be；should 後面接原形 be；can 後面接原形 get；介詞 with 後面用受格 us。"
+    reason: "否定祈使句用 Don't be；情態助動詞 should 後面接原形 be；might 後面接原形動詞 see；動詞 see 後面要用受格代名詞 us。"
   },
   {
     studyId: "possessive",
