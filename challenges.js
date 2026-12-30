@@ -23,11 +23,11 @@ const challengeBank = [
     studyId: "pronouns",
     challengeOnly: true,
     type: "correction",
-    question: `修改語法錯誤（輸入完整正確句子）：<br><span class="wrong-sentence">The cats is very cute, and Tom and I wants to help they drink their water.</span>`,
-    answer: "The cats are very cute, and Tom and I want to help them drink their water",
-    sentenceCn: "這些貓很可愛，而 Tom 和我想要幫牠們喝水。",
+    question: `修改語法錯誤（輸入完整正確句子）：<br><span class="wrong-sentence">The cats is very cute, and Tom and I wants to give they their water.</span>`,
+    answer: "The cats are very cute, and Tom and I want to give them their water",
+    sentenceCn: "這些貓很可愛，而 Tom 和我想要給牠們水。",
     words: [],
-    reason: "The cats 係複數，be 動詞用 are；Tom and I 係複數，動詞用原形 want；動詞 help 後面用受格代名詞 them。"
+    reason: "The cats 係複數，be 動詞用 are；Tom and I 係複數，動詞用原形 want；動詞 give 後面用受格代名詞 them。"
   },
   {
     studyId: "modal1",
