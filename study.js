@@ -196,6 +196,9 @@ const studyPoints = [
         <tr><td>they（他們／牠們／它們）</td><td>their</td><td>他們的／牠們的／它們的</td></tr>
       </table>
       <p><strong>小提醒</strong>：只要有「我」在裡面（例如 <span class="inline-word">Tom and I</span>），就用 <span class="inline-word">our</span>；沒有「我」的多個人或物（例如 <span class="inline-word">Tom and Jay</span>），就用 <span class="inline-word">their</span>。</p>
+      <p><strong>結構示範：</strong><span class="inline-word">poss. adj.（所有格形容詞）+ n.（名詞）</span> 可以放喺句首當主詞！</p>
+      <p class="example">My cat drinks water.（我的貓喝水。）</p>
+      <p>• <span class="inline-word">My</span> (poss. adj.)所有格形容詞 + <span class="inline-word">cat</span> (n.)名詞 + <span class="inline-word">drinks</span> (v.)動詞 + <span class="inline-word">water</span> (n.)名詞</p>
       <p><strong>造句示範（粗體＝所有格形容詞＋後面的名詞）：</strong></p>
       <p class="example">1. This is <strong>my book</strong>.（這是<strong>我的書</strong>。）</p>
       <p>• <span class="inline-word">This</span> (pron.)代名詞 + <span class="inline-word">is</span> (v.)動詞 + <span class="inline-word">my</span> (poss. adj.)所有格形容詞 + <span class="inline-word">book</span> (n.)名詞</p>
