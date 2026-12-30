@@ -1,4 +1,8 @@
 (function () {
+  const menuBtnEl = document.getElementById('menuBtn');
+  const menuDropdownEl = document.getElementById('menuDropdown');
+  const menuBackToCoverBtnEl = document.getElementById('menuBackToCoverBtn');
+
   const startBtnEl = document.getElementById('startBtn');
   const skipChallengeBtnEl = document.getElementById('skipChallengeBtn');
   const learnBackBtnEl = document.getElementById('learnBackBtn');
@@ -12,6 +16,28 @@
   const challengeBtnFinalEl = document.getElementById('challengeBtnFinal');
   const retryBtnEl = document.getElementById('retryBtn');
   const backToKnowledgeBtnEl = document.getElementById('backToKnowledgeBtn');
+
+  // 左上角三橫線選單
+  menuBtnEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menuDropdownEl.classList.toggle('open');
+  });
+
+  menuBackToCoverBtnEl.addEventListener('click', () => {
+    menuDropdownEl.classList.remove('open');
+    learnSection.style.display = 'none';
+    practiceSection.style.display = 'none';
+    finishSection.style.display = 'none';
+    coverSection.style.display = 'flex';
+    isChallengeMode = false;
+  });
+
+  document.addEventListener('click', (e) => {
+    const menuContainer = document.getElementById('hamburgerMenu');
+    if (menuContainer && !menuContainer.contains(e.target)) {
+      menuDropdownEl.classList.remove('open');
+    }
+  });
 
   startBtnEl.addEventListener('click', () => {
     coverSection.style.display = 'none';
