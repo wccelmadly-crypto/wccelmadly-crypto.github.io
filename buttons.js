@@ -129,6 +129,15 @@
       }, 100);
     };
 
+    const scrollToBottom = () => {
+      setTimeout(() => {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'smooth'
+        });
+      }, 150);
+    };
+
     if (rawUser.length === 0) {
       fb.textContent = '⚠️ 請先在上方輸入答案！';
       fb.className = 'warning-text';
@@ -163,7 +172,7 @@
     explanation.style.display = 'block';
     nextBtnEl.style.display = 'block';
 
-    scrollToFeedback();
+    scrollToBottom();
   });
 
   nextBtnEl.addEventListener('click', () => {
