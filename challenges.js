@@ -43,10 +43,10 @@ const challengeBank = [
     studyId: "possessive",
     challengeOnly: true,
     type: "correction",
-    question: `修改語法錯誤（輸入完整正確句子）：<br><span class="wrong-sentence">Tom and I is happy because we can cleans our room by ourself, and Tom and Jay should helps themself clean their room.</span>`,
-    answer: "Tom and I are happy because we can clean our room by ourselves, and Tom and Jay should help themselves clean their room",
-    sentenceCn: "Tom 和我很開心，因為我們可以自己打掃我們的房間；而 Tom 和 Jay 應該自己幫自己打掃他們的房間。",
+    question: `修改語法錯誤（輸入完整正確句子）：<br><span class="wrong-sentence">Tom and I is happy because we can cleans our room by ourself, and Amy and Jay should cleans their room by themself too.</span>`,
+    answer: "Tom and I are happy because we can clean our room by ourselves, and Amy and Jay should clean their room by themselves too",
+    sentenceCn: "Tom 和我很開心，因為我們可以自己打掃我們的房間；而 Amy 和 Jay 也應該自己打掃他們的房間。",
     words: [],
-    reason: "Tom and I 係複數，be 動詞用 are；can 後面接原形 clean；we 嘅複數反身代名詞係 ourselves；should 後面接原形 help；they 嘅複數反身代名詞係 themselves。"
+    reason: "Tom and I 係複數，be 動詞用 are；can 後面接原形 clean；we 嘅複數反身代名詞係 ourselves；should 後面接原形 clean；Amy and Jay 係複數，反身代名詞用 themselves。"
   }
 ];
