@@ -348,7 +348,7 @@ const sentenceGroups = [
           ]},
           { text: "love", pos: "動詞 v.", cn: "愛" },
           { text: "it", pos: "pron. 代名詞", cn: "它（受詞）", tags: [
-            { studyId: "pronouns", onlyCorrection: true, wrongWord: "they", reason: "單數物品做受詞用 it。" }
+            { studyId: "pronouns", reason: "單數物品做受詞用受格 it，唔用主格 they，亦唔用所有格 its。" }
           ]}
         ]
       },
