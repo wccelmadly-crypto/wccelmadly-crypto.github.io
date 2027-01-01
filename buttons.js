@@ -17,7 +17,6 @@
   const retryBtnEl = document.getElementById('retryBtn');
   const backToKnowledgeBtnEl = document.getElementById('backToKnowledgeBtn');
 
-  // 左上角三橫線選單
   menuBtnEl.addEventListener('click', (e) => {
     e.stopPropagation();
     menuDropdownEl.classList.toggle('open');
@@ -211,6 +210,9 @@
         document.getElementById('feedback').textContent = '🎉 你完成咗 20 題挑戰！';
         document.getElementById('feedback').className = 'correct-text';
         nextBtnEl.style.display = 'none';
+        if (typeof startCutsceneAfterChallenge === 'function') {
+          startCutsceneAfterChallenge();
+        }
       }
     } else {
       if (currentPracticeIndex < currentPracticeList.length - 1) {
