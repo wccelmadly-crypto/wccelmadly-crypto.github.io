@@ -236,13 +236,12 @@
     if (phase === 'win') return renderWin();
   }
 
-  // ===== 階段 1：Grok 風格教官過場 =====
   function renderCutscene() {
     root.innerHTML = `
       <div id="cutsceneNotEnough" class="cutscene">
         <div class="cutscene-bg"></div>
         <div class="instructor-wrap">
-<img id="instructorImg" src="cutscene/instructor-angry.png" alt="教官">
+          <img id="instructorImg" src="cutscene/instructor-angry.png" alt="教官">
           <div class="speech-bubble">
             <div class="speech-main">「還不夠！！」</div>
             <div class="speech-sub">你以為完成 20 題就夠了嗎？文法基礎只係熱身！</div>
@@ -266,7 +265,6 @@
     }
   }
 
-  // ===== 階段 2：2 格簡單教學 =====
   function renderTutorial() {
     root.innerHTML = `
       <div class="cs-overlay">
@@ -316,7 +314,7 @@
       const ok1 = tutorialSlots[1] === 'v';
       const msg = document.getElementById('csMsg');
       if (ok0 && ok1) {
-        msg.textContent = '✅ 正確！主詞放前面，動詞放後面。準備進入 3 行 3 格高難度關！';
+        msg.textContent = '✅ 正確！主詞放前面，動詞放後面。準備進入正式測試！';
         msg.className = 'cs-msg ok';
         setTimeout(() => {
           phase = 'main';
@@ -330,7 +328,7 @@
     }
   }
 
-  // ===== 階段 3：3 行 × 3 格詞性陣列 =====
+  // ===== 正式測試：唔顯示答案公式 =====
   function renderMain() {
     const rowsHtml = mainSlots.map((row, r) => {
       const cells = row.map((val, c) => {
@@ -352,12 +350,12 @@
       <div class="cs-overlay">
         <div class="cs-card">
           <div style="color:#FF6F00; font-weight:bold; font-size:1.15em; margin-bottom:8px;">
-            🔥 地獄詞性陣列（3 行 × 3 格）
+            🔥 地獄詞性陣列（3 行 × 3 格）—— 正式測試
           </div>
           <div class="cs-sub">
-            3 行分別要排出以下 3 個結構（<strong>行嘅順序唔限</strong>）：<br>
-            <strong>pron./n. + v. + n.</strong> ／ <strong>pron./n. + v. + adj.</strong> ／ <strong>pron. + v. + adv.</strong><br>
-            即係每行第 1 格係主詞（pron. 或 n.）、第 2 格係 v.，而第 3 格要分別係 <strong>n.、adj.、adv.</strong> 各一次！
+            正式測試唔會再提供答案公式。<br>
+            請回憶你學過嘅 3 個基本句型模板，將正確詞性放入 3 行空格之中。<br>
+            每行代表一個完整句型，3 行嘅結構要唔同。
           </div>
           ${rowsHtml}
           <div class="cs-pos-bank" id="csPosBank"></div>
@@ -423,7 +421,7 @@
         render();
       }, 900);
     } else {
-      msg.textContent = '❌ 仲未啱：每行要 [pron./n.] + [v.] + [n./adj./adv.]，而 3 行嘅第 3 格要分別係 n.、adj.、adv. 各一次。';
+      msg.textContent = '❌ 仲未啱：請檢查每行嘅詞性順序，同埋 3 行嘅第 3 格有冇重複／漏咗詞性。回憶下學過嘅模板再試！';
       msg.className = 'cs-msg err';
     }
   }
