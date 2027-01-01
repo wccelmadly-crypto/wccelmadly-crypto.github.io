@@ -1,5 +1,6 @@
 (function () {
-  let root, styleInjected = false;
+  let root;
+  let styleInjected = false;
   let phase = 'cutscene'; // cutscene | tutorial | main | win
   let activeSlot = null;
 
@@ -18,7 +19,7 @@
     { key: "adv", label: "adv. 副詞" },
     { key: "art", label: "art. 冠詞" },
     { key: "prep", label: "prep. 介詞" },
-    { key: "conj", label: "conj. 連接詞" }
+    { key: "conj", label: "conj. 連詞" }
   ];
 
   function injectStyle() {
@@ -26,9 +27,107 @@
     styleInjected = true;
     const s = document.createElement('style');
     s.textContent = `
+      /* ===== Grok 過場動畫 ===== */
+      .cutscene {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        background: rgba(0,0,0,0.92);
+        overflow: hidden;
+      }
+      .cutscene-bg {
+        position: absolute; inset: 0;
+        background: radial-gradient(circle at 50% 45%, rgba(255,80,0,0.28), rgba(0,0,0,0.95) 68%);
+        pointer-events: none;
+        animation: bgPulse 2.2s ease-in-out infinite alternate;
+      }
+      @keyframes bgPulse {
+        from { opacity: 0.75; }
+        to   { opacity: 1; }
+      }
+
+      .instructor-wrap {
+        position: relative;
+        z-index: 2;
+        animation: jumpIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+      @keyframes jumpIn {
+        0%   { transform: translateY(120%) scale(0.6); opacity: 0; }
+        60%  { transform: translateY(-12%) scale(1.08); }
+        80%  { transform: translateY(4%) scale(0.98); }
+        100% { transform: translateY(0) scale(1); opacity: 1; }
+      }
+
+      .instructor-wrap img {
+        width: min(280px, 70vw);
+        max-height: 46vh;
+        object-fit: contain;
+        filter: drop-shadow(0 0 24px rgba(255,80,0,0.55));
+        animation: shake 0.45s 0.5s ease-in-out;
+        display: block; margin: 0 auto;
+      }
+      @keyframes shake {
+        0%,100% { transform: translateX(0); }
+        20% { transform: translateX(-6px) rotate(-2deg); }
+        40% { transform: translateX(6px) rotate(2deg); }
+        60% { transform: translateX(-4px); }
+        80% { transform: translateX(4px); }
+      }
+
+      .speech-bubble {
+        position: relative;
+        margin-top: 10px;
+        background: rgba(20, 20, 24, 0.92);
+        border: 2px solid #ff6b35;
+        border-radius: 14px;
+        padding: 14px 20px;
+        max-width: min(520px, 88vw);
+        text-align: center;
+        box-shadow: 0 0 28px rgba(255,80,0,0.35);
+      }
+      .speech-main {
+        font-size: 2rem; font-weight: 900; color: #ff6b35;
+        text-shadow: 0 0 18px rgba(255,80,0,0.6);
+        animation: popText 0.4s 0.65s both;
+      }
+      @keyframes popText {
+        0%   { transform: scale(0.3); opacity: 0; }
+        70%  { transform: scale(1.15); }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .speech-sub {
+        margin-top: 8px;
+        color: #ffcdd2;
+        font-weight: bold;
+        font-size: 1.05em;
+        line-height: 1.5;
+      }
+
+      .cutscene-footer {
+        position: relative; z-index: 2;
+        margin-top: 24px; text-align: center; max-width: 440px;
+        animation: fadeUp 0.5s 1s both;
+        color: #ccc; line-height: 1.6;
+        padding: 0 14px;
+      }
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .cutscene-btn {
+        margin-top: 18px; padding: 14px 28px;
+        background: #ff9800; color: #111; border: none;
+        border-radius: 10px; font-size: 1.1em; font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(255,152,0,0.45);
+        transition: 0.2s;
+      }
+      .cutscene-btn:active { transform: scale(0.96); }
+
+      /* ===== 詞性陣列介面 ===== */
       .cs-overlay {
-        position: fixed; inset: 0; z-index: 3000;
-        background: rgba(10, 12, 16, 0.94);
+        position: fixed; inset: 0; z-index: 9998;
+        background: rgba(10, 12, 16, 0.95);
         display: flex; align-items: center; justify-content: center;
         padding: 16px; overflow-y: auto;
       }
@@ -43,22 +142,6 @@
         from { transform: scale(0.9); opacity: 0; }
         to { transform: scale(1); opacity: 1; }
       }
-      .cs-instructor {
-        font-size: 3.2em; margin-bottom: 6px;
-        animation: csShake 0.5s infinite alternate;
-        display: inline-block;
-      }
-      @keyframes csShake {
-        from { transform: rotate(-4deg) translateY(0); }
-        to { transform: rotate(4deg) translateY(-4px); }
-      }
-      .cs-dialogue {
-        background: #1e1e1e; border-left: 6px solid #f44336;
-        border-radius: 10px; padding: 14px 16px; margin: 10px 0 16px;
-        font-size: 1.25em; font-weight: bold; color: #ffcdd2;
-        text-align: left; line-height: 1.5;
-      }
-      .cs-dialogue .cs-angry { color: #ff5722; font-size: 1.35em; }
       .cs-sub {
         color: #cfd8dc; line-height: 1.6; margin-bottom: 16px;
       }
@@ -66,7 +149,6 @@
         padding: 12px 22px; font-size: 1.1em; font-weight: bold;
         border: none; border-radius: 10px; cursor: pointer; margin: 6px;
       }
-      .cs-btn-primary { background: #ff9800; color: #111; }
       .cs-btn-green { background: #4CAF50; color: #fff; }
       .cs-btn-grey { background: #607D8B; color: #fff; }
       .cs-btn-purple { background: #8e44ad; color: #fff; }
@@ -89,8 +171,6 @@
       .cs-slot.empty { color: #78909c; }
       .cs-slot.active { border-color: #FFC107; box-shadow: 0 0 12px rgba(255,193,7,0.7); }
       .cs-slot.filled { border-style: solid; border-color: #3498db; color: #64B5F6; }
-      .cs-slot.wrong { border-color: #f44336; color: #ff8a80; background: #3a1c1c; }
-      .cs-slot.right { border-color: #4CAF50; color: #81c784; background: #17301b; }
       .cs-plus { color: #FFC107; font-weight: bold; font-size: 1.2em; }
 
       .cs-pos-bank {
@@ -111,7 +191,6 @@
       }
       .cs-msg.ok { color: #4CAF50; }
       .cs-msg.err { color: #f44336; }
-      .cs-msg.warn { color: #FFC107; }
     `;
     document.head.appendChild(s);
   }
@@ -157,34 +236,38 @@
     if (phase === 'win') return renderWin();
   }
 
+  // ===== 階段 1：Grok 風格教官過場 =====
   function renderCutscene() {
     root.innerHTML = `
-      <div class="cs-overlay">
-        <div class="cs-card">
-          <div class="cs-instructor">🎖️😡👀🔥</div>
-          <div class="cs-dialogue">
-            <div class="cs-angry">「還不夠！！」</div>
-            <div>你以為完成 20 題就夠了嗎？文法基礎只係熱身！</div>
+      <div id="cutsceneNotEnough" class="cutscene">
+        <div class="cutscene-bg"></div>
+        <div class="instructor-wrap">
+          <img id="instructorImg" src="instructor-angry.png" alt="教官">
+          <div class="speech-bubble">
+            <div class="speech-main">「還不夠！！」</div>
+            <div class="speech-sub">你以為完成 20 題就夠了嗎？文法基礎只係熱身！</div>
           </div>
-          <div class="cs-sub">
-            接下來係真正嘅考驗——<strong>詞性陣列</strong>。<br>
-            你要將正確嘅詞性放入句子結構嘅位置，唔可以靠估，要靠你學過嘅模板！
-          </div>
-          <button class="cs-btn cs-btn-primary" id="csStartBtn">進入詞性考驗 ➔</button>
+        </div>
+        <div class="cutscene-footer">
+          <p>接下來係真正嘅考驗——詞性陣列。<br>
+          你要將正確嘅詞性放入句子結構嘅位置，唔可以靠估，要靠你學過嘅模板！</p>
+          <button id="enterPosChallengeBtn" class="cutscene-btn">進入詞性考驗 →</button>
         </div>
       </div>
     `;
-    document.getElementById('csStartBtn').onclick = () => {
-      phase = 'tutorial';
-      activeSlot = { type: 'tut', index: 0 };
-      render();
-    };
+
+    const enterBtn = document.getElementById('enterPosChallengeBtn');
+    if (enterBtn) {
+      enterBtn.addEventListener('click', () => {
+        phase = 'tutorial';
+        activeSlot = { type: 'tut', index: 0 };
+        render();
+      });
+    }
   }
 
+  // ===== 階段 2：2 格簡單教學 =====
   function renderTutorial() {
-    const s0 = tutorialSlots[0] ? posLabel(tutorialSlots[0]) : '___';
-    const s1 = tutorialSlots[1] ? posLabel(tutorialSlots[1]) : '___';
-
     root.innerHTML = `
       <div class="cs-overlay">
         <div class="cs-card">
@@ -212,7 +295,7 @@
       </div>
     `;
 
-    bindPosButtons('tut', 2);
+    bindPosButtons('tut');
     document.querySelectorAll('[data-tut]').forEach(el => {
       el.onclick = () => {
         const idx = parseInt(el.getAttribute('data-tut'), 10);
@@ -247,6 +330,7 @@
     }
   }
 
+  // ===== 階段 3：3 行 × 3 格詞性陣列 =====
   function renderMain() {
     const rowsHtml = mainSlots.map((row, r) => {
       const cells = row.map((val, c) => {
@@ -272,7 +356,7 @@
           </div>
           <div class="cs-sub">
             3 行分別要排出以下 3 個結構（<strong>行嘅順序唔限</strong>）：<br>
-            <strong>pron./n. + v. + n.</strong> ／ <strong>pron./n. + v. + adj.</strong> ／ <strong>pron./n. + v. + adv.</strong><br>
+            <strong>pron./n. + v. + n.</strong> ／ <strong>pron./n. + v. + adj.</strong> ／ <strong>pron. + v. + adv.</strong><br>
             即係每行第 1 格係主詞（pron. 或 n.）、第 2 格係 v.，而第 3 格要分別係 <strong>n.、adj.、adv.</strong> 各一次！
           </div>
           ${rowsHtml}
@@ -286,7 +370,7 @@
       </div>
     `;
 
-    bindPosButtons('main', 9);
+    bindPosButtons('main');
 
     document.querySelectorAll('[data-row][data-col]').forEach(el => {
       el.onclick = () => {
@@ -344,7 +428,7 @@
     }
   }
 
-  function bindPosButtons(slotType, _total) {
+  function bindPosButtons(slotType) {
     const bank = document.getElementById('csPosBank');
     bank.innerHTML = '';
     POS_BUTTONS.forEach(p => {
@@ -359,7 +443,6 @@
           if (nextEmpty !== -1) activeSlot = { type: 'tut', index: nextEmpty };
         } else if (activeSlot.type === 'main') {
           mainSlots[activeSlot.row][activeSlot.col] = p.key;
-          // auto focus next empty cell
           let found = false;
           for (let r = 0; r < 3 && !found; r++) {
             for (let c = 0; c < 3 && !found; c++) {
