@@ -484,11 +484,10 @@ function makeOptions(word, studyId, tag) {
 
   if (studyId === "modal2") {
     if (word.pos.includes("aux")) {
-      return shuffle([
-        correct,
-        { word: "should", pos: "aux. v. 情態助動詞" },
-        { word: "must", pos: "aux. v. 情態助動詞" }
-      ]);
+      const candidates = MIX_POOL.filter(p => !p.pos.includes("v.") && !p.pos.includes("aux"));
+      const d1 = candidates[0] || { word: "good", pos: "形容詞 adj." };
+      const d2 = candidates.find(c => c.pos !== d1.pos) || { word: "apple", pos: "名詞 n." };
+      return shuffle([correct, d1, d2]);
     }
     const base = lower.endsWith("s") && other ? other : text;
     const ingMap = { run: "running", swim: "swimming", sit: "sitting", stop: "stopping" };
