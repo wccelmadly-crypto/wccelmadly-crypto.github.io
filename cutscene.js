@@ -3,6 +3,7 @@
   let styleInjected = false;
   let phase = 'cutscene'; // cutscene | tutorial | main | win
   let activeSlot = null;
+  let winTimers = [];
 
   let tutorialSlots = [null, null];
   let mainSlots = [
@@ -21,6 +22,11 @@
     { key: "prep", label: "prep. 介詞" },
     { key: "conj", label: "conj. 連詞" }
   ];
+
+  function clearWinTimers() {
+    winTimers.forEach(t => clearTimeout(t));
+    winTimers = [];
+  }
 
   function injectStyle() {
     if (styleInjected) return;
@@ -44,6 +50,11 @@
       @keyframes bgPulse {
         from { opacity: 0.75; }
         to   { opacity: 1; }
+      }
+
+      .cutscene-bg.win-bg {
+        background: radial-gradient(circle at 50% 45%, rgba(120,140,160,0.22), rgba(0,0,0,0.96) 70%);
+        animation: none;
       }
 
       .instructor-wrap {
@@ -74,6 +85,39 @@
         80% { transform: translateX(4px); }
       }
 
+      /* ===== 勝利過場：先全身，後特寫 ===== */
+      .instructor-wrap.win {
+        animation: sighIn 0.9s ease-out both;
+      }
+      @keyframes sighIn {
+        0%   { transform: translateY(40%) scale(0.9); opacity: 0; }
+        100% { transform: translateY(0) scale(1); opacity: 1; }
+      }
+
+      .instructor-wrap.win img {
+        width: min(260px, 65vw);
+        max-height: 52vh;
+        filter: drop-shadow(0 0 16px rgba(120,140,160,0.4));
+        animation: softSigh 2.2s 0.6s ease-in-out infinite;
+        transition: all 0.35s ease;
+      }
+      @keyframes softSigh {
+        0%, 100% { transform: translateY(0); }
+        50%      { transform: translateY(4px); }
+      }
+
+      .instructor-wrap.win img.face-mode {
+        width: min(300px, 72vw);
+        max-height: 44vh;
+        border-radius: 14px;
+        animation: faceFade 0.7s ease both, softSigh 2.2s 0.7s ease-in-out infinite;
+        filter: drop-shadow(0 0 18px rgba(120,140,160,0.55));
+      }
+      @keyframes faceFade {
+        from { opacity: 0; transform: scale(1.08); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+
       .speech-bubble {
         position: relative;
         margin-top: 10px;
@@ -85,6 +129,16 @@
         text-align: center;
         box-shadow: 0 0 28px rgba(255,80,0,0.35);
       }
+      .speech-bubble.win-bubble {
+        border-color: #81c784;
+        box-shadow: 0 0 24px rgba(129,199,132,0.35);
+        animation: bubblePop 0.45s ease both;
+      }
+      @keyframes bubblePop {
+        from { opacity: 0; transform: translateY(10px) scale(0.96); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
       .speech-main {
         font-size: 2rem; font-weight: 900; color: #ff6b35;
         text-shadow: 0 0 18px rgba(255,80,0,0.6);
@@ -95,12 +149,28 @@
         70%  { transform: scale(1.15); }
         100% { transform: scale(1); opacity: 1; }
       }
+
+      .win-text {
+        font-size: 2rem;
+        font-weight: 900;
+        color: #81c784;
+        text-shadow: 0 0 14px rgba(129,199,132,0.45);
+        animation: fadeInText 0.7s 0.1s both;
+      }
+      @keyframes fadeInText {
+        from { opacity: 0; transform: translateY(12px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
       .speech-sub {
         margin-top: 8px;
         color: #ffcdd2;
         font-weight: bold;
         font-size: 1.05em;
         line-height: 1.5;
+      }
+      .win-bubble .speech-sub {
+        color: #cfd8dc;
       }
 
       .cutscene-footer {
@@ -123,6 +193,16 @@
         transition: 0.2s;
       }
       .cutscene-btn:active { transform: scale(0.96); }
+      .cutscene-btn.green  { background: #4caf50; color: #fff; box-shadow: 0 4px 16px rgba(76,175,80,0.45); }
+      .cutscene-btn.purple { background: #9c27b0; color: #fff; box-shadow: 0 4px 16px rgba(156,39,176,0.45); }
+
+      .cutscene-btns {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
 
       /* ===== 詞性陣列介面 ===== */
       .cs-overlay {
@@ -208,10 +288,12 @@
   }
 
   function closeCutscene() {
+    clearWinTimers();
     if (root) root.innerHTML = '';
   }
 
   function startCutsceneAfterChallenge() {
+    clearWinTimers();
     ensureRoot();
     phase = 'cutscene';
     tutorialSlots = [null, null];
@@ -328,7 +410,6 @@
     }
   }
 
-  // ===== 正式測試：唔顯示答案公式 =====
   function renderMain() {
     const rowsHtml = mainSlots.map((row, r) => {
       const cells = row.map((val, c) => {
@@ -457,22 +538,49 @@
     });
   }
 
+  // ===== 勝利過場：全身歎氣 → 特寫歎氣 → 彈出「你贏了……」 =====
   function renderWin() {
+    clearWinTimers();
+
     root.innerHTML = `
-      <div class="cs-overlay">
-        <div class="cs-card">
-          <div style="font-size:3em;">🏆🔥</div>
-          <h2 style="color:#4CAF50; margin:8px 0;">教官終於點頭了！</h2>
-          <p class="cs-sub">
-            你成功通過「詞性陣列」考驗！<br>
-            記住：主詞（pron./n.）放前面、動詞（v.）放中間、後面接 n.／adj.／adv.。
-          </p>
-          <button class="cs-btn cs-btn-green" id="csReplayBtn">🔁 再玩一次詞性挑戰</button>
-          <button class="cs-btn cs-btn-purple" id="csBackCoverBtn">🏠 返回封面</button>
+      <div id="cutsceneYouWin" class="cutscene">
+        <div class="cutscene-bg win-bg"></div>
+        <div class="instructor-wrap win">
+          <img id="winInstructorImg" src="cutscene/instructor-sigh.png" alt="教官歎氣">
+          <div class="speech-bubble win-bubble" id="winBubble" style="display:none;">
+            <div class="speech-main win-text">「你贏了……」</div>
+            <div class="speech-sub">……唉。你成功通過「詞性陣列」考驗。</div>
+          </div>
+        </div>
+        <div class="cutscene-footer" id="winFooter" style="display:none;">
+          <p>記住：主詞（pron./n.）放前面、動詞（v.）放中間、後面接 n./adj./adv.。</p>
+          <div class="cutscene-btns">
+            <button id="csReplayBtn" class="cutscene-btn green">🔁 再玩一次詞性挑戰</button>
+            <button id="csBackCoverBtn" class="cutscene-btn purple">🏠 返回封面</button>
+          </div>
         </div>
       </div>
     `;
+
+    const imgEl = document.getElementById('winInstructorImg');
+    const bubbleEl = document.getElementById('winBubble');
+    const footerEl = document.getElementById('winFooter');
+
+    // 第 1 階段：全身歎氣圖先顯示約 1.8 秒
+    winTimers.push(setTimeout(() => {
+      imgEl.src = 'cutscene/instructor-sigh-face.png';
+      imgEl.classList.add('face-mode');
+      imgEl.alt = '教官特寫歎氣';
+    }, 1800));
+
+    // 第 2 階段：特寫出現後再彈出「你贏了……」同按鈕
+    winTimers.push(setTimeout(() => {
+      bubbleEl.style.display = 'block';
+      footerEl.style.display = 'block';
+    }, 2700));
+
     document.getElementById('csReplayBtn').onclick = () => {
+      clearWinTimers();
       phase = 'tutorial';
       tutorialSlots = [null, null];
       mainSlots = [
@@ -483,6 +591,7 @@
       activeSlot = { type: 'tut', index: 0 };
       render();
     };
+
     document.getElementById('csBackCoverBtn').onclick = () => {
       closeCutscene();
       if (typeof coverSection !== 'undefined') coverSection.style.display = 'flex';
