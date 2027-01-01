@@ -17,14 +17,14 @@
     #menuBtn:active { transform: scale(0.95); }
     #menuDropdown {
       display: none; position: absolute; top: 52px; left: 0;
-      min-width: 160px; background: #2c3e50; border: 1px solid #555;
+      min-width: 200px; background: #2c3e50; border: 1px solid #555;
       border-radius: 8px; padding: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
       flex-direction: column; gap: 6px;
     }
     #menuDropdown.open { display: flex; }
     #menuDropdown button {
       width: 100%; padding: 10px 12px; background: #34495e; color: white;
-      border: none; border-radius: 6px; cursor: pointer; font-size: 1em; text-align: left; font-weight: bold;
+      border: none; border-radius: 6px; cursor: pointer; font-size: 0.95em; text-align: left; font-weight: bold;
     }
     #menuDropdown button:hover { background: #3498db; }
 
@@ -119,6 +119,7 @@
     #prevBtn { background: #607D8B; color: white; }
     #backToKnowledgeBtn { background: #8e44ad; color: white; }
     #nextBtn { background: #2196F3; color: white; display: none; }
+    #kingSkipBtn, #kingSkipLearnBtn { background: #f39c12; color: #111; display: none; }
     #feedback { margin-top: 20px; font-size: 1.2em; font-weight: bold; text-align: center; min-height: 30px; line-height: 1.4; }
     .correct-text { color: #4CAF50; }
     .wrong-text { color: #f44336; }
@@ -171,6 +172,7 @@
       <button class="action-btn" id="learnBackBtn" style="background:#607D8B; color:white;">⬅ 返回封面</button>
       <button class="action-btn" id="goPracticeBtn" style="background:#3498db; color:white;">做練習 ➔</button>
       <button class="action-btn" id="nextKnowledgeBtn" style="background:#9b59b6; color:white;">下一個知識點 ➔</button>
+      <button class="action-btn" id="kingSkipLearnBtn">⏭ 王者跳關（直達終極關卡）</button>
     </div>
   </div>
 
@@ -196,6 +198,7 @@
       <button class="action-btn" id="backToKnowledgeBtn" style="display:none;">⬅ 返回知識點</button>
       <button class="action-btn" id="clearBtn">清除重寫</button>
       <button class="action-btn" id="submitBtn">提交答案</button>
+      <button class="action-btn" id="kingSkipBtn">⏭ 王者跳關（直達終極關卡）</button>
     </div>
     <div id="feedback"></div>
     <div id="explanation">
