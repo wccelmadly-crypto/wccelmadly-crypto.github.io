@@ -242,7 +242,7 @@
       <div id="cutsceneNotEnough" class="cutscene">
         <div class="cutscene-bg"></div>
         <div class="instructor-wrap">
-          <img id="instructorImg" src="instructor-angry.png" alt="教官">
+<img id="instructorImg" src="cutscene/instructor-angry.png" alt="教官">
           <div class="speech-bubble">
             <div class="speech-main">「還不夠！！」</div>
             <div class="speech-sub">你以為完成 20 題就夠了嗎？文法基礎只係熱身！</div>
