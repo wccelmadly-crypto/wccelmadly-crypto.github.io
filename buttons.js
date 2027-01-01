@@ -1,4 +1,7 @@
 (function () {
+  const KING_UNLOCK_KEY = 'kingModeUnlocked';
+  let isKingModeActive = false;
+
   const menuBtnEl = document.getElementById('menuBtn');
   const menuDropdownEl = document.getElementById('menuDropdown');
   const menuBackToCoverBtnEl = document.getElementById('menuBackToCoverBtn');
@@ -17,8 +20,62 @@
   const retryBtnEl = document.getElementById('retryBtn');
   const backToKnowledgeBtnEl = document.getElementById('backToKnowledgeBtn');
 
+  const kingSkipBtnEl = document.getElementById('kingSkipBtn');
+  const kingSkipLearnBtnEl = document.getElementById('kingSkipLearnBtn');
+
+  function initKingModeMenu() {
+    if (localStorage.getItem(KING_UNLOCK_KEY) !== 'true') return;
+    if (document.getElementById('menuKingModeBtn')) return;
+
+    const btn = document.createElement('button');
+    btn.id = 'menuKingModeBtn';
+    btn.textContent = isKingModeActive ? '👑 王者歸來（已開啟）' : '👑 王者歸來';
+    btn.style.background = isKingModeActive ? '#f39c12' : '#8e44ad';
+    btn.style.color = isKingModeActive ? '#111' : '#fff';
+    btn.addEventListener('click', toggleKingMode);
+
+    menuDropdownEl.appendChild(btn);
+  }
+
+  function updateKingSkipButtons() {
+    const show = isKingModeActive;
+    if (kingSkipBtnEl) kingSkipBtnEl.style.display = show ? 'inline-block' : 'none';
+    if (kingSkipLearnBtnEl) kingSkipLearnBtnEl.style.display = show ? 'inline-block' : 'none';
+  }
+
+  function toggleKingMode() {
+    isKingModeActive = !isKingModeActive;
+    const btn = document.getElementById('menuKingModeBtn');
+    if (btn) {
+      btn.textContent = isKingModeActive ? '👑 王者歸來（已開啟）' : '👑 王者歸來';
+      btn.style.background = isKingModeActive ? '#f39c12' : '#8e44ad';
+      btn.style.color = isKingModeActive ? '#111' : '#fff';
+    }
+    updateKingSkipButtons();
+    menuDropdownEl.classList.remove('open');
+  }
+
+  function handleKingSkip() {
+    if (!isKingModeActive) return;
+    menuDropdownEl.classList.remove('open');
+    learnSection.style.display = 'none';
+    practiceSection.style.display = 'none';
+    finishSection.style.display = 'none';
+    coverSection.style.display = 'none';
+    if (typeof startCutsceneAfterChallenge === 'function') {
+      startCutsceneAfterChallenge();
+    }
+  }
+
+  if (kingSkipBtnEl) kingSkipBtnEl.addEventListener('click', handleKingSkip);
+  if (kingSkipLearnBtnEl) kingSkipLearnBtnEl.addEventListener('click', handleKingSkip);
+
+  initKingModeMenu();
+  updateKingSkipButtons();
+
   menuBtnEl.addEventListener('click', (e) => {
     e.stopPropagation();
+    initKingModeMenu();
     menuDropdownEl.classList.toggle('open');
   });
 
@@ -43,6 +100,7 @@
     learnSection.style.display = 'block';
     currentStudyIndex = 0;
     loadKnowledge();
+    updateKingSkipButtons();
   });
 
   learnBackBtnEl.addEventListener('click', () => {
@@ -92,6 +150,7 @@
     practiceSection.style.display = 'block';
     showInfoBtn.style.display = 'block';
     loadPractice();
+    updateKingSkipButtons();
   });
 
   clearBtnEl.addEventListener('click', () => {
@@ -210,6 +269,11 @@
         document.getElementById('feedback').textContent = '🎉 你完成咗 20 題挑戰！';
         document.getElementById('feedback').className = 'correct-text';
         nextBtnEl.style.display = 'none';
+
+        // 完成 20 題 → 解鎖「王者歸來」
+        localStorage.setItem(KING_UNLOCK_KEY, 'true');
+        initKingModeMenu();
+
         if (typeof startCutsceneAfterChallenge === 'function') {
           startCutsceneAfterChallenge();
         }
