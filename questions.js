@@ -152,7 +152,7 @@ const sentenceGroups = [
         words: [
           { text: "You", pos: "pron. 代名詞", cn: "你" },
           { text: "are", pos: "動詞 v.", cn: "是", tags: [
-            { studyId: "beVerb1", wrongWord: "is", reason: "you 永遠配 are：即使 you 只有「一個人」（你），也不能用 is，一定要用 you are。" }
+            { studyId: "beVerb1", onlyFill: true, reason: "you 永遠配 are：即使 you 只有「一個人」（你），也不能用 is，一定要用 you are。" }
           ]},
           { text: "tall", pos: "形容詞 adj.", cn: "高" }
         ]
@@ -408,7 +408,7 @@ const sentenceGroups = [
           { text: "and", pos: "conj. 連接詞", cn: "和" },
           { text: "I", pos: "pron. 代名詞", cn: "我" },
           { text: "are", pos: "動詞 v.", cn: "是", tags: [
-            { studyId: "beVerb1", wrongWord: "is", reason: "兩個人或以上永遠配 are：有「我」在裡面（Tom and I）也算兩個人，同樣用 are。" }
+            { studyId: "beVerb1", onlyFill: true, reason: "兩個人或以上永遠配 are：有「我」在裡面（Tom and I）也算兩個人，同樣用 are。" }
           ]},
           { text: "happy", pos: "形容詞 adj.", cn: "開心" }
         ]
@@ -418,7 +418,7 @@ const sentenceGroups = [
         words: [
           { text: "I", pos: "pron. 代名詞", cn: "我" },
           { text: "am", pos: "動詞 v.", cn: "是", tags: [
-            { studyId: "beVerb1", wrongWord: "are", reason: "主詞 I 只能配 be 動詞 am：I am tired。" }
+            { studyId: "beVerb1", onlyFill: true, reason: "主詞 I 只能配 be 動詞 am：I am tired。" }
           ]},
           { text: "tired", pos: "形容詞 adj.", cn: "疲倦" }
         ]
