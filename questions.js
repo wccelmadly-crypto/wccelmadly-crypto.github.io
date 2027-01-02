@@ -202,13 +202,12 @@ const sentenceGroups = [
     id: "group6",
     sentences: [
       {
-        cn: "不要懶惰。",
+        cn: "開心一點。",
         words: [
-          { text: "Don't", pos: "aux. v. 助動詞", cn: "不要" },
-          { text: "be", pos: "動詞 v.", cn: "保持", tags: [
-            { studyId: "beVerb2", wrongWord: "is", reason: "否定祈使句用 Don't be + 形容詞，唔可以寫 is。" }
+          { text: "Be", pos: "動詞 v.", cn: "做／保持", tags: [
+            { studyId: "beVerb2", wrongWord: "Is", reason: "Be + adj.：命令／建議句直接用原形 Be，唔加 is。所以係 Be happy。" }
           ]},
-          { text: "lazy", pos: "形容詞 adj.", cn: "懶惰" }
+          { text: "happy", pos: "形容詞 adj.", cn: "開心" }
         ]
       },
       {
@@ -509,10 +508,11 @@ function makeOptions(word, studyId, tag) {
 
   if (studyId === "beVerb2" || studyId === "modal1") {
     if (lower === "be") {
+      const isCap = /^[A-Z]/.test(text);
       return shuffle([
-        { word: "be", pos: "動詞 v." },
-        { word: "is", pos: "動詞 v." },
-        { word: "are", pos: "動詞 v." }
+        correct,
+        { word: isCap ? "Is" : "is", pos: "動詞 v." },
+        { word: isCap ? "Are" : "are", pos: "動詞 v." }
       ]);
     }
   }
@@ -616,6 +616,9 @@ function getCorrectionInstruction(tag, studyId) {
   }
   if (['beVerb1', 'verbS1', 'verbS2', 'modal1', 'modal2'].includes(studyId)) {
     return '修改動詞錯誤（輸入完整正確句子；主詞不用改）：';
+  }
+  if (studyId === 'beVerb2') {
+    return '修改動詞錯誤（輸入完整正確句子）：';
   }
   return '修改句子中錯誤的詞（輸入完整正確句子）：';
 }
