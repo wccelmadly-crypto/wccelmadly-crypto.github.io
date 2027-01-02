@@ -257,6 +257,9 @@
     if (!isCorrect && q.studyId === 'reflexive') {
       reasonHtml += `<br><br>💡 小提醒：1 個人／物（單數）後面加 -self（例如 he → him 加 self ＝ himself）；超過 1 個人／物（複數）後面加 -selves（例如 they → them 加 selves ＝ themselves）。`;
     }
+    if (!isCorrect && q.studyId === 'beVerb1') {
+      reasonHtml += `<br><br>💡 小提醒：you 永遠配 are（即使只有一個人）；兩個人或以上永遠配 are（例如 Tom and Jay are students.、Tom and I 也配 are）；be / is / am / are 本身就是動詞，句子裡已有動作動詞就不要再加 is / am / are。`;
+    }
     document.getElementById('expReason').innerHTML = reasonHtml;
 
     document.getElementById('expMeaning').textContent = q.sentenceCn || '';
