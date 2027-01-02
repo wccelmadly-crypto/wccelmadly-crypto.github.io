@@ -546,15 +546,21 @@ function makeOptions(word, studyId, tag) {
   }
 
   if (studyId === "reflexive") {
-    const map = {
-      myself: ["me", "I"], yourself: ["you", "your"], himself: ["him", "he"],
-      herself: ["her", "she"], itself: ["it", "it"], ourselves: ["us", "we"], themselves: ["them", "they"]
+    const infoMap = {
+      myself:     { wrongReflex: "meself",      pron: "me" },
+      yourself:   { wrongReflex: "yourselves",  pron: "you" },
+      himself:    { wrongReflex: "himselves",   pron: "him" },
+      herself:    { wrongReflex: "herselves",   pron: "her" },
+      itself:     { wrongReflex: "itselves",    pron: "it" },
+      ourselves:  { wrongReflex: "ourself",     pron: "us" },
+      yourselves: { wrongReflex: "yourself",    pron: "you" },
+      themselves: { wrongReflex: "themself",    pron: "them" }
     };
-    const pair = map[lower] || ["them", "they"];
+    const info = infoMap[lower] || infoMap.themselves;
     return uniqueOptions([
       correct,
-      optByWord(pair[0]),
-      optByWord(pair[1])
+      { word: info.wrongReflex, pos: "反身代名詞 reflex. pron." },
+      { word: info.pron, pos: "代名詞 pron." }
     ], correct);
   }
 
