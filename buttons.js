@@ -238,8 +238,9 @@
 
     const userAnswer = normalizeSentence(rawUser);
     const correctAnswer = normalizeSentence(q.answer);
+    const isCorrect = userAnswer === correctAnswer;
 
-    if (userAnswer === correctAnswer) {
+    if (isCorrect) {
       fb.textContent = '✅ 完全正確！';
       fb.className = 'correct-text';
     } else {
@@ -251,8 +252,14 @@
     const cnEntry = DICT[q.answer.toLowerCase()];
     const cn = cnEntry ? cnEntry[1] : '';
     document.getElementById('expAnswerCn').textContent = cn ? `（${cn}）` : '';
+
+    let reasonHtml = q.reason || '';
+    if (!isCorrect && q.studyId === 'reflexive') {
+      reasonHtml += `<br><br>💡 小提醒：1 個人／物（單數）後面加 -self（例如 he → him 加 self ＝ himself）；超過 1 個人／物（複數）後面加 -selves（例如 they → them 加 selves ＝ themselves）。`;
+    }
+    document.getElementById('expReason').innerHTML = reasonHtml;
+
     document.getElementById('expMeaning').textContent = q.sentenceCn || '';
-    document.getElementById('expReason').innerHTML = q.reason;
     explanation.style.display = 'block';
     nextBtnEl.style.display = 'block';
 
@@ -270,7 +277,6 @@
         document.getElementById('feedback').className = 'correct-text';
         nextBtnEl.style.display = 'none';
 
-        // 完成 20 題 → 解鎖「王者歸來」
         localStorage.setItem(KING_UNLOCK_KEY, 'true');
         initKingModeMenu();
 
