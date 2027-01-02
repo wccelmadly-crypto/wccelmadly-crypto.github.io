@@ -260,6 +260,9 @@
     if (!isCorrect && q.studyId === 'beVerb1') {
       reasonHtml += `<br><br>💡 小提醒：you 永遠配 are（即使只有一個人）；兩個人或以上永遠配 are（例如 Tom and Jay are students.、Tom and I 也配 are）；be / is / am / are 本身就是動詞，句子裡已有動作動詞就不要再加 is / am / are。`;
     }
+    if (!isCorrect && q.studyId === 'beVerb2') {
+      reasonHtml += `<br><br>💡 小提醒：Be + adj./noun（要……／做個……）同 Don't be + adj./noun（不要……）都要直接用原形 be，唔可以變成 is / am / are。`;
+    }
     document.getElementById('expReason').innerHTML = reasonHtml;
 
     document.getElementById('expMeaning').textContent = q.sentenceCn || '';
