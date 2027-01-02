@@ -88,7 +88,7 @@
         80% { transform: translateX(4px); }
       }
 
-      /* ===== 勝利過場：先全身，後特寫 ===== */
+      /* ===== 勝利過場：先全屏全身，後特寫 ===== */
       .instructor-wrap.win {
         animation: sighIn 0.9s ease-out both;
       }
@@ -107,6 +107,32 @@
       @keyframes softSigh {
         0%, 100% { transform: translateY(0); }
         50%      { transform: translateY(4px); }
+      }
+
+      /* 第一階段：全屏幕顯示 */
+      .instructor-wrap.win.fullscreen {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        z-index: 3;
+        animation: none;
+      }
+      .instructor-wrap.win.fullscreen img {
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        max-height: none;
+        object-fit: cover;
+        border-radius: 0;
+        filter: none;
+        animation: none;
+        display: block;
+        margin: 0;
       }
 
       .instructor-wrap.win img.face-mode {
@@ -362,7 +388,6 @@
     }
   }
 
-  // ===== 教學關（初次渲染一次） =====
   function renderTutorial() {
     tutorialTransitionScheduled = false;
     root.innerHTML = `
@@ -448,7 +473,6 @@
     }
   }
 
-  // ===== 正式測試（初次渲染一次） =====
   function renderMain() {
     mainWinScheduled = false;
     const rowsHtml = mainSlots.map((row, r) => {
@@ -604,14 +628,14 @@
     });
   }
 
-  // ===== 勝利過場：全身歎氣 → 特寫歎氣 → 彈出「你贏了……」 =====
+  // ===== 勝利過場：全屏全身歎氣 → 特寫歎氣 → 彈出「你贏了……」 =====
   function renderWin() {
     clearWinTimers();
 
     root.innerHTML = `
       <div id="cutsceneYouWin" class="cutscene">
         <div class="cutscene-bg win-bg"></div>
-        <div class="instructor-wrap win">
+        <div class="instructor-wrap win fullscreen" id="winInstructorWrap">
           <img id="winInstructorImg" src="cutscene/instructor-sigh.png" alt="教官歎氣">
           <div class="speech-bubble win-bubble" id="winBubble" style="display:none;">
             <div class="speech-main win-text">「你贏了……」</div>
@@ -628,16 +652,21 @@
       </div>
     `;
 
+    const wrapEl = document.getElementById('winInstructorWrap');
     const imgEl = document.getElementById('winInstructorImg');
     const bubbleEl = document.getElementById('winBubble');
     const footerEl = document.getElementById('winFooter');
 
+    // 第 1 階段：全屏幕顯示全身歎氣圖
+    // 第 2 階段：移除全屏，換成特寫圖
     winTimers.push(setTimeout(() => {
+      wrapEl.classList.remove('fullscreen');
       imgEl.src = 'cutscene/instructor-sigh-face.png';
       imgEl.classList.add('face-mode');
       imgEl.alt = '教官特寫歎氣';
     }, 1800));
 
+    // 第 3 階段：彈出「你贏了……」同按鈕
     winTimers.push(setTimeout(() => {
       bubbleEl.style.display = 'block';
       footerEl.style.display = 'block';
