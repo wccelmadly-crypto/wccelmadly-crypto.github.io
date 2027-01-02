@@ -568,6 +568,16 @@ function wordsFromWrongSentence(wrongSentence) {
   return wrongSentence.split(/\s+/).filter(Boolean).map(tok => optByWord(tok));
 }
 
+function getCorrectionInstruction(tag, studyId) {
+  if (tag.wrongSentence) {
+    return '把錯誤的句子排列正確（輸入完整正確句子）：';
+  }
+  if (['beVerb1', 'verbS1', 'verbS2', 'modal1', 'modal2'].includes(studyId)) {
+    return '修改動詞錯誤（輸入完整正確句子；主詞不用改）：';
+  }
+  return '修改句子中錯誤的詞（輸入完整正確句子）：';
+}
+
 function buildQuestionBank() {
   const bank = [];
   sentenceGroups.forEach(group => {
@@ -632,10 +642,11 @@ function buildQuestionBank() {
             }
 
             if (wrongSentence) {
+              const instruction = getCorrectionInstruction(tag, studyId);
               bank.push({
                 studyId,
                 type: "correction",
-                question: `修改語法錯誤（輸入完整正確句子）：<br><span class="wrong-sentence">${wrongSentence}</span>`,
+                question: `${instruction}<br><span class="wrong-sentence">${wrongSentence}</span>`,
                 answer: sentence.words.map(word => word.text).join(' '),
                 sentenceCn: sentence.cn,
                 words: correctionWords,
