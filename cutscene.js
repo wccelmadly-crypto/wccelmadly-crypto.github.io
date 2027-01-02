@@ -109,7 +109,7 @@
         50%      { transform: translateY(4px); }
       }
 
-      /* 第一階段：全屏幕顯示 */
+      /* 第一階段：全屏幕顯示（用 contain 確保全身見到） */
       .instructor-wrap.win.fullscreen {
         position: fixed;
         inset: 0;
@@ -121,13 +121,15 @@
         margin: 0;
         z-index: 3;
         animation: none;
+        background: #111;
       }
       .instructor-wrap.win.fullscreen img {
         width: 100vw;
         height: 100vh;
-        max-width: none;
-        max-height: none;
-        object-fit: cover;
+        max-width: 100vw;
+        max-height: 100vh;
+        object-fit: contain;
+        background: #111;
         border-radius: 0;
         filter: none;
         animation: none;
@@ -657,8 +659,6 @@
     const bubbleEl = document.getElementById('winBubble');
     const footerEl = document.getElementById('winFooter');
 
-    // 第 1 階段：全屏幕顯示全身歎氣圖
-    // 第 2 階段：移除全屏，換成特寫圖
     winTimers.push(setTimeout(() => {
       wrapEl.classList.remove('fullscreen');
       imgEl.src = 'cutscene/instructor-sigh-face.png';
@@ -666,7 +666,6 @@
       imgEl.alt = '教官特寫歎氣';
     }, 1800));
 
-    // 第 3 階段：彈出「你贏了……」同按鈕
     winTimers.push(setTimeout(() => {
       bubbleEl.style.display = 'block';
       footerEl.style.display = 'block';
