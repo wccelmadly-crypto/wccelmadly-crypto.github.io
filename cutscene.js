@@ -2,8 +2,11 @@
   let root;
   let styleInjected = false;
   let phase = 'cutscene'; // cutscene | tutorial | main | win
+  let renderedPhase = null;
   let activeSlot = null;
   let winTimers = [];
+  let tutorialTransitionScheduled = false;
+  let mainWinScheduled = false;
 
   let tutorialSlots = [null, null];
   let mainSlots = [
@@ -289,6 +292,9 @@
 
   function closeCutscene() {
     clearWinTimers();
+    tutorialTransitionScheduled = false;
+    mainWinScheduled = false;
+    renderedPhase = null;
     if (root) root.innerHTML = '';
   }
 
@@ -296,6 +302,9 @@
     clearWinTimers();
     ensureRoot();
     phase = 'cutscene';
+    renderedPhase = null;
+    tutorialTransitionScheduled = false;
+    mainWinScheduled = false;
     tutorialSlots = [null, null];
     mainSlots = [
       [null, null, null],
@@ -303,7 +312,7 @@
       [null, null, null]
     ];
     activeSlot = null;
-    render();
+    render(true);
   }
 
   function posLabel(key) {
@@ -311,11 +320,17 @@
     return found ? found.label : key;
   }
 
-  function render() {
-    if (phase === 'cutscene') return renderCutscene();
-    if (phase === 'tutorial') return renderTutorial();
-    if (phase === 'main') return renderMain();
-    if (phase === 'win') return renderWin();
+  function render(forceFull = false) {
+    if (forceFull || renderedPhase !== phase) {
+      renderedPhase = phase;
+      if (phase === 'cutscene') return renderCutscene();
+      if (phase === 'tutorial') return renderTutorial();
+      if (phase === 'main') return renderMain();
+      if (phase === 'win') return renderWin();
+    } else {
+      if (phase === 'tutorial') return updateTutorialDOM();
+      if (phase === 'main') return updateMainDOM();
+    }
   }
 
   function renderCutscene() {
@@ -342,12 +357,14 @@
       enterBtn.addEventListener('click', () => {
         phase = 'tutorial';
         activeSlot = { type: 'tut', index: 0 };
-        render();
+        render(true);
       });
     }
   }
 
+  // ===== 教學關（初次渲染一次） =====
   function renderTutorial() {
+    tutorialTransitionScheduled = false;
     root.innerHTML = `
       <div class="cs-overlay">
         <div class="cs-card">
@@ -359,11 +376,9 @@
             點選下面空格，再點詞性按鈕填入。主詞可以用 <strong>pron.</strong> 或 <strong>n.</strong>，動詞用 <strong>v.</strong>。
           </div>
           <div class="cs-pos-row">
-            <div class="cs-slot ${tutorialSlots[0] ? 'filled' : 'empty'} ${activeSlot && activeSlot.type==='tut' && activeSlot.index===0 ? 'active' : ''}"
-                 data-tut="0">${tutorialSlots[0] ? posLabel(tutorialSlots[0]) : '___'}</div>
+            <div class="cs-slot empty active" data-tut="0">___</div>
             <span class="cs-plus">+</span>
-            <div class="cs-slot ${tutorialSlots[1] ? 'filled' : 'empty'} ${activeSlot && activeSlot.type==='tut' && activeSlot.index===1 ? 'active' : ''}"
-                 data-tut="1">${tutorialSlots[1] ? posLabel(tutorialSlots[1]) : '___'}</div>
+            <div class="cs-slot empty" data-tut="1">___</div>
           </div>
           <div class="cs-pos-bank" id="csPosBank"></div>
           <div class="cs-msg" id="csMsg"></div>
@@ -375,42 +390,67 @@
       </div>
     `;
 
-    bindPosButtons('tut');
     document.querySelectorAll('[data-tut]').forEach(el => {
       el.onclick = () => {
         const idx = parseInt(el.getAttribute('data-tut'), 10);
         activeSlot = { type: 'tut', index: idx };
-        render();
+        updateTutorialDOM();
       };
     });
 
     document.getElementById('csClearTutBtn').onclick = () => {
       tutorialSlots = [null, null];
       activeSlot = { type: 'tut', index: 0 };
-      render();
+      tutorialTransitionScheduled = false;
+      updateTutorialDOM();
     };
     document.getElementById('csExitBtn').onclick = closeCutscene;
+
+    bindPosButtons();
+    updateTutorialDOM();
+  }
+
+  function updateTutorialDOM() {
+    const slots = document.querySelectorAll('[data-tut]');
+    slots.forEach(el => {
+      const idx = parseInt(el.getAttribute('data-tut'), 10);
+      const val = tutorialSlots[idx];
+      el.textContent = val ? posLabel(val) : '___';
+      el.className = 'cs-slot ' + (val ? 'filled' : 'empty') +
+        (activeSlot && activeSlot.type === 'tut' && activeSlot.index === idx ? ' active' : '');
+    });
+
+    const msg = document.getElementById('csMsg');
+    if (!msg) return;
 
     if (tutorialSlots[0] && tutorialSlots[1]) {
       const ok0 = ['pron', 'n'].includes(tutorialSlots[0]);
       const ok1 = tutorialSlots[1] === 'v';
-      const msg = document.getElementById('csMsg');
       if (ok0 && ok1) {
         msg.textContent = '✅ 正確！主詞放前面，動詞放後面。準備進入正式測試！';
         msg.className = 'cs-msg ok';
-        setTimeout(() => {
-          phase = 'main';
-          activeSlot = { type: 'main', row: 0, col: 0 };
-          render();
-        }, 900);
+        if (!tutorialTransitionScheduled) {
+          tutorialTransitionScheduled = true;
+          setTimeout(() => {
+            tutorialTransitionScheduled = false;
+            phase = 'main';
+            activeSlot = { type: 'main', row: 0, col: 0 };
+            render(true);
+          }, 900);
+        }
       } else {
         msg.textContent = '❌ 位置唔啱：第 1 格要主詞（pron. 或 n.），第 2 格要動詞（v.）。';
         msg.className = 'cs-msg err';
       }
+    } else {
+      msg.textContent = '';
+      msg.className = 'cs-msg';
     }
   }
 
+  // ===== 正式測試（初次渲染一次） =====
   function renderMain() {
+    mainWinScheduled = false;
     const rowsHtml = mainSlots.map((row, r) => {
       const cells = row.map((val, c) => {
         const isActive = activeSlot && activeSlot.type === 'main' && activeSlot.row === r && activeSlot.col === c;
@@ -449,14 +489,12 @@
       </div>
     `;
 
-    bindPosButtons('main');
-
     document.querySelectorAll('[data-row][data-col]').forEach(el => {
       el.onclick = () => {
         const r = parseInt(el.getAttribute('data-row'), 10);
         const c = parseInt(el.getAttribute('data-col'), 10);
         activeSlot = { type: 'main', row: r, col: c };
-        render();
+        updateMainDOM();
       };
     });
 
@@ -467,13 +505,35 @@
         [null, null, null]
       ];
       activeSlot = { type: 'main', row: 0, col: 0 };
-      render();
+      mainWinScheduled = false;
+      updateMainDOM();
     };
     document.getElementById('csExitBtn').onclick = closeCutscene;
 
+    bindPosButtons();
+    updateMainDOM();
+  }
+
+  function updateMainDOM() {
+    document.querySelectorAll('[data-row][data-col]').forEach(el => {
+      const r = parseInt(el.getAttribute('data-row'), 10);
+      const c = parseInt(el.getAttribute('data-col'), 10);
+      const val = mainSlots[r][c];
+      const isActive = activeSlot && activeSlot.type === 'main' && activeSlot.row === r && activeSlot.col === c;
+      el.textContent = val ? posLabel(val) : '___';
+      el.className = 'cs-slot ' + (val ? 'filled' : 'empty') + (isActive ? ' active' : '');
+    });
+
     const filled = mainSlots.flat().filter(Boolean).length;
+    const msg = document.getElementById('csMsg');
+    if (!msg) return;
+
     if (filled === 9) {
       checkMain();
+    } else {
+      msg.textContent = '';
+      msg.className = 'cs-msg';
+      mainWinScheduled = false;
     }
   }
 
@@ -497,18 +557,23 @@
     if (valid) {
       msg.textContent = '✅ 完全正確！3 行詞性結構全部排對！';
       msg.className = 'cs-msg ok';
-      setTimeout(() => {
-        phase = 'win';
-        render();
-      }, 900);
+      if (!mainWinScheduled) {
+        mainWinScheduled = true;
+        setTimeout(() => {
+          mainWinScheduled = false;
+          phase = 'win';
+          render(true);
+        }, 900);
+      }
     } else {
       msg.textContent = '❌ 仲未啱：請檢查每行嘅詞性順序，同埋 3 行嘅第 3 格有冇重複／漏咗詞性。回憶下學過嘅模板再試！';
       msg.className = 'cs-msg err';
     }
   }
 
-  function bindPosButtons(slotType) {
+  function bindPosButtons() {
     const bank = document.getElementById('csPosBank');
+    if (!bank) return;
     bank.innerHTML = '';
     POS_BUTTONS.forEach(p => {
       const btn = document.createElement('button');
@@ -520,6 +585,7 @@
           tutorialSlots[activeSlot.index] = p.key;
           const nextEmpty = tutorialSlots.findIndex((v, i) => i !== activeSlot.index && !v);
           if (nextEmpty !== -1) activeSlot = { type: 'tut', index: nextEmpty };
+          updateTutorialDOM();
         } else if (activeSlot.type === 'main') {
           mainSlots[activeSlot.row][activeSlot.col] = p.key;
           let found = false;
@@ -531,8 +597,8 @@
               }
             }
           }
+          updateMainDOM();
         }
-        render();
       };
       bank.appendChild(btn);
     });
@@ -566,14 +632,12 @@
     const bubbleEl = document.getElementById('winBubble');
     const footerEl = document.getElementById('winFooter');
 
-    // 第 1 階段：全身歎氣圖先顯示約 1.8 秒
     winTimers.push(setTimeout(() => {
       imgEl.src = 'cutscene/instructor-sigh-face.png';
       imgEl.classList.add('face-mode');
       imgEl.alt = '教官特寫歎氣';
     }, 1800));
 
-    // 第 2 階段：特寫出現後再彈出「你贏了……」同按鈕
     winTimers.push(setTimeout(() => {
       bubbleEl.style.display = 'block';
       footerEl.style.display = 'block';
@@ -582,6 +646,7 @@
     document.getElementById('csReplayBtn').onclick = () => {
       clearWinTimers();
       phase = 'tutorial';
+      renderedPhase = null;
       tutorialSlots = [null, null];
       mainSlots = [
         [null, null, null],
@@ -589,7 +654,9 @@
         [null, null, null]
       ];
       activeSlot = { type: 'tut', index: 0 };
-      render();
+      tutorialTransitionScheduled = false;
+      mainWinScheduled = false;
+      render(true);
     };
 
     document.getElementById('csBackCoverBtn').onclick = () => {
