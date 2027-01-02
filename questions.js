@@ -215,7 +215,7 @@ const sentenceGroups = [
         cn: "開心一點。",
         words: [
           { text: "Be", pos: "動詞 v.", cn: "做／保持", tags: [
-            { studyId: "beVerb2", onlyCorrection: true, wrongWord: "Is", reason: "Be + adj.：命令／建議句直接用原形 Be，唔加 is。所以係 Be happy。" }
+            { studyId: "beVerb2", onlyFill: true, reason: "Be + adj.：命令／建議句直接用原形 Be，唔加 is。所以係 Be happy。" }
           ]},
           { text: "happy", pos: "形容詞 adj.", cn: "開心" }
         ]
