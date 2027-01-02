@@ -148,15 +148,13 @@ const sentenceGroups = [
         ]
       },
       {
-        cn: "狗很開心。",
+        cn: "你很高。",
         words: [
-          { text: "Dogs", pos: "名詞 n.", cn: "狗" },
+          { text: "You", pos: "pron. 代名詞", cn: "你" },
           { text: "are", pos: "動詞 v.", cn: "是", tags: [
-            { studyId: "beVerb1", wrongWord: "is", reason: "Dogs 係複數名詞，be 動詞要用 are。" }
+            { studyId: "beVerb1", wrongWord: "is", reason: "you 永遠配 are：即使 you 只有「一個人」（你），也不能用 is，一定要用 you are。" }
           ]},
-          { text: "happy", pos: "形容詞 adj.", cn: "開心", tags: [
-            { studyId: "templateC", wrongSentence: "Happy are dogs", reason: "模板 C 係 pron./n. + v. + adj.：Dogs（主詞）+ are（be 動詞）+ happy（形容詞）。" }
-          ]}
+          { text: "tall", pos: "形容詞 adj.", cn: "高" }
         ]
       }
     ]
@@ -399,6 +397,43 @@ const sentenceGroups = [
         ]
       }
     ]
+  },
+  {
+    id: "group10",
+    sentences: [
+      {
+        cn: "Tom 和我很開心。",
+        words: [
+          { text: "Tom", pos: "名詞 n.", cn: "Tom（人名）" },
+          { text: "and", pos: "conj. 連接詞", cn: "和" },
+          { text: "I", pos: "pron. 代名詞", cn: "我" },
+          { text: "are", pos: "動詞 v.", cn: "是", tags: [
+            { studyId: "beVerb1", wrongWord: "is", reason: "兩個人或以上永遠配 are：有「我」在裡面（Tom and I）也算兩個人，同樣用 are。" }
+          ]},
+          { text: "happy", pos: "形容詞 adj.", cn: "開心" }
+        ]
+      },
+      {
+        cn: "我很疲倦。",
+        words: [
+          { text: "I", pos: "pron. 代名詞", cn: "我" },
+          { text: "am", pos: "動詞 v.", cn: "是", tags: [
+            { studyId: "beVerb1", wrongWord: "are", reason: "主詞 I 只能配 be 動詞 am：I am tired。" }
+          ]},
+          { text: "tired", pos: "形容詞 adj.", cn: "疲倦" }
+        ]
+      },
+      {
+        cn: "我喜歡蘋果。",
+        words: [
+          { text: "I", pos: "pron. 代名詞", cn: "我" },
+          { text: "like", pos: "動詞 v.", cn: "喜歡", tags: [
+            { studyId: "beVerb1", onlyCorrection: true, wrongSentence: "I am like apple", customInstruction: "修改句子中錯誤的詞（輸入完整正確句子）：", reason: "be / is / am / are 本身就是動詞：如果句子裡已經有其他動作動詞（like），就不要再加 is / am / are。正確：I like apple。" }
+          ]},
+          { text: "apple", pos: "名詞 n.", cn: "蘋果" }
+        ]
+      }
+    ]
   }
 ];
 
@@ -575,6 +610,7 @@ function wordsFromWrongSentence(wrongSentence) {
 }
 
 function getCorrectionInstruction(tag, studyId) {
+  if (tag.customInstruction) return tag.customInstruction;
   if (tag.wrongSentence) {
     return '把錯誤的句子排列正確（輸入完整正確句子）：';
   }
